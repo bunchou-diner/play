@@ -1757,6 +1757,9 @@ body{background:radial-gradient(130% 55% at 50% 0%,var(--sheen),transparent 62%)
 .dnC .dnShare.primed{animation:dnSharePrimed .9s ease-in-out infinite alternate}
 @keyframes dnSharePrimed{from{scale:1}to{scale:1.35}}
 @media (prefers-reduced-motion: reduce){.dnC .dnShare.primed{animation:none;scale:1.3}}
+.zkGgOwn{margin:calc(-1*var(--sp-1)) 0 var(--sp-2);font-size:13px;font-weight:var(--w-black);color:var(--muted)}   /* d608: もっている ぐんぐんの実 */
+
+.dnMatB.dnTea.tOff{background:var(--surface-2);box-shadow:none;outline:1.5px dashed var(--line-strong);outline-offset:-3px}   /* d609: ボス戦で、この戦いでは つかった・かまくら中の お茶は、あき枠のように（文字は そのまま・押すと ひとこと） */
 /* はじめての 人の 案内（d469・41_guide.js）: まだ 出していない 部品は、場所を のこして 見えなくする */
 .mgWrap.gdNo-next .dnNext,.mgWrap.gdNo-wait .mgBox.b-day,.mgWrap.gdNo-tools .dnGauge,.mgWrap.gdNo-tools .dnFreeBar,.mgWrap.gdNo-tools .mgBox.b-total,.mgWrap.gdNo-bulb .dnBulb,.mgWrap.gdNo-strip .dnGRow .m24Strip,.mgWrap.gdNo-snack .dnFilm,.mgWrap.gdNo-partner .dnPartner,.mgWrap.gdNo-partner .dnPtNm{visibility:hidden}
 .mgWrap .dnGRow .m24Strip,.mgWrap .dnRail .dnGauge,.mgWrap .dnFreeBar{transition:opacity .4s ease}
@@ -1837,6 +1840,9 @@ body{background:radial-gradient(130% 55% at 50% 0%,var(--sheen),transparent 62%)
 /* ボタン（枠線なし・ふんわり影。下の ふち --hmLip が 厚み。段の すき間は、ふちを のぞいて どれも --hmGap） */
 #intro #introFoot{width:100%;margin:0;padding:0;position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--hmGap) + var(--hmLip)) var(--sp-3);background:transparent}
 #intro #introFree{grid-column:1 / -1;margin-bottom:1px}
+/* d608（A案）: はじめての 人だけ、赤い 大ボタン（.hmMain）が おみせモード（#start）。フリーは 下の 小ボタンへ。見た目は .hmMain の クラスを 付けかえるだけ（赤の 色は ここで 書かない） */
+#intro.hmNew #introFree{grid-column:auto;margin-bottom:0}
+#intro.hmNew #start{grid-column:1 / -1;order:-1;margin-bottom:1px}
 #intro .introSub{grid-column:1 / -1;display:flex;gap:var(--sp-3);margin:0}
 #intro .introMode,#intro .introSub .pbtn{--h:60px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-sizing:border-box;width:100%;min-width:0;min-height:var(--h);height:var(--h);margin:0;padding:0 var(--sp-3);border:0;border-radius:calc(var(--h) * .34);background:linear-gradient(180deg,var(--home-btn-hi),var(--home-btn));box-shadow:inset 0 1px 0 var(--home-btn-hi),0 var(--hmLip) 0 var(--home-btn-lip),0 10px 16px -6px rgba(96,66,30,.38);color:var(--home-btn-ink);font-family:inherit;line-height:1.2;white-space:nowrap;cursor:pointer}
 #intro .introSub .pbtn{--h:52px;flex:1 1 0;gap:0;padding:0 var(--sp-2);font-size:var(--t-3);font-weight:var(--w-black)}
@@ -1970,8 +1976,10 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 .jwSign .jwPlank{writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;width:100%;padding:8px 0;box-sizing:border-box;border:3px solid #98703f;border-radius:8px;background:linear-gradient(90deg,#f3dcae,#e6c58c);color:#4a2f16;font-size:15px;font-weight:var(--w-black);line-height:22px;letter-spacing:2px;box-shadow:var(--sh-1)}
 .jwSign.wide .jwPlank{font-size:21px;line-height:38px;padding:12px 0}
 /* 到着の 帯（d588）: 盤面の すぐ 上に 1行。下の 位置と 左右の まんなかは 50_jawa.js が 盤面に 合わせる。クリックは 通す */
-.jwArrive{position:fixed;transform:translateX(-50%);z-index:var(--z-flag);width:max-content;max-width:92vw;box-sizing:border-box;padding:6px 18px;border-radius:999px;border:3px solid #98703f;background:#fff8e8;color:#4a2f16;font-size:16px;font-weight:var(--w-black);line-height:1.4;text-align:center;white-space:nowrap;box-shadow:0 6px 18px rgba(60,40,20,.28);pointer-events:none;transition:opacity .5s;animation:jwArriveIn .35s ease-out}
+.jwArrive{position:fixed;transform:translateX(-50%);z-index:var(--z-flag);width:max-content;max-width:92vw;box-sizing:border-box;padding:6px 18px 7px;border-radius:24px;border:3px solid #98703f;background:#fff8e8;color:#4a2f16;font-size:16px;font-weight:var(--w-black);line-height:1.4;text-align:center;white-space:nowrap;box-shadow:0 6px 18px rgba(60,40,20,.28);pointer-events:none;transition:opacity .5s;animation:jwArriveIn .35s ease-out}
 .jwArrive.out{opacity:0}
+.jwArrive > b,.jwArrive > span{display:block}
+.jwArrive > span{font-size:14px;font-weight:var(--w-bold)}
 @keyframes jwArriveIn{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.jwArrive{animation:none}}
 /* 道具屋のツバメ・そうじ屋・棚（d305）。やめるときは このファイルと src/js/54_peddler.js を けす */
@@ -2937,6 +2945,7 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 @media (prefers-reduced-motion:reduce){ .dnPtRow .cheered{animation:none} .dnCheerPlus{animation:none} }
 /* d587（本人の指摘）: パートナーの ひとこと（.ptOwn）が 道具の 棚・「道具屋なし」の 札（--z-flag）の うしろに かくれて 読めなかった → 札より 前に */
 .dnHintBox.ptOwn{z-index:var(--z-fx)}
+.ptCur:empty{display:none}
 /* 新しい スキルを 手に入れた 瞬間の カード（d354）。画面の 右上の すみ・盤面を かくさない・タップを うけない。文字は 明るい 面の 上なので 固定色 */
 .sgCard{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);width:min(250px,64vw);box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;background:#fffdf8;border:3px solid var(--brass);border-radius:16px;box-shadow:var(--sh-2);color:var(--ink-fixed);z-index:var(--z-fx);pointer-events:none;animation:sgPop .34s cubic-bezier(.2,1.5,.4,1) both;transition:opacity .25s}
 .sgCard.out{opacity:0}
@@ -3198,13 +3207,13 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 .plTag{position:absolute;z-index:3;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 4px 14px;border-radius:14px;background:var(--surface);box-shadow:0 3px 10px rgba(59,42,34,.3);font-weight:var(--w-black);color:var(--ink-fixed,#3b2a22);white-space:nowrap}
 .plTag[hidden]{display:none}
 /* おもちゃの棚: 下から 出る。札は 置いてる／しまってる */
-.plShelf{position:absolute;z-index:4;left:0;right:0;bottom:0;max-width:460px;margin:0 auto;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(59,42,34,.25);color:var(--ink-fixed,#3b2a22)}
+.plShelf{position:absolute;z-index:4;left:0;right:0;bottom:0;max-width:460px;margin:0 auto;padding:4px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(59,42,34,.25);color:var(--ink-fixed,#3b2a22)}
 .plShelf[hidden]{display:none}
-.plShelfHead{display:flex;align-items:center;gap:8px;margin-bottom:8px}.plShelfHead b{font-size:16px;margin-right:auto}
+.plShelfHead{display:flex;align-items:center;gap:8px;margin-bottom:4px}.plShelfHead b{font-size:16px;margin-right:auto}
 .plShelfHead .pbtn{min-height:44px;min-width:44px;font-size:13px}
 .plShelfGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.plCard{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:112px;padding:6px 2px;border-radius:14px;background:#fff;border:2px solid var(--surface-3);color:var(--ink-fixed,#3b2a22);font-family:inherit;cursor:pointer}
-.plCard canvas{width:56px;height:56px}.plCardNm{font-size:12px;font-weight:var(--w-black);white-space:nowrap}.plCardSt{font-size:12px;font-weight:var(--w-bold);color:var(--muted)}
+.plCard{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:68px;padding:4px 2px;border-radius:14px;background:#fff;border:2px solid var(--surface-3);color:var(--ink-fixed,#3b2a22);font-family:inherit;cursor:pointer}
+.plCard canvas{width:34px;height:34px}   /* d607: 棚を 低く して 山が 見える 高さに */.plCardNm{font-size:12px;font-weight:var(--w-black);white-space:nowrap}.plCardSt{font-size:12px;font-weight:var(--w-bold);color:var(--muted)}
 .plCard.on{background:var(--surface-2);border:3px solid var(--accent-text)}.plCard.on .plCardSt{color:var(--accent-text)}
 .plCard.on::after{content:'✓';position:absolute;top:-6px;right:-4px;width:22px;height:22px;border-radius:11px;background:var(--accent-text);color:#fff;font-size:14px;font-weight:var(--w-black);line-height:22px;text-align:center}
 .plTagNames{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}.plTagName{font-size:14px}.plTagNick{font-size:12px;font-weight:var(--w-bold);color:var(--muted)}.plTagPrism{font-size:12px;padding:1px 8px;border-radius:999px;background:linear-gradient(90deg,#ffd0ec,#fff0b0,#c8f0da,#c4e4ff,#dccfff);color:#5b3a66}
@@ -3249,6 +3258,11 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 @keyframes zkPeekMove{0%,10%,22%,40%,52%,70%,82%,100%{transform:none}13%{transform:translateY(0) scale(1.07,.92)}16%{transform:translateY(-22%) scale(.97,1.04)}19%{transform:translateY(0) scale(1.05,.95)}43%,49%{transform:rotate(11deg)}75%{transform:scale(1.09,1.06)}}
 @media (prefers-reduced-motion:reduce){.zkPilePeek{animation:none}}
 @media (prefers-reduced-motion:reduce){.zkPileCard{animation:none}}
+/* d607: 初見向けの ひとこと（おもちゃを 置いた 直後・山の 鳥さんを つかめる）。固定色（明るい 面に のる 文字ではなく 暗い 吹き出し＋白い 文字） */
+.plHint{position:absolute;z-index:5;left:50%;translate:-50% 0;max-width:min(88%,320px);box-sizing:border-box;padding:8px 14px;border-radius:14px;background:var(--ink-fixed,#3b2a22);color:#fff;font-size:13px;font-weight:var(--w-black);line-height:1.5;text-align:center;white-space:pre-line;text-wrap:balance;pointer-events:none;box-shadow:0 3px 10px rgba(59,42,34,.3);animation:plHintIn .3s ease-out}
+.plHint[hidden]{display:none}
+@keyframes plHintIn{0%{opacity:0;scale:.9}100%{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){.plHint{animation:none}}
 /* CPU対決（実験・d346）。部品は src/js/58_battle.js。盤面・タイルは 共通の 部品（.mgBoard・.mgT・.mgFace）を そのまま 使う。色は トークン（05_tokens.css）。 */
 .btWin .uiCard{max-width:min(94vw,520px)}
 .btRoot{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -3312,6 +3326,13 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 #intro .introMemory{display:block;flex:0 0 auto;min-height:44px;padding:0 var(--sp-4,16px);margin:0 auto var(--sp-2);font-size:14px}
 #intro .introMemory[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.mmIn{transition:none}}
+/* 「新しい版が出ています」の帯（d607・89_update.js）。ホームの知らせの場所（.introSave）の すぐ下。色は ホームの トークンだけ */
+#intro #introCard .introUpd{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--sp-2);margin:0 0 var(--sp-2);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-pill);background:var(--home-btn);color:var(--home-btn-ink);font-size:var(--t-2);font-weight:var(--w-bold)}
+#intro #introCard .introUpd[hidden]{display:none}
+#intro #introCard .introUpd .pbtn{--h:44px;min-height:44px}
+.updSec .crLink{margin-top:var(--sp-2)}
+@media (max-height:480px) and (min-width:560px){ #intro #introCard .introUpd{grid-area:mem} }
+#updateOn{flex:0 0 auto}
 /* 配置の調整（部品の見た目は、60_ui.css・トークンは 05_tokens.css） */
 /* 画面には出さない（読み上げ用に、DOMには、残す） */
 .srOnly{position:absolute !important;width:1px;height:1px;margin:-1px !important;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
@@ -3651,6 +3672,7 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
     <label class="setRow col" for="sfxvol">効果音の音量<input id="sfxvol" type="range" min="0" max="100" value="80" step="5"></label>
     <label class="setRow"><input type="checkbox" id="hapticOn" checked> 振動（スマホ）</label>
     <label class="setRow"><input type="checkbox" id="openingOn" checked> <span id="openingOnText"></span></label>
+    <label class="setRow"><input type="checkbox" id="updateOn" checked> <span id="updateOnText"></span></label>
     <div class="setBtns"><button type="button" class="pbtn ghost sm" id="openCredits">このゲームについて</button><button type="button" class="pbtn ghost sm" id="audioRestart">音を、やりなおす</button><button type="button" class="pbtn ghost sm" id="audioLog">音の記録</button></div>
     <div class="setBuy"><button type="button" class="pbtn ghost sm" id="entShow">ぜんぶひらく を 見る・購入を復元</button>
     </div>
@@ -3704,7 +3726,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-15-d607',
+    version: '2026-12-16-d608',
     att: null
   };
 })();
@@ -3850,6 +3872,10 @@ Game.i18n.add('ja', {
   'pw.offline.web':'ここ（ウェブ版）では まだ 買えないよ。アプリ版で 買えるようになるよ。テストで 見たい人は、設定の「ぜんぶひらく（テスト用）」を ONにすると、ぜんぶ ひらけるよ。',
   'pw.done':'ひらいたよ。ありがとう！',
   'pw.buy':'ひらく　{price}',
+  'pw.buyNoPrice':'ひらく',
+  'pw.priceNoPrice':'一度だけ（毎月の お金は ありません）\n金額は、ストアの 購入画面で 見られます',
+  'pw.idNote':'購入は、ログインしている Apple ID のものです。',
+  'pw.pending':'承認を まっています。おうちの 人の 承認などが 済むと、自動で ひらきます。このまま あそんでいて いいよ。（ひらかないときは「購入を復元」を 押してね）',
   'pw.restore':'購入を復元',
   'pw.web.note':'ウェブ版は ここまで。つづきは iPhone の アプリ版で あそべるよ。',
   'pw.web.store':'App Store で 見る',
@@ -3878,6 +3904,7 @@ Game.i18n.add('ja', {
   'zk.sample.aria':'{name}（{species}）。見本の 鳥さん',
   'zk.all.lead':'ひらくと、あと {n}羽の 鳥さんに 会える',
   'zk.all.btn':'ぜんぶひらく　{price}',
+  'zk.all.btnNoPrice':'ぜんぶひらく',
   'zk.lock.paid':'「{pack}」の 鳥さん。「ぜんぶひらく」で、お店に 来るようになるよ。',
   'pw.endHere':'ここで おわる',
   'pw.later':'あとで',
@@ -3916,7 +3943,7 @@ Game.i18n.add('ja', {
   'bk.restored':'記録を戻しました（{n}件）。画面を、読みこみなおします。',
   'bk.restoredTitle':'戻しました',
   'bk.title':'データの引き継ぎ',
-  'bk.note':'機種変更や、ブラウザのお掃除の前に、コードをコピーして、とっておけます。',
+  'bk.note':'機種変更や、アプリを消す前に、コードをコピーして、とっておけます。アプリを消したり、端末を替えたりすると、このままでは 進み具合が 消えます。コードを とっておけば、あとで 戻せます。',
   'bk.btnCopy':'コードをコピー',
   'ui.close':'とじる',
   'zk.pile.title':'鳥さんの山',
@@ -3932,6 +3959,8 @@ Game.i18n.add('ja', {
   'pile.perchTop':'止まり木（上）',
   'pile.perchBottom':'止まり木（下）',
   'pile.swing':'ブランコ',
+  'pile.hint.toy':'つかんで 動かせるよ\n白い 丸を ひくと 大きさが 変わるよ',
+  'pile.hint.grab':'長押しで 鳥さんを つかめるよ',
   'pile.placed':'置いてる',
   'pile.stored':'しまってる',
   'pile.zukan':'ずかんへ',
@@ -3994,7 +4023,7 @@ Game.i18n.add('ja', {
   'au.log.share':'共有する',
   'au.log.copied':'コピーしました。',
   'au.log.fail':'共有も コピーも できなかったよ。文字を 長押しで コピーしてね。',
-  'store.full':'端末の保存場所が、いっぱいです。つづきが、残らないかもしれません。設定の「バックアップ」で、控えを取ってください。',
+  'store.full':'端末の保存場所が、いっぱいです。つづきが、残らないかもしれません。設定の「データの引き継ぎ」で、控えを取ってください。',
   'au.hint':'音が出ないときは、画面を一度タップしてみてね。スマホは、マナーモード（消音）も確認してね。',
   'sh.region':'地域: {name}',
   'sh.date':'{m}月{d}日',
@@ -4121,6 +4150,14 @@ Game.i18n.add('ja', {
   'pd.held.aria':'{name}。{n}個 もっています。棚には まだ ありません。タップで つかいます。道具屋の ツバメに 会えると 買えます',
   'pd.have.aria':'。いま {n}個 もっています（棚にある）',
   'pd.tea.later':'あとで つかえるよ',
+  'tea.boss.done':'☕ お茶で ひと息。次の 技が 1手 おくれたよ',
+  'tea.boss.ann':'お茶を、つかいました。おえらいさんの 次の 技が、1手 おくれます。手は 使いません',
+  'tea.boss.used':'この 戦いでは、お茶は 1回までだよ',
+  'tea.boss.kam':'かまくらの あいだは、技が 来ないよ',
+  'tea.boss.aria.ok':'お茶 {n}個。押すと、おえらいさんの 次の 技が 1手 おくれます。この 戦いでは 1回までです',
+  'tea.boss.aria.used':'お茶 {n}個。この 戦いでは もう つかいました。つぎの おえらいさん戦で また つかえます',
+  'tea.boss.aria.kam':'お茶 {n}個。かまくらの あいだは 技が 来ないので、つかえません',
+  'tea.boss.info':'おえらいさん戦では、お待たせは 戻らずに、次の 技が 1手 おくれるよ（1回の 戦いで 1個まで）。',
   'pd.lock.aria':'{name}。まだ 棚に ならんでいません。道具屋の ツバメに 会えると ふえます',
   'pd.left.mark':'あと{n}手',
   'pd.cue.pd':'🧳 道具屋の ツバメが 来たよ！ 料理を 出すと 品物が ふえるよ',
@@ -4336,7 +4373,8 @@ Game.i18n.add('ja', {
   'boss.hp.ariaPlates':'おえらいさんの 注文は のこり {left}皿。',
   'jw.tag':'スコールまで あと{n}手',
   'jw.sign':'ジャワ島',
-  'jw.arrive.title':'ジャワ島！ みんな せっかち',
+  'jw.arrive.title':'ジャワ島！',   /* d608: 2行に（本人の文面） */
+  'jw.arrive.sub':'あつさで みんな せっかち',
   'goal.fin.boss.say':'うまい！ いい店だ。また 来るよ',
   'goal.fin.boss.a11y':'おえらいさんが、ごちそうさま。また来るよ、と言って、帰りました',
   'chain.win.thaw':'{n}れんさ！ 氷と霜が ぜんぶ とけた',
@@ -4444,7 +4482,8 @@ Game.i18n.add('ja', {
   'pt.choose':'えらぶ',
   'home.saved':'保存したよ',
   'home.desc.shop':'めずらしい 鳥さんが 来る',   /* d566（㉓の7・本人の決め）: おみせの ちがいを いつも 一言（絶滅が 心配されている 鳥さんは おみせだけ） */
-  'home.desc.free':'広さを えらんで うでだめし',
+  'home.desc.free':'広さを えらんで あそぶ',   /* d608: 「うでだめし」を はずした（本人の決め） */
+  'home.desc.newbie':'はじめては ここから',   /* d608: はじめての 人の 大ボタン（おみせモード）の 一言 */
   'home.desc.m24':'合体で 新しい鳥さん',
   'mat.foe':'じゃま',
   'guide.bulb':'💡 いま 出せる手が あるよ！ 光る 電球が こうして おしえてくれるよ',
@@ -4476,17 +4515,17 @@ Game.i18n.add('ja', {
   'sh.run.alt':'営業の結果カード',
   'sh.run.brand':'文鳥ダイナー',
   'sh.run.sub':'お客さんに 出せたよ',
-  'sh.road.over':'ゲームオーバー',
+  'sh.road.over':'おつかれさま！',
   'sh.road.of':'/ {n}羽',
   'sh.road.here':'ここまで',
   'sh.road.goal':'ゴール',
   'sh.road.why.goal':'{n}羽の お客さんに 出せた！',
-  'sh.road.why.line':'ばくはつマスに 料理が のこって 爆発！ 最後の 風船が 飛んだ',
-  'sh.road.why.courier':'おともさんに 出せず、最後の 風船が 飛んだ',
-  'sh.road.why.munch':'もぐもぐで 食べられて、最後の 風船が 飛んだ',
-  'sh.road.why.split':'つつき割られて、最後の 風船が 飛んだ',
-  'sh.road.why.fuse':'おとどけ札の 料理が のこって、最後の 風船が 飛んだ',
-  'sh.over.pill.boss':'ボス戦 敗退',
+  'sh.road.why.line':'ばくはつマスが のこって 爆発！',
+  'sh.road.why.courier':'おともさんに 出せなかった',
+  'sh.road.why.munch':'もぐもぐに 食べられた',
+  'sh.road.why.split':'つつき割られた',
+  'sh.road.why.fuse':'おとどけ札が のこった',
+  'sh.over.pill.boss':'ボス戦で おしまい',
   'sh.over.pill.full':'盤面 いっぱい',
   'sh.over.lastBoss':'最後の ボス',
   'sh.over.swipe':'この とき {d} スワイプ',
@@ -4513,6 +4552,10 @@ Game.i18n.add('ja', {
   'sh.road.dir.right':'右へ',
   'sh.road.dir.up':'上へ',
   'sh.road.dir.down':'下へ',
+  'sh.run.tag':'#文鳥ダイナー',
+  'sh.road.servedOver':'ここまで 出せた！',
+  'sh.road.served':'お客さんに 出せた！',
+  'sh.road.store':'App Store で『文鳥ダイナー』',
   'sh.road.reward':'ごほうびの 鳥さん',
   'sh.road.photos':'撮れた 鳥さん {n}羽',
   'sh.road.alt':'{title}。{total}羽の うち {n}羽。{why}',
@@ -4543,8 +4586,8 @@ Game.i18n.add('ja', {
   'sh.run.mode.free':'フリーモード {n}×{n}',
   'sh.run.mode.freeDbl':'フリー {n}×{n} 倍速',
   'pt.make':'パートナーに する',
-  'pt.current':'いまの パートナー：{name}',
-  'pt.currentNone':'いまの パートナー：まだ いないよ',
+  'pt.current':'いま パートナーに している 鳥さん：{name}',
+  'pt.currentNone':'いま パートナーに している 鳥さんは まだ いないよ',
   'goal.fin.say':'{n}羽に 出せた！ さいごの おえらいさんが 来るよ！',
   'goal.fin.a11y':'{n}羽に、出せました。さいごの、おえらいさんが、来ます。出せたら、営業達成です',
   'goal.sum.label':'出した合計',
@@ -4557,6 +4600,7 @@ Game.i18n.add('ja', {
   'pr.tk.say':'プリズム！',
   'pr.tk.pick':'プリズムに したい お客さんを えらんでね（光った 席を タップ。やめるときは もういちど 券を おす）',
   'pr.tk.cancel':'えらぶのを やめたよ',
+  'pr.tk.notpick':'その お客さんは えらべないよ。光った 席を タップしてね',
   'pr.snack.par':'プリズムの お客さんは、おやつが なくても、かならず 撮れるよ！',
   'sp.cap.hint':'どの 料理も もう {n}。スパイスで 育てられるのは {n}までだよ',
   'goal.rw.got':'ずかんに のったよ！',
@@ -4589,7 +4633,7 @@ Game.i18n.add('ja', {
   'hw.sweep.text':'合体で ゲージが たまり、満タンで「そうじ」。\nいちばん小さい数字の料理が、ぜんぶ 消えます。\nはじめは「小そうじ」。そうじ屋さんに 料理を 出せると「大そうじ」に 育ちます。',
   'hw.sweep.a':'2 が ぜんぶ 消える',
   'hw.sweep.btn':'🧹 そうじ！',
-  'free.size.trial':'🔒お試し',
+  'free.size.trial':'お試しあり',
   'boss.nextInfo':'つぎの 技（{n}手に 1つ、順番に 出すよ）',
   'boss.soft':'32の 料理に 入ると、技が ふえるよ。',
   'boss.hard':'本気！ 技が ふえているよ。',
@@ -4785,7 +4829,7 @@ Game.i18n.add('ja', {
   'free.dbl.cleared':'倍速で クリア！',
   'free.dbl.start':'倍速：材料が 2つずつ 出るよ。',
   'hw.sand.title':'はさみ提供！',
-  'hw.sand.text':'注文が 8 以上なら、半分の数字を ２つで はさんでも 出せるよ。\n先に 片がわに あった料理に、もう片がわから すべって くっつくと、はさみ提供！\nお客さんが 角の席や 木箱の となりなら、たてと よこの ２つでも OK。',
+  'hw.sand.text':'注文が 8 以上なら、半分の数字を ２つで はさんでも 出せるよ。\n先に 片がわに あった料理に、もう片がわから すべって くっつくと、はさみ提供！\nふさがった 席（四隅・木箱・となりの お客さん）なら、たてと よこの ２つでも OK。',
   'hw.sand.a':'8 を すべらせて…',
   'hw.sand.b':'16 が 出せた！',
   'hw.ctr.title':'カウンター席',
@@ -4830,6 +4874,7 @@ Game.i18n.add('ja', {
   'myth.pairFirst.a11y':'幻の食材、{v} が、ペアで あらわれました',
   /* ぐんぐんの実（d527・47_gungun.js）。パートナーの 待ち手数を 永続で 短くする。鳥さんごとに 3回まで */
   'gg.name':'ぐんぐん',
+  'gg.heroOwn':'もっている ぐんぐんの実：{n}こ（さいだい {max}こ）',
   'gg.sum':'ぜんぶで {n}手 みじかい！（{from}手 → {to}手）',
   'gg.sum0':'まだ 育っていないよ',
   'gg.use':'ぐんぐんの実を 1こ つかう',
@@ -5244,7 +5289,13 @@ Game.i18n.add('ja', {
   'sb.set.none.desc':'しばり なしで、のんびり あそぶ',
   'sa.cnt':'{n}/{t}羽',
   'sa.cnt.shop':'{n}羽 出した ところ',
-  'sa.cnt.mv':'{n}手'
+  'sa.cnt.mv':'{n}手',
+  'upd.band':'新しい 版が 出ているよ',
+  'upd.store':'App Store で 見る',
+  'upd.later':'あとで',
+  'upd.set.title':'新しい 版',
+  'upd.set.body':'新しい 版（{v}）が 出ています。いまの 版でも、このまま あそべるよ。',
+  'upd.toggle':'新しい 版の 確認（1日に 1回、Apple の 公開の 窓口へ 問い合わせます）'
 });
 
 /*@file src/js/03_i18n_en.js*/
@@ -5280,6 +5331,11 @@ Game.i18n.add('en', {
   'pw.list.packs':'{n} birds ({p} packs)',
   'pw.packsLabel':'Bird packs you can meet when unlocked',
   'pw.price':'{price}  One time only\n(no monthly fees)',
+  'pw.buyNoPrice':'Unlock',
+  'pw.priceNoPrice':'One time only\n(no monthly fees)\nSee the price on the App Store purchase screen',
+  'pw.idNote':'Purchases belong to the Apple ID you are signed in with.',
+  'pw.pending':'Waiting for approval. It will unlock by itself once approved. Feel free to keep playing. (If it does not, tap Restore Purchases.)',
+  'zk.all.btnNoPrice':'Unlock Everything',
   'pw.freeNote':'1024 Mode, the 4×4 diner and the starter birds are free forever.',
   'pw.offline.release':'Looks like we cannot buy right now. Please check your connection and store settings, then try again.',
   'pw.offline.web':'Purchases are not available on the web version yet. They will work in the app.',
@@ -5414,6 +5470,8 @@ Game.i18n.add('en', {
     storePrices:{},
     setStorePrices:function(m){ var o = {}; Object.keys(m || {}).forEach(function(k){ if(m[k]) o[k] = String(m[k]); }); purchases.storePrices = o; Game.emit('entitlement', 'price'); },
     price:function(id){ return (purchases.storePrices && purchases.storePrices[id]) || (PRODUCTS[id] ? PRODUCTS[id].priceText : ''); },
+    /* d607: 価格が「確かか」。製品版は、ストアの値が 届くまで 金額を 断定しない（記念価格と 食いちがうため）。開発・公開ページは 仮の priceText で よい */
+    priceKnown:function(id){ return !!(purchases.storePrices && purchases.storePrices[id]) || !window.__RELEASE; },
     buy:function(id){ return Promise.resolve({ok:!!Game.config.fakePurchase, reason:Game.config.fakePurchase ? 'fake' : 'unavailable'}); },   // 外枠が、ストアの、購入に、置きかえる。{ok:true} を、返す
     restore:function(){ return Promise.resolve({ok:false, ids:[]}); }                                                                      // 購入の、復元（アプリを、入れなおしたとき）。{ok, ids:[…]} を、返す
   };
@@ -6446,11 +6504,15 @@ Game.birds.forEach(function(b){ var t = Game.oshiOf(b.id); if(t) b.oshi = t; });
    原因の見当: 160〜320px の 絵を、ブラウザに 約0.6倍へ 一気に 縮めさせると、iPhone（WebKit）では 輪郭が 崩れる。
    直し方: 2倍・1倍の 端末だけ、絵を、表示する 大きさ（実ピクセル）まで、半分ずつ・なめらかに 縮めた 絵に 差しかえる。
    元の 絵は 残し、大きさが 変わったら（回転など）元から やりなおす。3倍以上の 端末では 何もしない（そのままで きれい）。
+   d607（バグ調査 B2・C5〜8）: ①隠れて 作られた（大きさ0の）絵は、見えた 瞬間（ResizeObserver）に 縮める ②src が 外から 書きかえられたら、新しい 絵を 元として 扱う ③DPR は 毎回 読む（ズームで 3倍以上に なったら 元の 絵へ 戻す）④リサイズでは、大きさが かわった 絵だけ 縮め直す（少し 大きめは そのまま）⑤縮めた 絵の キャッシュは 上限つき。share/ の 大きい 絵（ファイル URL）は 対象に しない（読み込みの ちらつき・file:// で canvas が 使えない ため）。
    ===================================================================== */
 (function(){
-  var DPR = window.devicePixelRatio || 1;
-  if(DPR >= 2.5 || !window.MutationObserver || !document.createElement('canvas').getContext) return;
-  var cache = {}, queue = [], busy = false;
+  var cvOk = !!(window.MutationObserver && document.createElement('canvas').getContext);
+  if(!cvOk) return;
+  function dpr(){ return window.devicePixelRatio || 1; }   /* d607: 起動時の 1回では なく、毎回 読む（ブラウザの ズームで かわる） */
+  function on(){ return dpr() < 2.5; }
+  var cache = {}, keys = [], CACHE_MAX = 120, queue = [], busy = false, watch = null, watching = [];
+  function put(key, url){ if(!cache[key]){ keys.push(key); if(keys.length > CACHE_MAX){ delete cache[keys.shift()]; } } cache[key] = url; }   /* d607: 古い ものから 捨てる（メモリが ふえ続けない） */
   function shrink(img, src0, want){   /* want＝実ピクセルの 一辺。大きい 絵を、半分ずつ 縮めて、仕上げに ぴったりへ */
     var key = want + '|' + src0.length + '|' + src0.slice(-40);
     if(cache[key]) return cache[key];
@@ -6464,24 +6526,35 @@ Game.birds.forEach(function(b){ var t = Game.oshiOf(b.id); if(t) b.oshi = t; });
     var fw = Math.max(1, Math.round(w * k)), fh = Math.max(1, Math.round(h * k)), c1 = document.createElement('canvas'); c1.width = fw; c1.height = fh; var x1 = c1.getContext('2d'); if(!x1) return null;
     x1.imageSmoothingEnabled = true; x1.imageSmoothingQuality = 'high'; x1.drawImage(cur, 0, 0, fw, fh);
     var url; try{ url = c1.toDataURL('image/png'); }catch(e){ return null; }
-    cache[key] = url; return url;
+    put(key, url); return url;
   }
+  function setSrc(img, v){ img._fitOut = v; img.src = v; }   /* 自分で 書いた 値を おぼえる（外からの 書きかえと 見分ける） */
   function apply(img, src0, want, base){
     var url = shrink(base, src0, want); img._fitW = want; img._src0 = src0;
-    img.src = url || src0;
+    setSrc(img, url || src0);
+  }
+  function restore(img){ if(img._src0){ var s0 = img._src0; img._src0 = null; img._fitW = 0; if(img.getAttribute('src') === img._fitOut) setSrc(img, s0); } }   /* 元の 絵へ 戻す */
+  function external(img){ return !!img._src0 && img.getAttribute('src') !== img._fitOut; }   /* src が 外から 書きかえられた */
+  function wait(img){   /* 大きさ0（隠れている）: 見えた 瞬間に もういちど（d607） */
+    if(!window.ResizeObserver || img._fitWait) return;
+    if(!watch) watch = new ResizeObserver(function(es){ es.forEach(function(en){ var im = en.target; if(im.offsetWidth && im.offsetHeight){ watch.unobserve(im); im._fitWait = false; queue.push(im); } else if(!im.isConnected){ watch.unobserve(im); im._fitWait = false; } }); pump(); });
+    img._fitWait = true; try{ watch.observe(img); }catch(e){ img._fitWait = false; }
   }
   function fit(img){
     try{
       if(!img || img.tagName !== 'IMG' || !img.isConnected) return;
-      var cs = img.offsetWidth, ch = img.offsetHeight; if(!cs || !ch) return;   /* 大きさ0（見えない）ものは あとで */
+      if(!on()){ restore(img); return; }
+      if(external(img)){ img._src0 = null; img._fitW = 0; }   /* 新しい 絵を 元として あつかう */
+      var cs = img.offsetWidth, ch = img.offsetHeight; if(!cs || !ch){ wait(img); return; }
       var src0 = img._src0 || img.src; if(!src0 || src0.indexOf('data:image/') !== 0) return;
-      var want = Math.round(Math.max(cs, ch) * DPR);
+      var want = Math.round(Math.max(cs, ch) * dpr());
       if(img._fitW === want) return;
+      if(img._src0 && img._fitW && img._fitW >= want && img._fitW <= want * 1.25) return;   /* 少し 大きめなら そのまま（リサイズごとの やりなおしを へらす） */
       if(img._src0){   /* もう 縮めてある: 元の 絵から やりなおす */
-        var t = new Image(); t.onload = function(){ if(img.isConnected) apply(img, src0, want, t); }; t.src = src0; return;
+        var t = new Image(); t.onload = function(){ if(img.isConnected && img._src0 === src0 && !external(img)) apply(img, src0, want, t); }; t.src = src0; return;
       }
       if(img.complete && img.naturalWidth) apply(img, src0, want, img);
-      else img.addEventListener('load', function once(){ img.removeEventListener('load', once); if(!img._src0 && img.isConnected) apply(img, src0, want, img); });
+      else img.addEventListener('load', function once(){ img.removeEventListener('load', once); if(!img._src0 && img.isConnected) fit(img); });
     }catch(e){}
   }
   function scan(root){ var l = root.querySelectorAll ? root.querySelectorAll('.art img') : []; for(var i = 0; i < l.length; i++) queue.push(l[i]); if(root.matches && root.matches('.art img')) queue.push(root); pump(); }
@@ -6492,9 +6565,13 @@ Game.birds.forEach(function(b){ var t = Game.oshiOf(b.id); if(t) b.oshi = t; });
       busy = false; if(queue.length) pump();
     });
   }
-  new MutationObserver(function(ms){ ms.forEach(function(m){ for(var i = 0; i < m.addedNodes.length; i++){ var nd = m.addedNodes[i]; if(nd.nodeType === 1) scan(nd); } }); }).observe(document.documentElement, {childList:true, subtree:true});
+  new MutationObserver(function(ms){ ms.forEach(function(m){
+    if(m.type === 'attributes'){ var im = m.target; if(im.tagName === 'IMG' && external(im) && im.closest && im.closest('.art')){ queue.push(im); pump(); } return; }   /* d607: src の 外からの 書きかえ（自分の 書きこみは _fitOut と 同じなので 無視 → ループしない） */
+    for(var i = 0; i < m.addedNodes.length; i++){ var nd = m.addedNodes[i]; if(nd.nodeType === 1) scan(nd); } }); }).observe(document.documentElement, {childList:true, subtree:true, attributes:true, attributeFilter:['src']});
   var rt = 0; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ scan(document); }, 250); });
   window.addEventListener('load', function(){ scan(document); });
+  /* 試験・手当て用の 窓口（d607）: restoreAll＝ぜんぶ 元の 絵へ ／ rescan＝もういちど 全部 ／ stat＝キャッシュの 数 */
+  window.__artFit = {restoreAll:function(){ var l = document.querySelectorAll('.art img'); for(var i = 0; i < l.length; i++) restore(l[i]); }, rescan:function(){ scan(document); }, stat:function(){ return {cache:keys.length, max:CACHE_MAX, on:on(), dpr:dpr()}; }};
 })();
 
 /*@file src/js/11_art_mini.js*/
@@ -8412,146 +8489,86 @@ Game.share = (function(){
     fuse:{pill:'boss'},
     full:{pill:'full', arrows:1}
   };
+  /* ===== d608（本人の指摘「縦長すぎる」・最高責任者の案）: SNS（X・LINE・Instagram）で 切られない 形に やりなおし。
+     営業達成＝720×900（4:5）・ゲームオーバー＝720×960（3:4）。上＝ゲーム名・まん中＝結果の 言葉と 大きな数字・主役の 鳥さん（または 盤面の 図）。
+     URL・日付は 画像に 入れない（共有の 文章に 入る: runText）。進みぐあいの 帯は やめて、要素は 小さな 1行の タブに まとめた。 ===== */
+  function overHeroId(R){ if(R.birds && R.birds[0]) return R.birds[0].id; var b = (Game.birds || []).filter(function(q){ try{ return !q.hina && Game.art.has('char',q.id); }catch(e){ return false; } })[0]; return b ? b.id : null; }   /* 撮れた 鳥さんが いない ときも 標準の 鳥さんを 出す（空の 丸に しない） */
   function drawRoad(o, A){
     var R = o.road, over = !R.goal, W = 720, K = 2, F = ROADF, birds = R.birds || [], kind = over ? (OVER[R.kind] || {pill:'boss'}) : null, two = over && !!R.grid.before;
+    var H = 900, M = 28;   /* d608: どちらも 4:5 */
     var cv = document.createElement('canvas'); var x = cv.getContext('2d');
-    /* 要素の タブ（しばりの タブだけ 色）。高さを きめる ために 先に 行に 分ける */
-    x.font = '700 24px ' + F; var rows = [[]], rw = 0; (R.tabs || []).forEach(function(c){ var w = x.measureText(c.t).width + 32; if(rows[rows.length - 1].length && rw + 10 + w > W - 110){ rows.push([]); rw = 0; } rw += (rows[rows.length - 1].length ? 10 : 0) + w; rows[rows.length - 1].push({c:c, w:w}); });
-    var yTab = 500, yWhy = yTab + rows.length*52 + 34, yMid = yWhy + 28;
-    var midH = !over ? 462 : ((two ? 382 : 400) + (kind.legend ? 56 : 0) + (kind.arrows ? 78 : 0));
-    var H = yMid + midH + (birds.length ? 170 : 0) + 132;
     cv.width = W*K; cv.height = H*K; x.scale(K,K); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
     function rr(a,b,w,h,r){ x.beginPath(); if(x.roundRect) x.roundRect(a,b,w,h,r); else x.rect(a,b,w,h); }
     function grad(x0,y0,x1,y1,cols){ var g = x.createLinearGradient(x0,y0,x1,y1); cols.forEach(function(c,i){ g.addColorStop(i/(cols.length - 1),c); }); return g; }
     function text(t,a,b,size,col,wt,max){ x.fillStyle = col; x.textAlign = 'center'; var s = size; do{ x.font = (wt || 900) + ' ' + s + 'px ' + F; s--; }while(max && s > 12 && x.measureText(t).width > max); x.fillText(t,a,b); }
     function put(a,cx,cy,s){ if(!a) return; var k = Math.min(s/a.width, s/a.height); x.drawImage(a, cx - a.width*k/2, cy - a.height*k/2, a.width*k, a.height*k); }
-    x.fillStyle = grad(0,0,0,H, over ? ['#eef0f6','#d9d6e6'] : ['#fff4e2','#ffd3df']); x.fillRect(0,0,W,H);
-    x.fillStyle = 'rgba(255,255,255,.9)'; rr(32,32,W - 64,H - 64,40); x.fill(); x.lineWidth = 6; x.strokeStyle = over ? '#a9a3c4' : '#e0b84a'; x.stroke();
-    var title = o.title || ''; x.font = '900 62px ' + F; var tw = x.measureText(title).width + 90;
-    x.fillStyle = over ? '#4f4870' : grad(W/2 - tw/2,64,W/2 + tw/2,160,['#ffe58a','#ffc93c','#ffe58a']); rr(W/2 - tw/2,64,tw,96,48); x.fill(); text(title,W/2,134,62, over ? '#ffffff' : '#4a3000');
-    /* どこまで 進んだか。ゲームオーバーは「◯羽」＋ 札（d519・本人の決め ウ案） */
+    function star(cx,cy,r,col,al){ x.save(); x.globalAlpha = al == null ? 1 : al; x.fillStyle = col; x.beginPath(); [[0,-1],[.18,-.18],[1,0],[.18,.18],[0,1],[-.18,.18],[-1,0],[-.18,-.18]].forEach(function(k){ x.lineTo(cx + k[0]*r, cy + k[1]*r); }); x.closePath(); x.fill(); x.restore(); }
+    x.fillStyle = grad(0,0,0,H, over ? ['#fff1e6','#f6d6da'] : ['#fff4e2','#ffd3df']); x.fillRect(0,0,W,H);
+    x.fillStyle = 'rgba(255,255,255,.92)'; rr(M,M,W - 2*M,H - 2*M,40); x.fill(); x.lineWidth = 6; x.strokeStyle = over ? '#e0a99c' : '#e0b84a'; x.stroke();
+    /* 上: ゲーム名（ロゴ）。両わきに 小さな 飾り */
+    var brand = Game.t('sh.run.brand'); x.font = '900 40px ' + F; var bw = x.measureText(brand).width;
+    text(brand,W/2,88,40,'#b3365c'); x.fillStyle = over ? '#f0b9a8' : '#f0c25a'; [-1,1].forEach(function(s){ x.beginPath(); x.arc(W/2 + s*(bw/2 + 30),74,6,0,Math.PI*2); x.fill(); x.beginPath(); x.arc(W/2 + s*(bw/2 + 50),74,3.5,0,Math.PI*2); x.fill(); });
+    /* 見出しの 札 */
+    var title = o.title || '', ts = over ? 50 : 60, th = over ? 68 : 84, ty0 = 108; x.font = '900 ' + ts + 'px ' + F; var tw = x.measureText(title).width + 90;
+    x.fillStyle = over ? '#9c5a48' : grad(W/2 - tw/2,ty0,W/2 + tw/2,ty0 + th,['#ffe58a','#ffc93c','#ffe58a']); rr(W/2 - tw/2,ty0,tw,th,th/2); x.fill(); text(title,W/2,ty0 + th*.72,ts, over ? '#ffffff' : '#4a3000');
+    /* 要素の タブ（しばりの タブだけ 色）。1行だけ。はいらない 分は うしろから けずる */
+    var tabs0 = (R.tabs || []).slice(), tfs = over ? 26 : 30;   /* 2つまで（モード＋しばり か 手数）。「倍速」「連鎖」は 成績に 見えるので のせない（d608） */
+    var tabs = []; if(tabs0[0]) tabs.push(tabs0[0]); var t2 = tabs0.filter(function(c,i){ return i > 0 && c.on; })[0] || tabs0.filter(function(c){ return c.k === 'mv'; })[0] || (tabs0[1] && tabs0[1].k !== 'ch' ? tabs0[1] : null); if(t2) tabs.push(t2); x.font = '700 ' + tfs + 'px ' + F;
+    var tabW = function(c){ x.font = '700 ' + tfs + 'px ' + F; return x.measureText(c.t).width + 40; }, tabsW = function(l){ return l.reduce(function(s,c){ return s + tabW(c); },0) + 10*Math.max(0,l.length - 1); };
+    while(tabs.length > 1 && tabsW(tabs) > W - 2*M - 40) tabs.pop();
+    var th2 = over ? 44 : 46, drawTabs = function(ty){ if(!tabs.length) return; var tx = W/2 - tabsW(tabs)/2; tabs.forEach(function(c){ var on = !!c.on, w = tabW(c); rr(tx,ty,w,th2,th2/2); x.fillStyle = on ? '#9c3d5c' : '#ffffff'; x.fill(); x.lineWidth = 2; x.strokeStyle = on ? '#9c3d5c' : '#cbbba9'; x.stroke(); text(c.t,tx + w/2,ty + th2*.7,tfs,on ? '#ffffff' : '#5c463a',700); tx += w + 10; }); };
+    /* 撮れた 鳥さん（小さな 写真）。ゲームオーバーでは 下に 1列 */
+    var show = over ? [] : birds.slice(0, 1), more = 0;
+    var photoTile = function(p,tx0,ty0,TW,TH){ x.shadowColor = 'rgba(70,40,20,.22)'; x.shadowBlur = 10; x.shadowOffsetY = 4; x.fillStyle = p.par ? grad(tx0,ty0,tx0 + TW,ty0 + TH,PRISM) : '#ffffff'; rr(tx0,ty0,TW,TH,10); x.fill(); x.shadowColor = 'transparent'; x.shadowOffsetY = 0; if(p.id != null) put(A.photos[p.id],tx0 + TW/2,ty0 + TH*.5,Math.min(TW,TH) - 10); else { x.fillStyle = '#fff3c9'; rr(tx0,ty0,TW,TH,10); x.fill(); text('+' + more,tx0 + TW/2,ty0 + TH*.64,TH*.36,'#5a3d00'); } };
+    var tiles = show.concat(more > 0 ? [{id:null}] : []);
     var ns = String(R.n);
     if(over){
-      var unit = Game.t('sh.run.unit'), pill = Game.t('sh.over.pill.' + kind.pill);
-      x.font = '900 120px ' + F; var a0 = x.measureText(ns).width; x.font = '900 60px ' + F; var a1 = x.measureText(unit).width; x.font = '900 34px ' + F; var pw = x.measureText(pill).width + 56;
-      var sx = W/2 - (a0 + 6 + a1 + 28 + pw)/2;
-      x.textAlign = 'left'; x.fillStyle = '#3b2a22'; x.font = '900 120px ' + F; x.fillText(ns, sx, 292); x.font = '900 60px ' + F; x.fillText(unit, sx + a0 + 6, 290);
-      var px0 = sx + a0 + 6 + a1 + 28; x.fillStyle = '#ffe3ea'; rr(px0,216,pw,66,33); x.fill(); x.lineWidth = 4; x.strokeStyle = '#c62f4f'; x.stroke(); text(pill,px0 + pw/2,261,34,'#a8263f');
+      /* d608（本人の決め）: ゲームオーバーの 共有画像から 盤面の 図（1手前・最後・矢印・凡例）を ぜんぶ はずした。
+         図の 種類 kind（OVER 表）と 記録 R.lose は のこす（ゲーム内の 結果画面の 図と 表の 整合の ため）。ここでは 描かない。
+         並び: ゲーム名 → 見出し → 今回の 記録（数字）→ 主役の 鳥さん → 理由の 1文 → タブ → App Store */
+      var unit = Game.t('sh.run.unit');
+      x.font = '900 116px ' + F; var a0 = x.measureText(ns).width; x.font = '900 60px ' + F; var a1 = x.measureText(unit).width, sx = W/2 - (a0 + 8 + a1)/2;
+      x.textAlign = 'left'; x.fillStyle = '#3b2a22'; x.font = '900 116px ' + F; x.fillText(ns,sx,292); x.font = '900 60px ' + F; x.fillStyle = '#6f564a'; x.fillText(unit,sx + a0 + 8,290);
+      var hx = W/2, hy = 500, hr = 150;
+      x.shadowColor = 'rgba(120,70,40,.22)'; x.shadowBlur = 22; x.shadowOffsetY = 8; x.fillStyle = grad(hx,hy - hr,hx,hy + hr,['#fffdf8','#ffe6dc']); x.beginPath(); x.arc(hx,hy,hr,0,Math.PI*2); x.fill(); x.shadowColor = 'transparent'; x.shadowOffsetY = 0; x.lineWidth = 8; x.strokeStyle = '#e8bfae'; x.stroke();
+      if(A.hero) put(A.hero,hx,hy + 4,hr*1.64);
+      if(A.dish){ var dx2 = hx - hr*.8, dy2 = hy + hr*.72; x.shadowColor = 'rgba(120,70,40,.28)'; x.shadowBlur = 16; x.shadowOffsetY = 6; x.fillStyle = '#ffffff'; x.beginPath(); x.arc(dx2,dy2,56,0,Math.PI*2); x.fill(); x.shadowColor = 'transparent'; x.shadowOffsetY = 0; x.lineWidth = 6; x.strokeStyle = '#e8bfae'; x.stroke(); put(A.dish,dx2,dy2,84); }   /* 料理の 皿（営業達成と 同じ 置き場所） */
+      text(Game.t('sh.road.servedOver'),W/2,338,32,'#6f564a',900,W - 2*M - 40);
+      var hb = Game.birdById(overHeroId(R));
+      if(hb) text(hb.name || hb.species || '',W/2,706,42,'#3b2a22',900,W - 140);
+      /* 理由は 1つの 文（長いときは 2行まで・文節の まとまりを 保つ） */
+      x.font = '900 30px ' + F; var why = R.why || '', ly = 754;
+      if(x.measureText(why).width <= W - 2*M - 60) text(why,W/2,ly,30,'#7a4a3a',900);
+      else { var parts = noOrphan(wrapText(x,why,(x.measureText(why).width/2) + 40)); parts.slice(0,2).forEach(function(l,i){ text(l,W/2,ly - 14 + i*38,30,'#7a4a3a',900,W - 2*M - 40); }); }
+      drawTabs(772);
     } else {
-      var of = Game.t('sh.road.of', {n:R.total}); x.font = '900 140px ' + F; var nw = x.measureText(ns).width; x.font = '900 44px ' + F; var ow = x.measureText(of).width, x0 = W/2 - (nw + 14 + ow)/2;
-      x.textAlign = 'left'; x.fillStyle = '#3b2a22'; x.font = '900 140px ' + F; x.fillText(ns, x0, 300); x.fillStyle = '#6f564a'; x.font = '900 44px ' + F; x.fillText(of, x0 + nw + 14, 298);
-    }
-    /* 道のり（王冠＝おえらいさん。さいごの 1つは 最終ボス） */
-    var ry = 420, rx0 = 90, rx1 = 620, at = function(v){ return rx0 + (rx1 - rx0)*Math.max(0, Math.min(1, v/R.total)); };
-    function crown(cx,cy,s,col){ x.fillStyle = col; x.beginPath(); x.moveTo(cx - s,cy + s*.6); x.lineTo(cx - s,cy - s*.5); x.lineTo(cx - s*.45,cy); x.lineTo(cx,cy - s*.8); x.lineTo(cx + s*.45,cy); x.lineTo(cx + s,cy - s*.5); x.lineTo(cx + s,cy + s*.6); x.closePath(); x.fill(); }
-    x.lineCap = 'round'; x.lineWidth = 18; x.strokeStyle = '#e6ddd0'; x.beginPath(); x.moveTo(rx0,ry); x.lineTo(rx1,ry); x.stroke();
-    if(R.n > 0){ x.strokeStyle = over ? '#8f86b8' : '#ffb52e'; x.beginPath(); x.moveTo(rx0,ry); x.lineTo(at(R.n),ry); x.stroke(); }
-    for(var v = R.step; v <= R.total; v += R.step){
-      var done = !over || v < R.n, big = v === R.total ? 24 : 20; x.fillStyle = done ? '#fff3c9' : '#f2eee8'; x.beginPath(); x.arc(at(v),ry,big,0,Math.PI*2); x.fill(); x.lineWidth = 3; x.strokeStyle = done ? '#c99a1e' : '#b9b0a2'; x.stroke(); crown(at(v),ry,big/2,done ? '#b07d00' : '#a99f90'); text(String(v),at(v),ry + 54,22,'#6f564a',700);
-    }
-    var last = over && R.final && A.boss;
-    if(last){ x.fillStyle = '#ffe3ea'; x.beginPath(); x.arc(rx1,ry,34,0,Math.PI*2); x.fill(); x.lineWidth = 5; x.strokeStyle = '#c62f4f'; x.stroke(); put(A.boss,rx1,ry + 2,56); x.fillStyle = 'rgba(255,255,255,.96)'; x.fillRect(rx1 - 80,ry + 36,150,30); text(Game.t('sh.over.lastBoss'),rx1 - 12,ry + 60,22,'#c62f4f'); }
-    text('0',rx0,ry + 54,22,'#6f564a',700);
-    var mx = at(R.n), lab = Game.t(over ? 'sh.road.here' : 'sh.road.goal'), mt = last ? 36 : 26; x.fillStyle = over ? '#4f4870' : '#b3365c'; x.beginPath(); x.moveTo(mx,ry - mt); x.lineTo(mx - 12,ry - mt - 20); x.lineTo(mx + 12,ry - mt - 20); x.fill();
-    x.font = '900 24px ' + F; var lw = x.measureText(lab).width + 28, lx = Math.max(52, Math.min(mx - lw/2, W - 52 - lw)); rr(lx,ry - mt - 58,lw,40,20); x.fill(); text(lab,lx + lw/2,ry - mt - 29,24,'#ffffff');
-    /* 要素の タブ */
-    var ty = yTab; rows.forEach(function(r){ var w = r.reduce(function(s,q){ return s + q.w; },0) + 10*(r.length - 1), tx = W/2 - w/2; r.forEach(function(q){ var on = !!q.c.on; rr(tx,ty,q.w,42,12); x.fillStyle = on ? '#9c3d5c' : '#ffffff'; x.fill(); x.lineWidth = 2; x.strokeStyle = on ? '#9c3d5c' : '#cbbba9'; x.stroke(); text(q.c.t,tx + q.w/2,ty + 29,24,on ? '#ffffff' : '#5c463a',700); tx += q.w + 10; }); ty += 52; });
-    text(R.why,W/2,yWhy,30, over ? '#a8263f' : '#3b2a22',900,W - 110);
-    var y = yMid;
-    if(over){
-      var N = R.grid.n, PAL = (Game.play && Game.play.PAL) || [], L = R.lose || {};
-      var boom = function(cx,cy,r){ x.beginPath(); for(var i = 0; i < 20; i++){ var a = i*Math.PI/10, d = i % 2 ? r*.5 : r; x.lineTo(cx + Math.cos(a)*d, cy + Math.sin(a)*d); } x.closePath(); x.fillStyle = '#ffd54a'; x.fill(); x.lineWidth = 3; x.strokeStyle = '#d9421f'; x.stroke(); };
-      var danger = function(px,py,T,fill){ if(fill){ x.fillStyle = 'rgba(214,58,38,.3)'; rr(px,py,T,T,T*.18); x.fill(); } x.lineWidth = Math.max(3, T*.06); x.strokeStyle = '#d63a26'; x.setLineDash([T*.18,T*.1]); rr(px + 2,py + 2,T - 4,T - 4,T*.16); x.stroke(); x.setLineDash([]); };
-      var ring = function(cx,cy,T){ x.lineWidth = Math.max(4, T*.07); x.strokeStyle = '#c62f4f'; x.beginPath(); x.arc(cx,cy,T*.62,0,Math.PI*2); x.stroke(); };
-      /* 盤面: phase 1＝1手前・2＝最後。負け方ごとの しるしは R.lose（55_balloon.js が 残す）から */
-      var board = function(bx,by,size,tiles,cust,phase){
-        var G = size*.02, T = (size - G*(N + 1))/N, P = function(a){ return G + a*(T + G); };
-        var cell = function(c){ return [bx + P(c[0]), by + P(c[1])]; }, mid = function(c){ return [bx + P(c[0]) + T/2, by + P(c[1]) + T/2]; };
-        x.fillStyle = '#e8d5bd'; rr(bx,by,size,size,size*.05); x.fill();
-        for(var i = 0; i < N*N; i++){ x.fillStyle = '#f3e6d2'; rr(bx + P(i % N),by + P(i/N | 0),T,T,T*.18); x.fill(); }
-        if(phase === 2 && R.kind === 'line') (L.cells || []).forEach(function(c){ var q = cell(c); x.fillStyle = 'rgba(214,58,38,.3)'; rr(q[0],q[1],T,T,T*.18); x.fill(); });
-        var tile = function(t,al){
-          var px = bx + P(t.x), py = by + P(t.y), lv = Math.max(1, Math.round(Math.log(Math.max(2,t.v || 2))/Math.LN2)), c = PAL[Math.min(lv,11) - 1] || ['#ffe9b8','#ffc864'];
-          if(t.w || t.hid) c = t.w ? ['#fff3c9','#ffd75a'] : ['#ddd6ea','#c6bddb'];
-          x.globalAlpha = al; x.fillStyle = grad(px,py,px + T,py + T,c); rr(px,py,T,T,T*.18); x.fill();
-          if(t.w || t.hid){ text(t.w ? '★' : '？',px + T/2,py + T*.68,T*.52,'#4a3000'); }
-          else {
-            put(A.foods[t.v],px + T/2,py + T*.42,T*.62); text(String(t.v),px + T/2,py + T*.93,Math.max(13, T*.2),'#3b2a22');
-            if(t.kg){ x.lineWidth = Math.max(3, T*.07); x.strokeStyle = '#e0a800'; rr(px + 2,py + 2,T - 4,T - 4,T*.16); x.stroke(); }
-          }
-          x.globalAlpha = 1;
-        };
-        (tiles || []).forEach(function(t){ tile(t,1); });
-        (cust || []).forEach(function(c){ var m = mid([c.x,c.y]); put(A.cust[c.key],m[0],m[1],T*1.05); });
-        if(R.kind === 'line'){
-          (L.cells || []).forEach(function(c){ var q = cell(c); danger(q[0],q[1],T,false); });
-          if(phase === 2) (L.gone || []).forEach(function(t){ var m = mid([t.x,t.y]); boom(m[0],m[1],T*.52); put(A.foods[t.v],m[0],m[1] - T*.05,T*.46); text(String(t.v),m[0],m[1] + T*.36,T*.22,'#7a1200'); });
-        } else if(R.kind === 'courier' && L.who){
-          var w = mid([L.who.x,L.who.y]);
-          if(phase === 2){ x.globalAlpha = .35; put(A.cust[L.who.key],w[0],w[1],T*1.05); x.globalAlpha = 1; ring(w[0],w[1],T); }
-          x.fillStyle = '#fff'; x.beginPath(); x.arc(w[0] + T*.32,w[1] - T*.34,T*.23,0,Math.PI*2); x.fill(); x.lineWidth = 3; x.strokeStyle = '#c62f4f'; x.stroke(); text(phase === 1 ? '1' : '0',w[0] + T*.32,w[1] - T*.26,Math.max(13,T*.24),'#c62f4f');
-        } else if(R.kind === 'munch' || R.kind === 'split'){
-          (L.tiles || []).forEach(function(t){ var m = mid([t.x,t.y]); if(phase === 2 && R.kind === 'munch') tile(t,.38); ring(m[0],m[1],T); });
-        } else if(R.kind === 'fuse' && L.x != null){ var f = mid([L.x,L.y]); ring(f[0],f[1],T); }
-      };
-      /* スワイプの 向き: 1手前の 盤面の 上に 指の あと（d519・本人の指摘: 盤面の あいだに 矢印を 置くと 時間の 向きに 見える） */
-      var swipe = function(bx,by,size,dir){
-        var ang = {right:0, down:Math.PI/2, left:Math.PI, up:-Math.PI/2}[dir]; if(ang == null) return false; var l = size*.3;
-        x.save(); x.translate(bx + size/2,by + size/2); x.rotate(ang);
-        var g = x.createLinearGradient(-l,0,l,0); g.addColorStop(0,'rgba(80,40,60,0)'); g.addColorStop(1,'rgba(80,40,60,.78)'); x.fillStyle = g;
-        x.beginPath(); x.moveTo(-l,-5); x.lineTo(l - 34,-17); x.lineTo(l - 34,-34); x.lineTo(l + 16,0); x.lineTo(l - 34,34); x.lineTo(l - 34,17); x.lineTo(-l,5); x.closePath(); x.fill(); x.lineWidth = 4; x.strokeStyle = 'rgba(255,255,255,.9)'; x.stroke();
-        x.beginPath(); x.arc(-l,0,19,0,Math.PI*2); x.fillStyle = 'rgba(255,255,255,.95)'; x.fill(); x.lineWidth = 5; x.strokeStyle = '#9c3d5c'; x.stroke(); x.restore(); return true;
-      };
-      var num = function(cx,cy,n){ x.fillStyle = '#c62f4f'; x.beginPath(); x.arc(cx,cy,17,0,Math.PI*2); x.fill(); text(String(n),cx,cy + 8,24,'#fff'); };
-      var tk = OVER[R.kind] ? R.kind : 'full', end;
-      if(two){
-        num(74,y + 20,1); text(Game.t('sh.over.t1.' + tk),208,y + 28,25,'#3b2a22',900,220); num(414,y + 20,2); text(Game.t('sh.over.t2.' + tk),550,y + 28,25,'#3b2a22',900,220);
-        board(56,y + 46,270,R.grid.before,R.grid.beforeCust,1); board(394,y + 46,270,R.grid.after,R.grid.cust,2);
-        x.fillStyle = '#b9b0a2'; x.beginPath(); x.moveTo(347,y + 163); x.lineTo(375,y + 181); x.lineTo(347,y + 199); x.closePath(); x.fill();
-        if(swipe(56,y + 46,270,R.grid.dir)){ var st = Game.t('sh.over.swipe', {d:Game.t('sh.road.dir.' + R.grid.dir)}); x.font = '900 24px ' + F; var sw = x.measureText(st).width + 34, sl = Math.max(46, 191 - sw/2); x.fillStyle = '#4f4870'; rr(sl,y + 328,sw,42,21); x.fill(); text(st,sl + sw/2,y + 357,24,'#fff'); }
-        end = y + 382;
-      } else {   /* 再開した 直後など、1手前が のこって いない ときは 最後の 盤面だけ */
-        text(Game.t('sh.road.last'),W/2,y + 28,26,'#7a5a45'); board(W/2 - 175,y + 46,350,R.grid.after,R.grid.cust,2); end = y + 400;
-      }
-      if(kind.legend){
-        x.fillStyle = 'rgba(214,58,38,.34)'; rr(150,end + 10,30,30,7); x.fill(); x.lineWidth = 3; x.strokeStyle = '#d63a26'; x.setLineDash([7,4]); x.stroke(); x.setLineDash([]); text(Game.t('sh.over.legend.danger'),245,end + 34,23,'#3b2a22',700);
-        boom(390,end + 25,19); text(Game.t('sh.over.legend.boom'),540,end + 34,23,'#3b2a22',700);
-        end += 56;
-      }
-      if(kind.arrows){
-        ['↑','↓','←','→'].forEach(function(a,i){ var cx = W/2 - 99 + i*66; x.fillStyle = '#f1e6d6'; rr(cx - 25,end + 6,50,50,12); x.fill(); text(a,cx,end + 42,30,'#8a7767'); text('×',cx + 17,end + 56,32,'#c62f4f'); });
-      }
-    } else {
-      var hx = W/2, hy = y + 190, hr = 175, par = R.hero && R.hero.prism;
+      /* 営業達成: 数字の 意味（お客さんに 出せた）→ 大きな 主役の 鳥さん ＋ 料理 ＋ 小さな 写真（最大2枚）（d608・最高責任者の指摘） */
+      var unitG = Game.t('sh.run.unit'); x.font = '900 116px ' + F; var g0 = x.measureText(ns).width; x.font = '900 60px ' + F; var g1 = x.measureText(unitG).width, gx = W/2 - (g0 + 8 + g1)/2;
+      x.textAlign = 'left'; x.fillStyle = '#3b2a22'; x.font = '900 116px ' + F; x.fillText(ns,gx,292); x.font = '900 60px ' + F; x.fillStyle = '#6f564a'; x.fillText(unitG,gx + g0 + 8,290);
+      text(Game.t('sh.road.served'),W/2,338,32,'#6f564a',900,W - 2*M - 40);
+      var hx = W/2, hy = 500, hr = 150, par = R.hero && R.hero.prism;
+      [[150,410,20,.9],[596,400,16,.8],[110,700,14,.7],[614,690,18,.9],[206,380,10,.7]].forEach(function(s2){ star(s2[0],s2[1],s2[2], par ? '#b9a3ff' : '#f0b429', s2[3]); });
+      x.shadowColor = 'rgba(120,80,20,.25)'; x.shadowBlur = 24; x.shadowOffsetY = 8;
       x.fillStyle = par ? grad(hx - hr,hy - hr,hx + hr,hy + hr,['#ffdcea','#fff3cf','#dcf6e8','#d8efff','#e9e0ff','#ffdcea']) : grad(hx,hy - hr,hx,hy + hr,['#fffdf0','#ffe9b8']);
-      x.beginPath(); x.arc(hx,hy,hr,0,Math.PI*2); x.fill(); x.lineWidth = 7; x.strokeStyle = par ? '#b9a3ff' : '#efc98a'; x.stroke();
-      put(A.hero,hx,hy,hr*1.65);
+      x.beginPath(); x.arc(hx,hy,hr,0,Math.PI*2); x.fill(); x.shadowColor = 'transparent'; x.shadowOffsetY = 0; x.lineWidth = 8; x.strokeStyle = par ? '#b9a3ff' : '#efc98a'; x.stroke();
+      put(A.hero,hx,hy + 4,hr*1.64);
+      /* 料理を ひとつ（ゲームが 何かを つたえる）: 左の 丸い 皿 */
+      if(A.dish){ var dx = hx - hr*.8, dy = hy + hr*.72; x.shadowColor = 'rgba(120,80,20,.28)'; x.shadowBlur = 16; x.shadowOffsetY = 6; x.fillStyle = '#ffffff'; x.beginPath(); x.arc(dx,dy,56,0,Math.PI*2); x.fill(); x.shadowColor = 'transparent'; x.shadowOffsetY = 0; x.lineWidth = 6; x.strokeStyle = '#efc98a'; x.stroke(); put(A.dish,dx,dy,84); }
+      tiles.forEach(function(p){ photoTile(p, hx + hr*.8 - 38, hy + hr*.72 - 46, 76, 92); });
       var bd = R.hero ? Game.birdById(R.hero.id) : null;
-      if(bd){ text(Game.t('sh.road.reward'),W/2,y + 394,24,'#7a5a45',700); text((bd.name || bd.species || '') + (par ? '（' + Game.t('sh.run.par') + '）' : ''),W/2,y + 430,38,'#3b2a22',900,W - 120); }
+      if(bd){ text(Game.t('sh.road.reward'),W/2,704,28,'#7a5a45',700); text((bd.name || bd.species || '') + (par ? '（' + Game.t('sh.run.par') + '）' : ''),W/2,748,44,'#3b2a22',900,W - 140); }
+      drawTabs(770);
     }
-    y = yMid + midH;
-    if(birds.length){
-      text(Game.t('sh.road.photos', {n:birds.length}),W/2,y + 30,26,'#7a5a45',700);
-      var show = birds.slice(0, birds.length > 6 ? 5 : 6), more = birds.length - show.length, TW = 92, GP = 10, cn = show.length + (more > 0 ? 1 : 0), tx0 = (W - (cn*TW + (cn - 1)*GP))/2, ty0 = y + 48;
-      show.forEach(function(p){ x.shadowColor = 'rgba(70,40,20,.22)'; x.shadowBlur = 10; x.shadowOffsetY = 4; x.fillStyle = p.par ? grad(tx0,ty0,tx0 + TW,ty0 + 106,PRISM) : '#ffffff'; rr(tx0,ty0,TW,106,8); x.fill(); x.shadowColor = 'transparent'; x.shadowOffsetY = 0; put(A.photos[p.id],tx0 + TW/2,ty0 + 52,TW - 12); tx0 += TW + GP; });
-      if(more > 0){ x.fillStyle = '#fff3c9'; rr(tx0,ty0,TW,106,8); x.fill(); text('+' + more,tx0 + TW/2,ty0 + 66,34,'#5a3d00'); }
-    }
-    text(Game.t('sh.run.brand'),W/2,H - 84,30,'#b3365c');
-    var url = shareUrl().replace(/^https?:\/\//,''); text((o.d ? dateText(o.d) : '') + (url ? '　' + url : ''),W/2,H - 52,22,'#7a5a45',500,W - 112);
+    text(Game.t('sh.road.store'),W/2,H - M - 16,22,'#8a6f5e',700,W - 2*M - 40);
     return cv;
   }
   function roadArt(o){   /* 道のりの 画像に のせる 絵を そろえる */
-    var R = o.road, A = {foods:{}, cust:{}, photos:{}, hero:null, boss:null}, jobs = [];
+    var R = o.road, A = {foods:{}, cust:{}, photos:{}, hero:null, boss:null, dish:null}, jobs = [];
     function job(map, key, make){ if(key == null || key in map) return; map[key] = null; jobs.push(Promise.resolve().then(make).then(function(img){ map[key] = img; }, function(){})); }
     function food(t){ if(t && !t.w && !t.hid) job(A.foods, t.v, function(){ return artImage(Game.art.food(t.v,'e')); }); }
     function bird(c){ if(c && c.key) job(A.cust, c.key, function(){ return artImage(Game.art.char(c.key)); }); }
-    if(R.goal){ if(R.hero) jobs.push(mainArt(R.hero.id).then(function(m){ A.hero = m && m.img; }, function(){})); }
-    else {
-      var L = R.lose || {};
-      [R.grid.before, R.grid.after, L.gone, L.tiles].forEach(function(l){ (l || []).forEach(food); });
-      (R.grid.cust || []).concat(R.grid.beforeCust || []).forEach(bird); bird(L.who);
-      if(R.final && R.bossKey) jobs.push(Promise.resolve().then(function(){ return artImage(Game.art.char(R.bossKey)); }).then(function(img){ A.boss = img; }, function(){}));
-    }
+    if(R.goal){ jobs.push(Promise.resolve().then(function(){ return artImage(Game.art.food(64,'e')); }).then(function(img){ A.dish = img; }, function(){})); if(R.hero) jobs.push(mainArt(R.hero.id).then(function(m){ A.hero = m && m.img; }, function(){})); }
+    else { var hid = overHeroId(R); jobs.push(Promise.resolve().then(function(){ return artImage(Game.art.food(64,'e')); }).then(function(img){ A.dish = img; }, function(){})); if(hid != null) jobs.push(mainArt(hid).then(function(m){ A.hero = m && m.img; }, function(){})); }   /* d608: 負けの 画像は 盤面を 描かない。主役＝今回 いちばん めずらしい 鳥さん */
     (R.birds || []).slice(0,6).forEach(function(p){ job(A.photos, p.id, function(){ return artImage(Game.art.char(p.id)); }); });
     return Promise.all(jobs).then(function(){ return A; });
   }
@@ -8650,7 +8667,7 @@ Game.share = (function(){
     return cv;
   }
   /* 結果を 見せる（d457・本人の決め「1つに まとめる」）: 画像 → 「送る」（画像と 文章を いっしょに）→ 画像を 直接 送れない 端末は 長押しで 保存。「文章を コピー」は いつも 出す（送り先の アプリが 文章を 落とすことが あるため）。o.text＝送る 文章（URL なし）。URL は 版ごと（Game.platform.shareUrl） */
-  function runText(o){ var base = o.text || (Game.t('sh.run.brand') + ' ' + (o.title || '') + '　' + (o.n | 0) + (o.unit != null ? o.unit : Game.t('sh.run.unit'))), url = shareUrl(); return base + (url ? '\n' + url : ''); }
+  function runText(o){ var base = o.text || (Game.t('sh.run.brand') + ' ' + (o.title || '') + '　' + (o.n | 0) + (o.unit != null ? o.unit : Game.t('sh.run.unit'))), url = shareUrl(), tag = Game.t('sh.run.tag'); if(base.indexOf(tag) < 0) base += '\n' + tag; return base + (url ? '\n' + url : ''); }   /* d608: ハッシュタグを 文の うしろ・URL の まえに 1つ */
   function runCard(o){
     var root = el('div','bdCard'), msg = el('p',null,Game.t('sh.making')); root.appendChild(msg);
     var d = Game.ui.open({title:o.win || Game.t('sh.run.window'), content:root, cls:'bdWin', actions:[{label:Game.t('ui.close'), kind:'primary'}]});
@@ -9158,7 +9175,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
   }
   /* ===== プリズム券（d295・本人の決め）: ログインの スタンプカード（5つ）で もらう。持てるのは 1枚まで（store の prismTicket）。
      つかうと、いま 席にいる お客さんの うち 盤面で えらんだ 1羽が プリズムの お客さんに なる（d605: 対象が 1羽だけなら すぐ 決まる・0羽なら 何も 起きない・ボスは 対象外）（帰るとき かならず 撮れる＝既存の c.par）。
-     対象: 鳥さんの 絵がある（ずかんの 鳥さん。ずかんに まだ いなくても よい＝撮れると ふつうの 登録も いっしょに）・まだ その鳥さんの プリズムを もっていない・まだ プリズムに なっていない。グルメさん・団体は 対象外（写真の 対象外と 同じ）。ボス・ボスの おともは 対象。 ===== */
+     対象: 鳥さんの 絵がある（ずかんの 鳥さん。ずかんに まだ いなくても よい＝撮れると ふつうの 登録も いっしょに）・まだ その鳥さんの プリズムを もっていない・まだ プリズムに なっていない。グルメさん・団体・ボス・ボスの おとも・敵（道具屋ツバメなど）は 対象外（d605・d607 で コメントを 現状に そろえた）。 ===== */
   function prismTargets(S){
     if(!S || !S.free || !Game.birdById || !Game.zukan) return [];
     return S.cust.filter(function(c){ if(c.done || c.par || c.grp || c.boss || c.esc || c.en || c.kind === 'gourmet') return false;   /* d605: ボス・おとも・敵は えらべない */
@@ -9417,7 +9434,12 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
   }
   function extraHitSeat(S,p,r){   /* この席に 注文 r の お客さんが 座ったら、すぐ はさみ・おつりで 成り立つか */
     if(FOOD[r] == null) return false; var C = {id:-92, x:p[0], y:p[1], kind:'normal', req:[r], got:0}, hit = false; S.cust.push(C);
-    try{ var out = []; extraMatches(S, [C], out, {}, true); hit = out.length > 0; }catch(e){ hit = false; }
+    try{ var out = []; extraMatches(S, [C], out, {}, true); hit = out.length > 0 || unlockedBy(S,[C]); }catch(e){ hit = false; }   /* d608: 座る 本人だけでなく、となりの 既存客の L字が 解禁されて 出るのも さける */
+    S.cust.pop(); return hit;
+  }
+  function unlockSeat(S,p){   /* d608: 注文の 指定が なくても、この 席に 座ると となりの 既存客の L字が 解禁されて すぐ 出る なら true */
+    var C = {id:-93, x:p[0], y:p[1], kind:'normal', req:[8], got:0}, hit = false; S.cust.push(C);
+    try{ hit = unlockedBy(S,[C]); }catch(e){ hit = false; }
     S.cust.pop(); return hit;
   }
   /* 数字を、指定して、材料を、置く（同じ数字が、となりに、ならばない場所を、先に）。置けなければ null */
@@ -9597,8 +9619,8 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       var pool = tiers[i](); if(noCorner) pool = pool.filter(function(p){ return !cornerLike(S,p); }); if(isolate) pool = pool.filter(function(p){ return !S.cust.some(function(c){ return !c.done && Math.abs(c.x - p[0]) + Math.abs(c.y - p[1]) === 1; }); });   /* 複数注文のお客さんは、だれとも、隣り合わない席だけ（本人の決め・d105） */
       if(near) pool = pool.filter(function(p){ return near.some(function(q){ return Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]) === 1 && !wallBetween(S,q[0],q[1],p[0],p[1]); }); });
       if(!pool.length) continue;
-      if(avoid && avoid.length){   /* すぐ出せる料理の、となりには、座らない（スワイプの楽しみを、のこす・d129）。この段階で、避けられなければ、つぎの段階へ。どこにも、なければ、避けずに、最初の段階の席に（d131） */
-        var xo = extraOn(), pf = pool.filter(function(p){ return !S.grid.some(function(t){ return avoid.indexOf(t.v) >= 0 && Math.abs(t.x - p[0]) + Math.abs(t.y - p[1]) === 1 && !wallBetween(S,t.x,t.y,p[0],p[1]); }) && !(xo && avoid.some(function(r){ return extraHitSeat(S,p,r); })); });   /* d579: はさみ・おつりで すぐ 成り立つ 席も さける */
+      if((avoid && avoid.length) || extraOn()){   /* すぐ出せる料理の、となりには、座らない（スワイプの楽しみを、のこす・d129）。この段階で、避けられなければ、つぎの段階へ。どこにも、なければ、避けずに、最初の段階の席に（d131） */
+        var xo = extraOn(), av = avoid || [], pf = pool.filter(function(p){ return !S.grid.some(function(t){ return av.indexOf(t.v) >= 0 && Math.abs(t.x - p[0]) + Math.abs(t.y - p[1]) === 1 && !wallBetween(S,t.x,t.y,p[0],p[1]); }) && !(xo && (av.some(function(r){ return extraHitSeat(S,p,r); }) || (!av.length && unlockSeat(S,p)))); });   /* d579: はさみ・おつりで すぐ 成り立つ 席も さける。d608: となりの 既存客の L字が 解禁される 席も（注文の 指定が ない 座りかたでも） */
         if(!pf.length){ if(!fb) fb = pool; continue; }
         pool = pf;
       }
@@ -9953,6 +9975,10 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
   function isMad(S,c){ return !!c && !c.done && ((c.en && (c.lv | 0) === 2) || (c.boss && bossHard(c,S))); }   /* d565（本人の決め）: 怒っている＝レベル2の 厄介な お客さん／本気の おえらいさん。その 鳥さんの 動きだけ 1.25倍速（MAD_RATE） */
   var MAD_RATE = 1.25;
   function bossOne(S){ return (S && S.cust) ? S.cust.filter(function(q){ return q.boss && !q.done; })[0] : null; }
+  /* d609（本人の決め）: お茶は ボス戦では「次の 敵の 攻撃を 1手 おくらせる」。bo.tz＝この 戦いで つかった（1戦に 1個）／bo.tzAt＝1手 とばす 手（その 手は 技の 番を 休む＝予告中の 技も 1手 のびる）。
+     いつもの 技の 時計 k も 1手 うしろへ（間隔は そのまま）。かまくら中（bo.kam）は 攻撃が 無いので つかえない */
+  function bossK(S,bo,m){ var gl = S.free && S.free.gl; return m - ((gl && gl.bt) | 0) - ((bo && bo.tzAt != null && m >= bo.tzAt) ? 1 : 0); }
+  function teaBoss(S){ var bo = (S && S.free && S.free.gl) ? bossOne(S) : null; if(!bo) return null; return bo.kam ? 'kam' : bo.tz ? 'used' : 'ok'; }   /* null＝ボス戦では ない／'ok'＝つかえる／'used'＝この 戦いでは つかった／'kam'＝かまくら中 */
   function bossMoves(S){ var st = S && S.free && S.free.gl ? bossStage(S) : null; if(!st) return []; var seen = {}; return st.a.concat(st.b).filter(function(k){ var f = !seen[k]; seen[k] = 1; return f; }).map(function(k){ return Game.t('boss.sk.' + k); }).concat(st.munch ? [Game.t('boss.sk.munch')] : []).concat((Game.balloon && Game.balloon.ON) ? Game.balloon.names(bossIdx(S)) : [] /* balloon */); }   /* 登場のとき 帯に出す 技の名前 */
   function bossEarly(S){ var q = S && S.free && S.free.sbSet; return q === 'hard' || q === 'ultra'; }   /* d525（本人の決め）: しばりの セット「ハード／超ハード」は 最初の お皿から 本気（数字は 変えない・個別えらびは 変えない） */
   function bossHard(bo,S){ return !!bo && (bossEarly(S) || (bo.got | 0) >= 2); }   /* d552（本人の決め）: のこり 3皿に なったら 本気。早くても 2皿 出した あと（しばりの ハード／超ハードは 最初から） */
@@ -10005,6 +10031,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
     S.grid.forEach(function(t){ if(t.frz && !frozenAt(S,t)){ delete t.frz; delete t.fk; } if(t.hid && !hiddenAt(S,t)) delete t.hid; });
     if(!r.arrived){ var es = bossEscort(S); if(es){ r.arrived = es; r.escort = es.id; } }
     var bp = bossOne(S); if(bp && bp.kam) return;   /* d530: かまくらの おえらいさんは 攻撃しない（大攻撃の 数えも とまる） */
+    if(bp && bp.tzAt === (S.moves | 0)) return;   /* d609: お茶で おくらせた 1手は、技の 番を 休む（予告中の 技・ねらいも 1手 のびる） */
     if(bp && pairV(bp,bp.got | 0) && slotsAt(S,bp.x,bp.y) < 2){ if(bp.pr) bp.pr[bp.got | 0] = 0; if(bp.pair && bp.pair.i === (bp.got | 0)) delete bp.pair; }   /* 置き場が 1マスに なったら セットは やめる（手詰まり よけ） */
     var bal = !!(Game.balloon && Game.balloon.on(S)); /* balloon: 風船が ある ときは「大攻撃」の かわりに 得意技 */
     var boF = bossOne(S), flinch = !!(boF && boF.fed === (S.moves | 0));   /* d459: この手で おえらいさんに 出せた: ひるんで 新しい 技は なし（もどしと かいじょ だけ） */
@@ -10051,7 +10078,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
   function bossTurn(S,r){
     var bo = bossOne(S), gl = S.free.gl; if(!bo || !gl) return null;
     var st = bossStage(S); if(bossHard(bo,S) && !bo.hd){ bo.hd = 1; if(!bossEarly(S)) bo.bi = st.a.length; }   /* 本気に なった: つぎは 足した 技から */
-    var k = (S.moves | 0) - (gl.bt | 0); if(k <= 0 || k % st.every !== 0) return null;
+    var k = bossK(S,bo,S.moves | 0); if(k <= 0 || k % st.every !== 0) return null;
     var L = bossList(S,bo);
     for(var j = 0; j < L.length; j++){ var i = ((bo.bi | 0) + j) % L.length; if(bossAct(S,L[i],r)){ bo.bi = (i + 1) % L.length; return L[i]; } }
     return null;
@@ -10682,7 +10709,9 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
     f.pk = {x:p[0], y:p[1], t:t, until:m + span}; r.pkNew = {x:p[0], y:p[1], t:t, until:m + span};
   }
   /* お茶（ストック）を使う: お待たせメーターが、もどる（お金は、かからない） */
-  function teaUse(S){ var f = S.free; if(!f || (f.tea | 0) <= 0 || (f.quiet | 0) <= 0) return null; f.tea--; f.quiet = Math.max(0, (f.quiet | 0) - teaAmount(S)); f.owed = 0; return {n:f.tea}; }
+  function teaUse(S){ var f = S.free; if(!f || (f.tea | 0) <= 0) return null;
+    var tb = teaBoss(S); if(tb){ if(tb !== 'ok') return null; var bo = bossOne(S); f.tea--; bo.tz = 1; bo.tzAt = (S.moves | 0) + (S.atk ? 0 : 1); return {n:f.tea, boss:1}; }   /* d609: ボス戦では お待たせメーターは 動かさず、次の 攻撃を 1手 おくらせる（手は 使わない）。S.atk＝この 手の 技が まだ 出ていない ときは、その 技を おくらせる */
+    if((f.quiet | 0) <= 0) return null; f.tea--; f.quiet = Math.max(0, (f.quiet | 0) - teaAmount(S)); f.owed = 0; return {n:f.tea}; }
   /* 1手だけ、時間を進める（記念写真・d177・本人の決め）: 盤面のタイルは、動かない。材料・お客さん・お待たせ・入荷・アイテムは、1手ぶん進む。手数にも、数える */
   function passTurn(S){
     if(S.dayDone) return null;
@@ -10852,7 +10881,23 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
   function plainTile(t){ return !t.b && !t.z && !t.gd && !t.kg && !t.w && !t.wall && !t.hid && !t.frz && !t.wet && FOOD[t.v] != null && !isRare(t.v); }
   var FRESH = {};   /* d579: この 手に 新しく 置かれた 料理（入荷・来客の 材料など）。置いた 手では、はさみ・おつりの 判定から 外す（つぎの スワイプから） */
   function cornerSeat(S,c){ var n = nOf(S); return (c.x === 0 || c.x === n - 1) && (c.y === 0 || c.y === n - 1); }
-  function nextToCrate(S,c){ return (S.tables || []).some(function(b){ return Math.abs(b[0] - c.x) + Math.abs(b[1] - c.y) === 1 && !wallBetween(S,b[0],b[1],c.x,c.y); }); }
+  /* d608（本人の決め・案A）: 「ふさがり」の 数えかたは ここ 1か所。四隅（かべ 2辺）・木箱の となり・となりの お客さん（だれでも・食べ終わって 席に のこる 団体客も）。
+     仕切りの むこうは 数えない（wallBetween）。予約席の 札（S.rsv）・S.fix は 数えない（札は 使うと 動く・S.fix の 意味が はっきり しないので、確信が 持てる ものだけ） */
+  function blockedAt(S,c){
+    if(cornerSeat(S,c)) return true;
+    function occ(x,y){ return (S.tables || []).some(function(b){ return b[0] === x && b[1] === y; }) || S.cust.some(function(q){ return q !== c && q.id !== c.id && q.x === x && q.y === y; }); }
+    return [[1,0],[-1,0],[0,1],[0,-1]].some(function(d){ var nx = c.x + d[0], ny = c.y + d[1]; return occ(nx,ny) && !wallBetween(S,c.x,c.y,nx,ny); });
+  }
+  /* d608: 新しい お客さん news（もう S.cust に 入っている）が 座った せいで、となりの 既存客の L字が 初めて 成り立つか（座った しゅんかんに 勝手に 出るのを ふせぐ）。news を 外した 盤面と くらべる */
+  function unlockedBy(S,news){
+    var nid = {}; news.forEach(function(n){ nid[n.id] = 1; });
+    var nb = S.cust.filter(function(c){ return !c.done && !nid[c.id] && news.some(function(n){ return Math.abs(n.x - c.x) + Math.abs(n.y - c.y) === 1 && !wallBetween(S,n.x,n.y,c.x,c.y); }); });
+    if(!nb.length) return false;
+    var o1 = []; try{ extraMatches(S,nb,o1,{},true); }catch(e){ return false; } if(!o1.length) return false;
+    var keep = S.cust, o0 = []; S.cust = keep.filter(function(c){ return !nid[c.id]; });
+    try{ extraMatches(S,nb,o0,{},true); }catch(e2){} finally{ S.cust = keep; }
+    return o1.some(function(m){ return !o0.some(function(z){ return z.cust === m.cust; }); });
+  }
   function extraMatches(S,order,out,used,probe){
     var sandOn = true, chgOn = true, done = {};
     out.forEach(function(m){ done[m.cust] = 1; });
@@ -10865,7 +10910,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       var h = c.req[c.got | 0]/2; if(h < 4 || FOOD[h] == null || isRare(h)) return;   /* d579（本人の決め）: 片がわが 4 未満（注文 4 以下）は 対象外 */
       var at = {}; pool(c).forEach(function(q){ if(q.v === h) at[q.x + ',' + q.y] = q; });
       var ps = [[[c.x - 1,c.y],[c.x + 1,c.y]], [[c.x,c.y - 1],[c.x,c.y + 1]]];
-      if(cornerSeat(S,c) || nextToCrate(S,c)) ps = ps.concat([[[c.x - 1,c.y],[c.x,c.y - 1]], [[c.x - 1,c.y],[c.x,c.y + 1]], [[c.x + 1,c.y],[c.x,c.y - 1]], [[c.x + 1,c.y],[c.x,c.y + 1]]]);   /* d579（本人の決め）: 四隅の客・木箱の となりの 客は、直角の 2マス（たて＋よこ）でも はさめる。仕切りの 客は 不要。仕切りの むこうは neighbors が 外す */
+      if(blockedAt(S,c)) ps = ps.concat([[[c.x - 1,c.y],[c.x,c.y - 1]], [[c.x - 1,c.y],[c.x,c.y + 1]], [[c.x + 1,c.y],[c.x,c.y - 1]], [[c.x + 1,c.y],[c.x,c.y + 1]]]);   /* d579・d608（本人の決め）: ふさがった 客（四隅・木箱・となりの お客さん）は、直角の 2マス（たて＋よこ）でも はさめる。仕切りの むこうは 数えない。仕切りの むこうは neighbors が 外す */
       for(var i = 0; i < ps.length; i++){ var a = at[ps[i][0].join(',')], b = at[ps[i][1].join(',')];
         if(a && b){ used[a.id] = 1; used[b.id] = 1; done[c.id] = 1; out.push({cust:c.id, tile:a.id, tiles:[a.id,b.id], sand:1}); break; } }
     });
@@ -10937,7 +10982,8 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
     MHF = true; MHF_EX = Math.max(len, S.cust.length + len - capOf(S));   /* 席の 上限を こえて 座る（ぺこぺこと 同じ しくみ） */
     try{ for(var k = 0; k < len; k++){ var c = arrive0(S); if(!c){ c = {id:++S.nid, x:seat[k][0], y:seat[k][1], bird:pickBird(g,S), kind:'normal', req:[8], got:0, together:false}; noteBird(S,c); S.cust.push(c); } c.x = seat[k][0]; c.y = seat[k][1]; c.kind = 'normal'; c.together = false; c.got = 0; delete c.alt; delete c.pair; delete c.pr; delete c.grp; c.ctr = 1; added.push(c); } }finally{ MHF = false; MHF_EX = 0; }
     if(ok){ added.forEach(function(c,i){ c.req = [(4 << (len - 1)) >> Math.abs(i - lead)]; });
-      ok = added.every(function(c){ return !matches(S,c.id).some(function(q){ return q.cust === c.id; }); }); }   /* 座った その場で 出せる 並びには しない */
+      ok = added.every(function(c){ return !matches(S,c.id).some(function(q){ return q.cust === c.id; }); });   /* 座った その場で 出せる 並びには しない */
+      if(ok && unlockedBy(S,added)) ok = false; }   /* d608: 列が 座った せいで、となりの 既存客の L字が 解禁されて 出るのも しない */
     if(!ok || cellsFree(S).length < COUNTER.room[n] || !canSlide(S)){ undo(); return; }
     if(keep.easy !== undefined) ff.easy = keep.easy; ff.ctrN = (ff.ctrN | 0) + 1;   /* d597: 罰のあとの かんたんな 注文の のこりを 列で つかわない */ ff.ctrNext = (S.dayServed | 0) + COUNTER.gap; r.ctrNew = added;
   }
@@ -11652,7 +11698,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
           var bt = el('button', id ? 'pbtn ghost ptSlot' + (id === sel ? ' sel' : '') + (isPrism(id) ? ' par' : '') : 'ptSlot empty'); bt.type = 'button'; bt.setAttribute('data-slot', i);
           if(id){
             var st = ptStateOf(S,id); bt.appendChild(Game.art.char(id,'ptSlotArt')); bt.appendChild(el('small',null,Game.partner.skill(id).name)); bt.appendChild(el('b', st === 0 ? 'ready' : null, stateText(st)));
-            if(Game.gungun){ var gm = Game.gungun.mark(id); if(gm) bt.appendChild(gm); }
+            bt.setAttribute('data-gg-id', id); if(Game.gungun){ var gm = Game.gungun.mark(id); if(gm) bt.appendChild(gm); }
             bt.setAttribute('aria-pressed', id === sel ? 'true' : 'false'); bt.setAttribute('aria-label', Game.t(isPrism(id) ? 'pt.card.a11yPrism' : 'pt.card.a11y', {name:nameOf(id), skill:Game.partner.skill(id).name, state:stateText(st)}));
             bt.addEventListener('click', function(){ try{ if(Game.voice) Game.voice.play(id); }catch(eV){} sel = id; render(); });
           } else { bt.appendChild(el('span','ptSlotPlus','＋')); bt.appendChild(el('small',null,Game.t('pt.party.add'))); bt.addEventListener('click', function(){ if(win) win.close(false); setTimeout(function(){ Game.partner.pick({mid:true, after:function(){ paintPartner(); ptInfoWin(); }}); }, 30); }); }
@@ -11847,7 +11893,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
     function drainFx(cu,list,bird){ if(!cu || !list || !list.length) return false; paintPartner();   /* d602（本人の決め・案B）: 2羽を つつくときは、1羽の 鳥さんが となりへ そのまま わたって つつく。「あと◯手」は つつかれた 瞬間に 1羽ずつ ふえる */
       var tg = []; list.forEach(function(q){ var u = ptUnits.filter(function(z){ return z.id === q.id; })[0], el2 = u ? u.btn : ptBtn; if(!el2 || el2.hidden) return; tg.push({el:el2, text:Game.t('drain.loss', {n:q.n}), u:u || ptUnits[0], q:q}); });
       if(!tg.length) return false;
-      if(!calm){ tg.forEach(function(t){ if(!t.q.was && t.q.was !== 0) return; var nn = t.u.n, k0 = nn.dataset.k, tx0 = nn.textContent; t.show = function(){ nn.textContent = tx0; nn.dataset.k = k0; }; nn.textContent = t.q.was > 0 ? Game.t('pt.tag.n', {n:t.q.was}) : Game.t('pt.tag.ready'); nn.dataset.k = t.q.was > 0 ? 'chg' : 'ready'; }); }   /* つつかれる まで 古い 数字を 見せる */
+      if(!calm){ tg.forEach(function(t){ if(!t.q.was && t.q.was !== 0) return; var nn = t.u.n; t.ov = function(){ nn.textContent = t.q.was > 0 ? Game.t('pt.tag.n', {n:t.q.was}) : Game.t('pt.tag.ready'); nn.dataset.k = t.q.was > 0 ? 'chg' : 'ready'; }; t.show = function(){ t.ov = null; paintPartner(); tg.forEach(function(x){ if(x.ov) x.ov(); }); }; t.ov(); }); }   /* d607: 終わりに 古い 文字へ 戻すのでは なく、いまの 状態から 描きなおす（つつき中に スワイプで 数字が 変わっても ずれない）。まだ つつかれていない 羽だけ 古い 数字を 見せ続ける */   /* つつかれる まで 古い 数字を 見せる */
       if(tg.length === 1 || calm){ tg.forEach(function(t){ if(t.show) t.show(); }); if(tg.length === 1) return peckFx(cu,{n:0},bird,tg[0]) || true; tg.forEach(function(t){ peckFx(cu,{n:0},bird,t); }); return true; }
       return peckChain(cu,tg,bird); }   /* d438: パートナーを つつく */
     function peckChain(cu,tg,bird){   /* d602: 1羽が 席から とんで いき、1羽目を どん・どん・どん → そのまま 2羽目へ わたって どん・どん・どん → 席へ もどる（約2.6秒） */
@@ -11865,7 +11911,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
           if(i === 0) kf.push({transform:at((x0 + x1)/2, Math.min(y0,y1) - 34, 10), offset:(FLY/2)/DUR});
           kf.push({transform:up, offset:t0/DUR});
           [120,340,560].forEach(function(d,j){ kf.push({transform:hit, offset:(t0 + d)/DUR}); hits.push({t:t0 + d, i:i, j:j}); if(j < 2) kf.push({transform:up, offset:(t0 + d + 110)/DUR}); });
-          kf.push({transform:up, offset:(t0 + BLK)/DUR}); t0 += BLK + MV;
+          kf.push({transform:up, offset:(t0 + BLK)/DUR, opacity:1}); t0 += BLK + MV;   /* d607: 最後の「up」に opacity:1（無いと 最後の 0 へ 全体で だんだん 透ける） */
         });
         kf.push({transform:at(x0,y0,0), offset:1, opacity:0});
         f.animate(kf, {duration:DUR, easing:'ease-in-out', fill:'forwards'});
@@ -12309,7 +12355,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
     /* ---- おまかせのお客さん: めずらしい・いいお客さん（金色・登場のとき・出したとき、ちょっと、豪華）。となりに、料理が、2つ以上あるときは、お客さんを、タップ → 出す料理を、タップで、えらぶ ---- */
     /* ---- 早めの閉店（メニュー・手で片づける・おまかせで片づける）---- */
     function onCustTap(cu){
-      if(prPick){ var okp = prismTargets(S).indexOf(cu) >= 0; prismEnd(); if(okp) prismDo(cu.id); else hint(Game.t('pr.tk.cancel')); return; }   /* d605: プリズム券の えらぶ 中の タップ */
+      if(prPick){ if(prismTargets(S).indexOf(cu) < 0){ hint(Game.t('pr.tk.notpick')); return; } prismEnd(); prismDo(cu.id); return; }   /* d607: 光っていない 席（ボスなど）を タップしても えらぶのは 続ける（そのまま「出す」に 落ちない） */   /* d605: プリズム券の えらぶ 中の タップ */
       doServe(cu.id,undefined,undefined,true);
     }
     function dropCust(id){ var e = cEls[id]; if(e){ e.remove(); delete cEls[id]; } }
@@ -12428,11 +12474,11 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       });
       var seatFull = S.cust.length >= custCap(S); Object.keys(matEls).forEach(function(k){ if(matEls[k]._t === 'r') matEls[k].classList.toggle('full', seatFull); });   /* 予約席: お客さんが、いっぱいなら「満席」 */
       var ms = S.matStock | 0, teaN = S.free ? (S.free.tea | 0) : 0; var spcN = S.free ? (S.free.spc | 0) : 0, filmN = S.free ? (S.free.film | 0) : 0, filmGold = filmN > 0 && shutterLeft() > 0 && S.cust.some(function(c){ return c.daily; }); var seedN = (S.free && Game.partner) ? (S.free.seed | 0) : 0, prN = S.free ? (store.get('prismTicket',0) | 0) : 0; var inBar = !!S.free && !sbNoShop(S); if(inBar){ ms = stkOf(S,'r'); teaN = 0; spcN = 0; } var appN = inBar ? 0 : (S.app | 0);   /* d572（本人の決め）: 道具屋コーナーに 枠が ある マット・前菜・お茶・スパイスは 盤面よこの 札を 止める（二重表示を やめる。棚が 開く 前の 手持ちは 枠が 名前だけ 開放する）。道具屋なしの しばりでは 枠が ふさがれる ので 札を のこす */ matChip.hidden = !ms && !appN && !teaN && !filmN && !spcN && !seedN && !prN;
-      var msig = ITEM_T.map(function(t){ return stkOf(S,t); }).join(',') + '|' + (S.app | 0) + '|' + teaN + '|' + filmN + (filmGold ? 'g' : '') + '|' + spcN + '|' + seedN + '|' + prN; if(msig !== matSig){   /* 手持ちの札: 種類ごとに、ボタン。押すと、説明が出る */
+      var teaSt = teaBoss(S) || '', msig = ITEM_T.map(function(t){ return stkOf(S,t); }).join(',') + '|' + (S.app | 0) + '|' + teaN + teaSt + '|' + filmN + (filmGold ? 'g' : '') + '|' + spcN + '|' + seedN + '|' + prN; if(msig !== matSig){   /* 手持ちの札: 種類ごとに、ボタン。押すと、説明が出る */
         matSig = msig; matChip.innerHTML = '';
         ITEM_T.filter(function(t){ return stkOf(S,t) > 0 && !(inBar && t === 'm'); }).forEach(function(t){ var I = ITEM_INFO[t], b = el('button','dnMatB'); b.appendChild(el('span',null,I.short)); b.appendChild(el('span',null,'×' + stkOf(S,t))); b.type = 'button';   /* 名前と枚数は、別の行にも、できる（せまい画面の、横の列） */ b.setAttribute('aria-label',I.name + ' ' + stkOf(S,t) + '枚。押すと、説明が出ます'); b.addEventListener('click',function(e){ e.stopPropagation(); itemInfo(t); }); matChip.appendChild(b); });
         if(appN){ var ab = el('button','dnMatB dnApp'); ab.appendChild(el('span',null,'前菜')); ab.appendChild(el('span',null,'×1')); ab.type = 'button'; ab.setAttribute('aria-label','前菜 1個。押すと、つかえます。すべての注文が、1つ、かるくなります'); chipBind(ab,'app',appetizerTap); matChip.appendChild(ab); }   /* 前菜: 札とは、別の枠（1個まで） */
-        if(teaN){ var tb2 = el('button','dnMatB dnTea'); tb2.appendChild(el('span',null,'お茶')); tb2.appendChild(el('span',null,'×' + teaN)); tb2.type = 'button'; tb2.setAttribute('aria-label','お茶 ' + teaN + '個。押すと、つかえます。お待たせメーターが、もどります'); chipBind(tb2,'tea',teaTap); matChip.appendChild(tb2); }   /* お茶（盤面でひろったぶん・d177） */
+        if(teaN){ var tb2 = el('button','dnMatB dnTea' + ((teaSt === 'used' || teaSt === 'kam') ? ' tOff' : '')); tb2.appendChild(el('span',null,'お茶')); tb2.appendChild(el('span',null,'×' + teaN)); tb2.type = 'button'; tb2.setAttribute('aria-label', teaSt ? Game.t('tea.boss.aria.' + teaSt, {n:teaN}) : 'お茶 ' + teaN + '個。押すと、つかえます。お待たせメーターが、もどります'); if(teaSt === 'used' || teaSt === 'kam') tb2.setAttribute('aria-disabled','true'); chipBind(tb2,'tea',teaTap); matChip.appendChild(tb2); }   /* お茶（盤面でひろったぶん・d177） */
         if(spcN){ var sb = el('button','dnMatB dnSpiceItem'); sb.appendChild(el('span',null,'スパイス')); sb.appendChild(el('span',null,'×' + spcN)); sb.type = 'button'; sb.setAttribute('aria-label','スパイス ' + spcN + '個。押すと、つかえます。盤面の材料が、ぜんぶ、ひとつ上の数字になります。' + SPICE_CAP + '以上の料理は、そのままです'); chipBind(sb,'spc',spiceTap); matChip.appendChild(sb); }   /* d234: スパイスも 前菜・お茶と 同じ、盤面よこの 持ち物の列に（行の アイコンは やめた） */
         if(seedN){ var sdb = el('button','dnMatB dnSeed'); sdb.appendChild(el('span',null,'種')); sdb.appendChild(el('span',null,'×1')); sdb.type = 'button'; sdb.setAttribute('aria-label','スキルの種 1個。押すと、つかえます。パーティみんなの、まだ使えないスキルが、すぐ使えるようになります。長押しで説明'); chipBind(sdb,'seed',seedTap); matChip.appendChild(sdb); }   /* スキルの種（d277）: 前菜・おやつと同じ、盤面よこの 持ち物の列へ */
         if(prN){ var pb = el('button','dnMatB dnPrism'); pb.appendChild(el('span',null,'プリズム券')); pb.appendChild(el('span',null,'×' + prN)); pb.type = 'button'; pb.setAttribute('aria-label','プリズム券 ' + prN + '枚。押すと、プリズムにしたいお客さんを選べます。光った席をタップして決めます。帰るとき、かならず撮れます。長押しで説明'); chipBind(pb,'prism',prismTap); matChip.appendChild(pb); }   /* d295: プリズム券 */
@@ -12625,7 +12671,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       if(q.mn && (q.mn.tids || [q.mn.tid]).some(function(id){ return q.boss ? aimedAt(q,id,q.mn.pos && q.mn.pos[id]) : !!tileAt(S,id); })) return 'peck';
       if(q.hw) return 'look'; if(q.hr) return 'fid';
       if(q.boss){ if(!bossHere(S)) return ''; if(S.mun && aimedAt(q,S.mun.tid,S.mun.pos)) return 'peck'; if(q.bl && q.bl.w && q.bl.w.cells) return 'look'; if(S.hidW && S.hidW.some(function(id){ return tileAt(S,id); })) return 'look'; if(q.kam) return ''; var bBal = !!(Game.balloon && Game.balloon.on(S)); if(!bBal && q.pw === BOSS_POWER.every - 1) return 'blow';   /* d561: 大攻撃は 氷（ふーっ） */
-        var gB = S.free && S.free.gl, sB = gB && bossStage(S); if(sB && sB.every){ var kB = (S.moves | 0) + 1 - (gB.bt | 0); if(kB > 0 && kB % sB.every === 0){ var nB = bossNext(S); if(nB && FAM_BOSS[nB]) return FAM_BOSS[nB]; } }   /* d561（本人の指摘）: ふつうの 技（霜・がっちり など）も つぎの 手に 出るなら 予告の 動き */
+        var gB = S.free && S.free.gl, sB = gB && bossStage(S); if(sB && sB.every){ var kB = bossK(S,q,(S.moves | 0) + 1); if(q.tzAt === (S.moves | 0) + 1) kB = 0; if(kB > 0 && kB % sB.every === 0){ var nB = bossNext(S); if(nB && FAM_BOSS[nB]) return FAM_BOSS[nB]; } }   /* d561（本人の指摘）: ふつうの 技（霜・がっちり など）も つぎの 手に 出るなら 予告の 動き */
         return ''; }
       var E = Game.enemies; if(!q.en || q.kam || !E) return ''; var en = E.byId(q.en), A = en && E.attack(en.attack); if(!A || A.warn) return '';   /* 予告つきの 技（もぐもぐ・かくす・せかせか）は 上の 予告で 動く */
       var ev = en.every ? (en.every | 0) : (A.gap | 0) || 2, kn = (S.moves | 0) + 1 - (q.ea | 0); if(kn <= 0 || kn % ev) return '';
@@ -13105,8 +13151,11 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
     }
     function teaTap(){
       if(dead || busy || over || S.dayDone || !S.free || (S.free.tea | 0) <= 0 || (replaying && !rpActing) || FX.isLocked()) return;
-      if((S.free.quiet | 0) <= 0){ hint(Game.t('pd.tea.later')); return; }   /* d572: 使えない ときは 「あとで つかえるよ」 */
+      var tbs = teaBoss(S);   /* d609: ボス戦では 次の 攻撃を 1手 おくらせる（1戦に 1個まで） */
+      if(tbs === 'used' || tbs === 'kam'){ hint(Game.t(tbs === 'used' ? 'tea.boss.used' : 'tea.boss.kam')); announce(Game.t(tbs === 'used' ? 'tea.boss.used' : 'tea.boss.kam')); try{ sfxTick(); }catch(eT){} return; }
+      if(!tbs && (S.free.quiet | 0) <= 0){ hint(Game.t('pd.tea.later')); return; }   /* d572: 使えない ときは 「あとで つかえるよ」 */
       var snap = JSON.stringify(S); if(!teaUse(S)) return; try{ if(!replaying && Game.records){ Game.records.bump('items',1); Game.records.bump('iTea',1); } }catch(eB){} recAct({t:'tea'}); hist.push(snap); if(hist.length > HIST_MAX) hist.shift();
+      if(tbs){ var tbo = bossOne(S); sfxCoin(); FX.say(Game.t('tea.boss.done'), 2200); if(tbo && !calm){ FX.burst(tbo.x,tbo.y,5,2); FX.sayAt(tbo.x,tbo.y,'♨',{k:'hi',ms:1400}); } announce(Game.t('tea.boss.ann')); refresh(); saveNow(); return; }   /* 湯気（♨）と ひとこと。手は 使わない */
       sfxCoin(); FX.say('☕ お茶で ひと息。お待たせが、' + teaAmount(S) + 'つ もどったよ', 1700); announce('お茶を、つかいました。お待たせが、少し、もどりました'); refresh(); saveNow();
     }
     function appNoHint(){ return S.cust.some(function(c){ return c.boss && !c.done && c.apd === (c.got | 0); }) ? Game.t('app.once') : 'いまは、かるくできる注文が、ないよ。（4の注文は、これ以上、かるくならないよ）'; }   /* d525: おえらいさんの 同じ お皿には 前菜は 1回まで */
@@ -13245,9 +13294,9 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       setOver(false); refresh(); evaluate(); saveNow();   /* d506 */
     }
     var prPick = false;   /* プリズム券の「えらぶ」状態（d605） */
-    function prOutside(e){ var t = e.target; if(t && t.closest && (t.closest('.dnC.prPick') || t.closest('.dnPrism'))) return; prismEnd(); }   /* 光った 席と 券の ボタン いがい（道具・スキル・はじめから…）を 押したら えらぶのを やめる */
+    function prOutside(e){ var t = e.target; if(t && t.closest && (t.closest('.dnC') || t.closest('.dnPrism'))) return; prismEnd(); }   /* d607: 席の 上は ぜんぶ ここでは 終えない（光った 席の 決定と 光らない 席の ひとことは onCustTap が 受ける） */   /* 光った 席と 券の ボタン いがい（道具・スキル・はじめから…）を 押したら えらぶのを やめる */
     cleanups.push(function(){ document.removeEventListener('pointerdown', prOutside, true); });
-    function prismEnd(){ if(!prPick) return; document.removeEventListener('pointerdown', prOutside, true); prPick = false; board.classList.remove('dnPrPick'); S.cust.forEach(function(q){ var e = cEls[q.id]; if(e) e.classList.remove('prPick'); }); }
+    function prismEnd(){ if(!prPick) return; hint(''); document.removeEventListener('pointerdown', prOutside, true); prPick = false; board.classList.remove('dnPrPick'); S.cust.forEach(function(q){ var e = cEls[q.id]; if(e) e.classList.remove('prPick'); }); }
     function prismDo(id){
       var r = prismUse(S,id); if(!r.ok){ hint(Game.t(r.why === 'none' ? 'pr.tk.none' : 'pr.tk.no')); return; }
       recJump('prism'); sfxCoin(); FX.vib([10,20,10]);
@@ -13422,7 +13471,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       refresh(); evaluate(); saveNow();
     }
     /* 盤面よこの 持ち物（前菜・お茶・スパイス・おやつ・種）: タップ＝つかう／長押し（0.5秒）＝説明（d277・本人の決め）。長押しのあとの タップは 無視 */
-    var CHIP_INFO = {prism:['プリズム券','タップで つかうと、プリズムに したい お客さんを えらべるよ（光った 席を タップ。ボスと 団体は えらべないよ）。えらんだ 1羽は、帰るとき、かならず プリズムの 写真が 撮れるよ。'], app:['前菜','1個まで 持てるよ。タップで つかうと、いま 席にいる お客さんの 注文が ぜんぶ、1つ かるくなるよ。' + Game.t('app.boss.info')], tea:['お茶','タップで つかうと、お待たせメーターが もどるよ。'], spc:['スパイス','タップで つかうと、盤面の 材料が ぜんぶ、ひとつ 上の 数字になるよ。' + SPICE_CAP + ' 以上の 料理は、そのままだよ。'], film:['おやつ','タップで あげると、席にいる ずかんに ない 鳥さん全員が、帰るとき 撮らせてくれやすく なるよ。'], sand:['ときもどしの砂','1個まで 持てるよ。タップで つかうと、直前の 1手を もどせるよ。お客さんに 出した あとでも もどせる。'], seed:['スキルの種','1個まで 持てるよ。タップで つかうと、パーティ みんなの うち、まだ 使えない 鳥さんの スキルが すぐ つかえるように なるよ。']};
+    var CHIP_INFO = {prism:['プリズム券','タップで つかうと、プリズムに したい お客さんを えらべるよ（光った 席を タップ。ボス・団体・グルメさんなど 光らない 席は えらべないよ）。えらんだ 1羽は、帰るとき、かならず プリズムの 写真が 撮れるよ。'], app:['前菜','1個まで 持てるよ。タップで つかうと、いま 席にいる お客さんの 注文が ぜんぶ、1つ かるくなるよ。' + Game.t('app.boss.info')], tea:['お茶','タップで つかうと、お待たせメーターが もどるよ。' + Game.t('tea.boss.info')], spc:['スパイス','タップで つかうと、盤面の 材料が ぜんぶ、ひとつ 上の 数字になるよ。' + SPICE_CAP + ' 以上の 料理は、そのままだよ。'], film:['おやつ','タップで あげると、席にいる ずかんに ない 鳥さん全員が、帰るとき 撮らせてくれやすく なるよ。'], sand:['ときもどしの砂','1個まで 持てるよ。タップで つかうと、直前の 1手を もどせるよ。お客さんに 出した あとでも もどせる。'], seed:['スキルの種','1個まで 持てるよ。タップで つかうと、パーティ みんなの うち、まだ 使えない 鳥さんの スキルが すぐ つかえるように なるよ。']};
     function chipBind(b,key,fn){
       var lp = null, long = false, lx = 0, ly = 0;
       b.addEventListener('pointermove',function(e){ if(lp && Math.hypot(e.clientX - lx, e.clientY - ly) > 8){ clearTimeout(lp); lp = null; } });   /* d344: 指（マウス）が 8px 以上 動いたら 長押しの 説明は やめる（スクロール式の 列を ドラッグ中に 説明が 出ない） */
@@ -13603,6 +13652,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
     keyFn = function(e){
       if(!mine() || e.ctrlKey || e.metaKey || e.altKey || Game.ui.isOpen()) return;   /* 窓（設定・確認・あそびかた）が、開いているあいだは、盤面を、うごかさない */
       if(replaying){ if(e.key !== 'Shift'){ e.preventDefault(); e.stopPropagation(); replayStop(); } return; }   /* リプレイ中は、どのキーでも、止まる */
+      if(prPick && e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); prismEnd(); hint(Game.t('pr.tk.cancel')); return; }   /* d607: プリズム券の えらぶのを Esc で やめる */
       if(e.key !== 'Shift') FX.dismissAll();   /* 盤面の上の、文字・金額・お知らせは、キー入力で、即、消える（ゲーム全体の、ルール） */
       if(stopT && e.key === 'Escape'){ if(e.defaultPrevented) return; e.preventDefault(); e.stopPropagation(); stopEnd(true); return; }   /* 時とめを、Esc で おわる（旧せいとんタイムと同じ・d201） */
       if(Game.play.isUndoKey(e)){ e.preventDefault(); e.stopPropagation(); undo(); return; }
@@ -13648,7 +13698,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       if(op === 'finale'){ var fz = goalFinale(a && a.ms || 0); refresh(); return fz; }   /* 試験用: 営業達成の フィナーレ */
       if(op === 'ptReadyCue'){ if(a && a.slot != null){ var su = ptUnits[a.slot]; readyCue(Game.partner.kind(su.id), su.id); } else readyCue(a || ''); return true; }   /* d435（試験用） */
       if(op === 'cheerTest'){ var c1 = S.cust[0], c2 = S.cust[1]; if(!c1 || !c2 || !enemyLvUp(S,c2)) return false; c2.lvBy = c1.id; paintCust(c2); return true; }   /* d437（試験用） */
-      if(op === 'drainTest'){ var dc = S.cust[0]; return dc ? drainFx(dc, 3, 'sp_w_oruri') : false; }   /* d438（試験用） */
+      if(op === 'drainTest'){ var dc = S.cust[0], dl = ptUnits.filter(function(u){ return u.id && !u.btn.hidden; }).slice(0, (a && a.k) || 1).map(function(u){ return {id:u.id, n:3, was:2}; }); return dc && dl.length ? drainFx(dc, dl, 'sp_w_oruri') : false; }   /* d607: list は 配列で わたす（数字だと 何も 起きなかった） */   /* d438（試験用） */
       if(op === 'peckFx'){ var pc = S.cust[0]; return pc ? peckFx(pc, {n:(a && a.n) || 5}, 'sp_w_cardinal') : false; }   /* d435（試験用） */
       if(op === 'blackout') return Game.blackout ? Game.blackout.debug(S, a, {refresh:refresh, rebuild:rebuild, hint:hint, announce:announce, calm:calm, sfxTick:sfxTick}) : null;   /* blackout（試験用） */
       if(op === 'leak') return Game.leak ? Game.leak.debug(S, a, {refresh:refresh, rebuild:rebuild, hint:hint, announce:announce, calm:calm, sfxTick:sfxTick}) : null;   /* leak */
@@ -13700,7 +13750,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
   }
   /* 外（テスト）から、よぶとき: 状態の広さに、あわせて、よび、よんだあとで、もとの広さに、もどす（画面が、いま、使っている広さを、こわさない） */
   function P(fn){ return function(){ var prev = N, S = arguments[0]; if(S && typeof S === 'object' && !Array.isArray(S) && S.grid) useN(nOf(S)); try{ return fn.apply(null, arguments); } finally { useN(prev); } }; }
-  Game.diner = {skBuy:P(skBuy), skBuyCost:P(skBuyCost), skBuyOn:P(skBuyOn), HOUSE:HOUSE, mhRoll:P(mhRoll), mhStep:P(mhStep), mhSync:P(mhSync), mhHard:P(mhHard), mhLive:P(mhLive), mhLeft:P(mhLeft), cheerTargets:P(cheerTargets), sukDo:P(sukDo), SUKKIRI:SUKKIRI, SUPPLY:SUPPLY, courseMul:P(courseMul), flameUse:P(flameUse), phoenixRevive:P(phoenixRevive), atkRun:P(atkRun), drainSkill:P(drainSkill), bossHideWarn:P(bossHideWarn), bossHideApply:P(bossHideApply), bossAct:P(bossAct), bossPending:P(bossPending), bossTurn:P(bossTurn), bossNext:P(bossNext), bossGobble:P(bossGobble), toughUp:P(toughUp), bossCrew:P(bossCrew), serveReach:P(function(S,id,force){ REACH = {cust:id}; try{ return serve(S,id,null,force); }finally{ REACH = null; } }), rescueList:P(rescueList), toughExpire:toughExpire, enemyStep:P(enemyStep), enemyMark:P(enemyMark), enemyLevelHook:P(enemyLevelHook), penaltyLevel:P(penaltyLevel), bossMoves:bossMoves, arriveBoss:P(arriveBoss), bossMunch:P(bossMunch), bossLock:P(bossLock), courseMake:P(courseMake), goldMake:P(goldMake), craftMake:craftMake, sushiMake:P(sushiMake), sweetsMake:P(sweetsMake), neighbors:P(neighbors), WILD_V:WILD_V, bossStage:bossStage, bossHud:P(bossHud), bossPower:P(bossPower), bossFreeze:bossFreeze,  hiddenAt:hiddenAt, bossEscort:bossEscort, bossAttacks:bossAttacks, BOSS_ST:BOSS_ST, mythGrowSet:mythGrowSet, mythGrow:mythGrow, giveSet:giveSet, giveHalf:giveHalf, bossMatDrop:bossMatDrop, ematAt:ematAt, cellsFree:cellsFree, slideT:slide, tidyMake:tidyMake, swapStep:swapStep, mixAll:mixAll, flyerCan:flyerCan,  SKILL:SKILL, seedUse:seedUse, spiceItemUse:spiceItemUse, spiceApply:spiceApply, ledgerOnce:ledgerOnce, dropWeighted:dropWeighted, dropGive:dropGive, dropOne:dropOne, skUse:skUse, skWait:skWait, skInfOn:skInfOn, monsterRoll:monsterRoll, newFree:newFree, passTurn:P(passTurn), teaUse:teaUse, pickCan:pickCan, PICK:PICK, bossHere:bossHere, partyOn:partyOn, partyBonusOn:partyBonusOn, ledgerSeq:ledgerSeq, BOSS2:BOSS2, chainPlan:P(chainPlan), rareProgress:rareProgress, pickStep:P(pickStep), pickCollect:P(pickCollect), lookPreview:P(lookPreview), GOAL:GOAL, goalOn:goalOn, penaltyInfo:penaltyInfo, goalInfo:goalInfo, goalCount:goalCount, goalTotal:goalTotal, goalSync:P(goalSync), goalPump:P(goalPump), goalBossReward:goalBossReward, FREE:FREE, freeLv:freeLv, freePreview:freePreview, freeArrive:P(arrive), freeSweep:freeSweep, freeMythStep:freeMythStep, mythGiveUp:mythGiveUp, shutterGrant:shutterGrant, shutterLeft:shutterLeft, shutterCan:shutterCan, loginFilmTake:loginFilmTake, dailyPick:P(dailyPick), todayNum:todayNum, missAtOf:missAtOf, FREE4:FREE4, SHOP4:SHOP4, SHOP:SHOP, shopExpand:shopExpand, pickSeat:P(pickSeat), pinchStep:P(pinchStep), gapOf:P(gapOf), PINCH:PINCH, pinchInfo:pinchInfo, bandInfo:bandInfo, PENALTY:PENALTY, partyOn:partyOn, freeBuy:freeBuy, teaAmount:teaAmount, appetizerCan:P(appetizerCan), freeFeed:freeFeed, prismTargets:prismTargets, prismUse:prismUse, SNAP:SNAP, snapChance:snapChance, snapRoll:snapRoll, DROP:DROP, dropRoll:dropRoll, freePrice:freePrice, welcomeGap:welcomeGap, pickSpecies:P(pickSpecies), hintPossible:P(hintPossible), custCap:P(custCap), pickSpecies:P(pickSpecies), cleanUp:P(cleanUp), cleanInfo:P(cleanInfo), restockTiles:P(restockTiles), appetizerUse:P(appetizerUse), matesOf:matesOf, settleGroups:P(settleGroups), groupSize:P(groupSize), arriveGroup:P(arriveGroup), core:{P:P, serve:serve, tileAt:tileAt, wallBetween:wallBetween, nOf:nOf, useN:useN, VER:VER, GAUGE_MAX:GAUGE_MAX, SALES_ON:SALES_ON}, NAMES:NAME, paintFace:paintFace, fillBubble:fillBubble, placeBubble:Game.mgPlaceBubble, levelOf:levelOf, STAGES:STAGES, oversize:P(oversize), orderCap:orderCap, yen:yen, layouts:function(){ return LAYOUTS5; }, layouts6:function(){ return LAYOUTS6; }, nOf:nOf, FIXED_N:FIXED_N, EXPAND_DAY:EXPAND_DAY, EXPAND_N:EXPAND_N, wallBetween:P(wallBetween), pruneDead:P(pruneDead), stopCells:P(stopCells), reachSlots:P(reachSlots), needOf:P(needOf), dismiss:P(dismiss), slotsAt:P(slotsAt), start:start, stop:stop, FOOD:FOOD, NAME:NAME, DAY_SIZE:DAY_SIZE, tablesFor:tablesFor, gapOf:P(gapOf), p4Of:P(p4Of), freeInflowPlan:P(freeInflowPlan), freeLvShow:freeLvShow, newState:P(newState), slide:P(slide), groupInfo:groupInfo, isRare:isRare, pickKind:P(function(S){ var n = 0; return pickKind(S, function(){ return rngAt(S,3330 + (n++),S.ci | 0)(); }); }), setRecipes:function(o){ RCP.on = false; RCP.cnt = {}; RCP.rcp = {}; RCP.rate = null; }   /* 最高のレシピは、やめた（d190・本人の決め）。いつも off。過去の保存は、読み捨てる */, recipeState:function(){ return RCP; }, RECIPE:{up:RECIPE_UP, rules:RECIPE_RULES, dflt:RECIPE_DEFAULT, myth:RECIPE_MYTH, ruleOf:recipeRule, upOf:recipeUp}, bandOf:P(bandOf), mythMerged:P(mythMerged), mythSpawn:P(mythSpawn), mythTick:P(mythTick), toggleMat:P(toggleMat), giveBackMats:P(giveBackMats), addMat:P(addMat), play:P(play), serve:P(serve), matches:P(matches), status:P(status), validState:P(validState), capOf:P(capOf), shareCol:P(shareCol), sharePrimed:P(sharePrimed), clone:clone, arrive:P(arrive), freeApart:P(freeApart), shortStock:P(shortStock), markPlus:P(markPlus), hasChecker:P(hasChecker), p4In:P(p4In), needP4:P(needP4), boardOf:P(boardOf), comboBonus:P(comboBonus), addGauge:addGauge, GAUGE_MAX:GAUGE_MAX, GAUGE_SERVE:GAUGE_SERVE};
+  Game.diner = {skBuy:P(skBuy), skBuyCost:P(skBuyCost), skBuyOn:P(skBuyOn), HOUSE:HOUSE, mhRoll:P(mhRoll), mhStep:P(mhStep), mhSync:P(mhSync), mhHard:P(mhHard), mhLive:P(mhLive), mhLeft:P(mhLeft), cheerTargets:P(cheerTargets), sukDo:P(sukDo), SUKKIRI:SUKKIRI, SUPPLY:SUPPLY, courseMul:P(courseMul), flameUse:P(flameUse), phoenixRevive:P(phoenixRevive), atkRun:P(atkRun), drainSkill:P(drainSkill), bossHideWarn:P(bossHideWarn), bossHideApply:P(bossHideApply), bossAct:P(bossAct), bossPending:P(bossPending), bossTurn:P(bossTurn), bossNext:P(bossNext), bossGobble:P(bossGobble), toughUp:P(toughUp), bossCrew:P(bossCrew), serveReach:P(function(S,id,force){ REACH = {cust:id}; try{ return serve(S,id,null,force); }finally{ REACH = null; } }), rescueList:P(rescueList), toughExpire:toughExpire, enemyStep:P(enemyStep), enemyMark:P(enemyMark), enemyLevelHook:P(enemyLevelHook), penaltyLevel:P(penaltyLevel), bossMoves:bossMoves, arriveBoss:P(arriveBoss), bossMunch:P(bossMunch), bossLock:P(bossLock), courseMake:P(courseMake), goldMake:P(goldMake), craftMake:craftMake, sushiMake:P(sushiMake), sweetsMake:P(sweetsMake), neighbors:P(neighbors), WILD_V:WILD_V, bossStage:bossStage, bossHud:P(bossHud), bossPower:P(bossPower), bossFreeze:bossFreeze,  hiddenAt:hiddenAt, bossEscort:bossEscort, bossAttacks:bossAttacks, BOSS_ST:BOSS_ST, mythGrowSet:mythGrowSet, mythGrow:mythGrow, giveSet:giveSet, giveHalf:giveHalf, bossMatDrop:bossMatDrop, ematAt:ematAt, cellsFree:cellsFree, slideT:slide, tidyMake:tidyMake, swapStep:swapStep, mixAll:mixAll, flyerCan:flyerCan,  SKILL:SKILL, seedUse:seedUse, spiceItemUse:spiceItemUse, spiceApply:spiceApply, ledgerOnce:ledgerOnce, dropWeighted:dropWeighted, dropGive:dropGive, dropOne:dropOne, skUse:skUse, skWait:skWait, skInfOn:skInfOn, monsterRoll:monsterRoll, newFree:newFree, passTurn:P(passTurn), teaUse:teaUse, blockedAt:blockedAt, unlockedBy:unlockedBy, teaBoss:teaBoss, bossK:bossK, pickCan:pickCan, PICK:PICK, bossHere:bossHere, partyOn:partyOn, partyBonusOn:partyBonusOn, ledgerSeq:ledgerSeq, BOSS2:BOSS2, chainPlan:P(chainPlan), rareProgress:rareProgress, pickStep:P(pickStep), pickCollect:P(pickCollect), lookPreview:P(lookPreview), GOAL:GOAL, goalOn:goalOn, penaltyInfo:penaltyInfo, goalInfo:goalInfo, goalCount:goalCount, goalTotal:goalTotal, goalSync:P(goalSync), goalPump:P(goalPump), goalBossReward:goalBossReward, FREE:FREE, freeLv:freeLv, freePreview:freePreview, freeArrive:P(arrive), freeSweep:freeSweep, freeMythStep:freeMythStep, mythGiveUp:mythGiveUp, shutterGrant:shutterGrant, shutterLeft:shutterLeft, shutterCan:shutterCan, loginFilmTake:loginFilmTake, dailyPick:P(dailyPick), todayNum:todayNum, missAtOf:missAtOf, FREE4:FREE4, SHOP4:SHOP4, SHOP:SHOP, shopExpand:shopExpand, pickSeat:P(pickSeat), pinchStep:P(pinchStep), gapOf:P(gapOf), PINCH:PINCH, pinchInfo:pinchInfo, bandInfo:bandInfo, PENALTY:PENALTY, partyOn:partyOn, freeBuy:freeBuy, teaAmount:teaAmount, appetizerCan:P(appetizerCan), freeFeed:freeFeed, prismTargets:prismTargets, prismUse:prismUse, SNAP:SNAP, snapChance:snapChance, snapRoll:snapRoll, DROP:DROP, dropRoll:dropRoll, freePrice:freePrice, welcomeGap:welcomeGap, pickSpecies:P(pickSpecies), hintPossible:P(hintPossible), custCap:P(custCap), pickSpecies:P(pickSpecies), cleanUp:P(cleanUp), cleanInfo:P(cleanInfo), restockTiles:P(restockTiles), appetizerUse:P(appetizerUse), matesOf:matesOf, settleGroups:P(settleGroups), groupSize:P(groupSize), arriveGroup:P(arriveGroup), core:{P:P, serve:serve, tileAt:tileAt, wallBetween:wallBetween, nOf:nOf, useN:useN, VER:VER, GAUGE_MAX:GAUGE_MAX, SALES_ON:SALES_ON}, NAMES:NAME, paintFace:paintFace, fillBubble:fillBubble, placeBubble:Game.mgPlaceBubble, levelOf:levelOf, STAGES:STAGES, oversize:P(oversize), orderCap:orderCap, yen:yen, layouts:function(){ return LAYOUTS5; }, layouts6:function(){ return LAYOUTS6; }, nOf:nOf, FIXED_N:FIXED_N, EXPAND_DAY:EXPAND_DAY, EXPAND_N:EXPAND_N, wallBetween:P(wallBetween), pruneDead:P(pruneDead), stopCells:P(stopCells), reachSlots:P(reachSlots), needOf:P(needOf), dismiss:P(dismiss), slotsAt:P(slotsAt), start:start, stop:stop, FOOD:FOOD, NAME:NAME, DAY_SIZE:DAY_SIZE, tablesFor:tablesFor, gapOf:P(gapOf), p4Of:P(p4Of), freeInflowPlan:P(freeInflowPlan), freeLvShow:freeLvShow, newState:P(newState), slide:P(slide), groupInfo:groupInfo, isRare:isRare, pickKind:P(function(S){ var n = 0; return pickKind(S, function(){ return rngAt(S,3330 + (n++),S.ci | 0)(); }); }), setRecipes:function(o){ RCP.on = false; RCP.cnt = {}; RCP.rcp = {}; RCP.rate = null; }   /* 最高のレシピは、やめた（d190・本人の決め）。いつも off。過去の保存は、読み捨てる */, recipeState:function(){ return RCP; }, RECIPE:{up:RECIPE_UP, rules:RECIPE_RULES, dflt:RECIPE_DEFAULT, myth:RECIPE_MYTH, ruleOf:recipeRule, upOf:recipeUp}, bandOf:P(bandOf), mythMerged:P(mythMerged), mythSpawn:P(mythSpawn), mythTick:P(mythTick), toggleMat:P(toggleMat), giveBackMats:P(giveBackMats), addMat:P(addMat), play:P(play), serve:P(serve), matches:P(matches), status:P(status), validState:P(validState), capOf:P(capOf), shareCol:P(shareCol), sharePrimed:P(sharePrimed), clone:clone, arrive:P(arrive), freeApart:P(freeApart), shortStock:P(shortStock), markPlus:P(markPlus), hasChecker:P(hasChecker), p4In:P(p4In), needP4:P(needP4), boardOf:P(boardOf), comboBonus:P(comboBonus), addGauge:addGauge, GAUGE_MAX:GAUGE_MAX, GAUGE_SERVE:GAUGE_SERVE};
   Game.on('panelClosed', stop);
   Game.on('partner', function(pid){ try{ if(Game.diner && Game.diner.repaintPartner) Game.diner.repaintPartner(); }catch(e){} });   /* パートナーが かわったら、ボタンと チャージを すぐ 直す（d200） */
 })();
@@ -14335,12 +14385,12 @@ Game.login = (function(){
     btns.appendChild(rowT); btns.appendChild(rowM);
     var bAgain = mk('plAgain pbtn ghost', 'pile.again'), bReset = mk('plReset pbtn', 'pile.reset'), bZ = (opt.fromZukan || C) ? null : mk('plZk pbtn ghost', 'pile.zukan');
     var bTool = el('button', 'plTool pbtn ghost', Game.t('pile.tool')); bTool.type = 'button'; if(!C) rowT.appendChild(bTool);
-    var bShare = auto ? null : mk('plShare pbtn ' + (prim === 'share' ? 'primary' : 'ghost'), 'pile.share', prim === 'share' ? rowM : rowT);
+    var bShare = mk('plShare pbtn ' + (prim === 'share' && !auto ? 'primary' : 'ghost'), 'pile.share', prim === 'share' && !auto ? rowM : rowT);   /* d608: 営業達成の 演出（auto）にも ひかえめな「見せる」。主役は「つぎへ」のまま。開いている あいだは 山が 止まるだけ（演出は 進まない・とじると もどる） */
     var bNext = auto ? mk('plNext pbtn primary', 'pile.next', rowM) : null, bBack = auto ? null : mk('plBack pbtn ' + (prim === 'back' ? 'primary' : 'ghost'), prim === 'back' ? 'pile.back' : 'ui.close', rowM);
-    if(bShare && prim === 'share') rowM.appendChild(bShare); root.appendChild(btns);   /* d515: 営業達成の 演出（C.auto）は 送る かわりに「つぎへ」 */
+    if(bShare && prim === 'share' && !auto) rowM.appendChild(bShare); root.appendChild(btns);   /* d515: 営業達成の 演出（C.auto）は 送る かわりに「つぎへ」 */
     var onList = [0, 0, 0]; try{ var o0 = C ? null : store.get('pileOn', null); if(Array.isArray(o0)) onList = [0, 1, 2].map(function(k){ return o0[k] === 0 ? 0 : 1; }); }catch(e){}
     var shelf = el('div', 'plShelf'); shelf.hidden = true; var sh = el('div', 'plShelfHead'); sh.appendChild(el('b', null, Game.t('pile.tool'))); sh.appendChild(bReset); var sx = el('button', 'pbtn plShelfX', '×'); sx.type = 'button'; sx.setAttribute('aria-label', Game.t('ui.close')); sh.appendChild(sx); shelf.appendChild(sh);
-    var grid = el('div', 'plShelfGrid'), added = false; shelf.appendChild(grid);
+    var grid = el('div', 'plShelfGrid'); shelf.appendChild(grid);
     function icon(k){ var c = document.createElement('canvas'); c.width = c.height = 112; var q = c.getContext('2d'); q.scale(2, 2); q.lineCap = 'round';
       function ln(a, b, d, e, w, col){ q.strokeStyle = col; q.lineWidth = w; q.beginPath(); q.moveTo(a, b); q.lineTo(d, e); q.stroke(); }
       if(k === 2){ ln(20, 8, 36, 8, 4, '#6f564a'); ln(24, 8, 13, 40, 2, '#a8875f'); ln(32, 8, 43, 40, 2, '#a8875f'); ln(10, 42, 46, 42, 7, '#8a5f36'); ln(11, 41, 45, 41, 3, '#c4935f'); }
@@ -14348,15 +14398,16 @@ Game.login = (function(){
       return c; }
     var cards = [Game.t('pile.perchTop'), Game.t('pile.perchBottom'), Game.t('pile.swing')].map(function(name, k){ var b = el('button', 'plCard'); b.type = 'button'; b.appendChild(icon(k)); b.appendChild(el('span', 'plCardNm', name)); var st = el('span', 'plCardSt'); b.appendChild(st);
       function paint(){ b.classList.toggle('on', !!onList[k]); b.setAttribute('aria-pressed', onList[k] ? 'true' : 'false'); st.textContent = Game.t(onList[k] ? 'pile.placed' : 'pile.stored'); }
-      b.addEventListener('click', function(e){ e.stopPropagation(); if(!wd) return; onList[k] = onList[k] ? 0 : 1; paint(); try{ store.set('pileOn', onList); }catch(x){} if(onList[k]) added = true; else { wd.setOn(k, false); if(calm) settle(); run1(); } });
+      b.addEventListener('click', function(e){ e.stopPropagation(); if(!wd) return; onList[k] = onList[k] ? 0 : 1; paint(); try{ store.set('pileOn', onList); }catch(x){} wd.setOn(k, !!onList[k]); saveToys(); if(calm) settle(); run1(); if(onList[k]) toyHint(); });   /* d607: 置いた 瞬間に 山へ ぽんと 出す（閉じるのを 待たない） */
       paint(); grid.appendChild(b); return b; });
-    function closeShelf(){ if(shelf.hidden) return; shelf.hidden = true; if(added){ added = false; onList.forEach(function(v, k){ wd.setOn(k, !!v); }); saveToys(); if(calm) settle(); run1(); } }
+    function closeShelf(){ if(shelf.hidden) return; shelf.hidden = true; placeHint(); run1(); }
     bTool.addEventListener('click', function(e){ e.stopPropagation(); if(!wd) return; if(shelf.hidden){ unpick(); draw(); shelf.hidden = false; } else closeShelf(); });
     sx.addEventListener('click', function(e){ e.stopPropagation(); closeShelf(); });
     root.appendChild(shelf);   /* ずかんから 来たときは「ずかんへ」は いらない（とじれば ずかん） */
     root.appendChild(head);
     var cl = el('button', 'plClose pbtn', '×'); cl.type = 'button'; cl.setAttribute('aria-label', Game.t('ui.close')); root.appendChild(cl);
     var tag = el('div', 'plTag'); tag.hidden = true; root.appendChild(tag);
+    var hint = el('div', 'plHint'); hint.hidden = true; hint.setAttribute('role', 'status'); root.appendChild(hint);
     document.body.appendChild(root);
     var W = root.clientWidth || window.innerWidth, H = root.clientHeight || window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1), bar = btns.offsetHeight, L = layout(W, H, false, bar);
     tag.style.bottom = (bar + 4) + 'px';
@@ -14384,6 +14435,7 @@ Game.login = (function(){
     function gesture(i){   /* 返り値: 横・たての のびちぢみ、首かしげ、はね */
       var o = {sx:1, sy:1, da:0, dy:0}; if(calm || !wd.on[i] || wd.held() === i) return o;
       var t = performance.now()/1000, r = wd.rr[i];
+      if(i === hintBird && !imgMode){ var u = (performance.now() - hintBirdT)/1500; if(u >= 1) hintBird = -1; else { var dk = 1 - u; o.da = .3*Math.sin(u*Math.PI*6)*dk; o.dy = -r*.22*Math.abs(Math.sin(u*Math.PI*3))*dk; return o; } }   /* 1回だけ 小さく ゆれて「つかめるよ」 */
       var br = Math.sin(t*2*Math.PI/(2.4 + rnd(i, 1)*1.4) + rnd(i, 2)*6.3); o.sy = 1 + .022*br; o.sx = 1 - .012*br;   /* 呼吸 */
       if(wd.tool[i]){   /* ごきげん: ゆらゆら＋ときどき ぴょこぴょこ＋♪ */
         o.da = .13*Math.sin(t*2*Math.PI/1.15 + rnd(i, 3)*6.3);
@@ -14428,29 +14480,38 @@ Game.login = (function(){
       }
       if(stage >= 1){ var bh = Math.max(8, 12*s); ctx.save(); ctx.fillStyle = full ? '#d9a93a' : '#b98a5a'; ctx.fillRect(0, F, W2, bh); ctx.fillStyle = full ? '#f3d27a' : '#d6b084'; ctx.fillRect(0, F, W2, Math.max(2, 3*s)); ctx.fillStyle = 'rgba(80,50,20,.18)'; ctx.fillRect(0, F + bh - 2*s, W2, 2*s); ctx.restore(); }
     }
-    function drawScene(ctx, forImage){   /* 画面にも 共有画像にも この 1つで 描く（座標は 山の 箱の 中） */
-      var P = wd.planks, i, p;
-      drawStage(ctx);
-      for(i = 0; i < P.length; i++){ p = P[i]; if(p.off) continue; ctx.fillStyle = '#c9a77e'; ctx.fillRect(p.cx - 3.5*wd.s, p.cy, 7*wd.s, Math.max(0, wd.floor - p.cy));
-        ctx.fillStyle = '#a8875f'; ctx.beginPath(); ctx.moveTo(p.cx, p.cy); ctx.lineTo(p.cx - 15*wd.s, p.cy + 27*wd.s); ctx.lineTo(p.cx + 15*wd.s, p.cy + 27*wd.s); ctx.closePath(); ctx.fill(); }
-      for(i = 0; i < P.length; i++){ p = P[i]; if(p.off) continue; ctx.save(); ctx.translate(p.cx, p.cy); ctx.rotate(p.th); ctx.scale(Math.max(.05, p.g), 1); ctx.globalAlpha = p.g; ctx.lineCap = 'round';
+    /* おもちゃの 絵。front=true は 出てくる 最中（g<1）の ものだけ。ぽんと 弾む（行きすぎて もどる）。動きをへらす では 弾まない */
+    function popK(g){ if(g >= 1) return 1; if(calm) return Math.max(.05, g); var u = Math.min(1, g*1.8), c1 = 2.2, v = 1 + (c1 + 1)*Math.pow(u - 1, 3) + c1*Math.pow(u - 1, 2); return Math.max(.05, v); }
+    function drawToys(ctx, P, front){
+      var i, p, q;
+      for(i = 0; i < P.length; i++){ p = P[i]; if(p.off || (p.g < 1) !== front) continue; q = popK(p.g); ctx.save(); ctx.globalAlpha = Math.min(1, p.g*3); ctx.translate(p.cx, p.cy); ctx.scale(q, q); ctx.translate(-p.cx, -p.cy);
+        ctx.fillStyle = '#c9a77e'; ctx.fillRect(p.cx - 3.5*wd.s, p.cy, 7*wd.s, Math.max(0, wd.floor - p.cy));
+        ctx.fillStyle = '#a8875f'; ctx.beginPath(); ctx.moveTo(p.cx, p.cy); ctx.lineTo(p.cx - 15*wd.s, p.cy + 27*wd.s); ctx.lineTo(p.cx + 15*wd.s, p.cy + 27*wd.s); ctx.closePath(); ctx.fill(); ctx.restore(); }
+      for(i = 0; i < P.length; i++){ p = P[i]; if(p.off || (p.g < 1) !== front) continue; q = popK(p.g); ctx.save(); ctx.translate(p.cx, p.cy); ctx.rotate(p.th); ctx.scale(q, q); ctx.globalAlpha = Math.min(1, p.g*3); ctx.lineCap = 'round';
         ctx.strokeStyle = '#8a5f36'; ctx.lineWidth = p.t*2; ctx.beginPath(); ctx.moveTo(-p.h, 0); ctx.lineTo(p.h, 0); ctx.stroke();
         ctx.strokeStyle = '#c4935f'; ctx.lineWidth = p.t; ctx.beginPath(); ctx.moveTo(-p.h, -p.t*.3); ctx.lineTo(p.h, -p.t*.3); ctx.stroke(); ctx.restore(); }
       var S = wd.sw, seat = wd.swSeat();
-      if(!S.off){ ctx.save(); ctx.globalAlpha = S.g; ctx.lineCap = 'round'; ctx.strokeStyle = '#a8875f'; ctx.lineWidth = 3*wd.s;
-      [-1, 1].forEach(function(q){ ctx.beginPath(); ctx.moveTo(S.ax + q*16*wd.s, S.ay); ctx.lineTo(seat.x + seat.dx*S.h*.82*q, seat.y + seat.dy*S.h*.82*q); ctx.stroke(); });
+      if(!S.off && (S.g < 1) === front){ q = popK(S.g); ctx.save(); ctx.globalAlpha = Math.min(1, S.g*3); ctx.translate(S.ax, S.ay); ctx.scale(q, q); ctx.translate(-S.ax, -S.ay); ctx.lineCap = 'round'; ctx.strokeStyle = '#a8875f'; ctx.lineWidth = 3*wd.s;
+      [-1, 1].forEach(function(q2){ ctx.beginPath(); ctx.moveTo(S.ax + q2*16*wd.s, S.ay); ctx.lineTo(seat.x + seat.dx*S.h*.82*q2, seat.y + seat.dy*S.h*.82*q2); ctx.stroke(); });
       ctx.strokeStyle = '#6f564a'; ctx.lineWidth = 7*wd.s; ctx.beginPath(); ctx.moveTo(S.ax - 26*wd.s, S.ay); ctx.lineTo(S.ax + 26*wd.s, S.ay); ctx.stroke();
       ctx.strokeStyle = '#8a5f36'; ctx.lineWidth = S.t*2; ctx.beginPath(); ctx.moveTo(seat.x - seat.dx*S.h, seat.y - seat.dy*S.h); ctx.lineTo(seat.x + seat.dx*S.h, seat.y + seat.dy*S.h); ctx.stroke();
       ctx.strokeStyle = '#c4935f'; ctx.lineWidth = S.t; ctx.beginPath(); ctx.moveTo(seat.x - seat.dx*S.h, seat.y - seat.dy*S.h - S.t*.3); ctx.lineTo(seat.x + seat.dx*S.h, seat.y + seat.dy*S.h - S.t*.3); ctx.stroke();
       ctx.restore(); }
+    }
+    function drawScene(ctx, forImage){   /* 画面にも 共有画像にも この 1つで 描く（座標は 山の 箱の 中） */
+      var P = wd.planks;
+      drawStage(ctx);
+      drawToys(ctx, P, false);   /* 出そろった おもちゃは 鳥さんの うしろ */
       var dsz = dszOf(wd.r);
       /* d523（本人の決め）: キラキラは 鳥さんの 顔に かぶらない。金の にじみと 星は 鳥さんの 「うしろ」（鳥さんを 描く 前）に 描く。鳥さんの 体の 外に はみ出した ぶんだけ 見える */
       if(HL){ for(i = 0; i < wd.n; i++){ if(role[i] && wd.on[i]) glow(ctx, i); } sparkle(ctx, forImage); }
       var hd = wd.held(), one = function(i, big){ if(!wd.on[i]) return; var k = wd.rr[i]/(wd.r*(kf0 && kf0[i] ? kf0[i] : 1)); drawBird(ctx, i, wd.x[i], wd.y[i], wd.ang[i], dsz*k*big); };
-      order.forEach(function(i){ if(i !== hd) one(i, 1); }); if(hd >= 0) one(hd, 1.15);
+      order.forEach(function(i){ if(i !== hd) one(i, 1); }); if(hd >= 0) one(hd, calm ? 1.15 : 1 + .2*Math.min(1, (performance.now() - liftT)/170));   /* ふわっと 持ち上がる */
+      drawToys(ctx, P, true);   /* d607: 置いた 直後の ぽんと 出る おもちゃは 山の 手前に（見えるように） */
       drawNotes(ctx);
       if(forImage) return;
       function grip(gx, gy, ang, kind){ var kr = Math.max(10, 11*wd.s); ctx.save(); ctx.translate(gx, gy); ctx.rotate(ang);
+        if(hintToyOn){ var ph = calm ? .5 : .5 + .5*Math.sin(performance.now()/1000*Math.PI*2/1.4); ctx.save(); ctx.strokeStyle = 'rgba(255,170,40,' + (.95 - ph*.6) + ')'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(0, 0, kr*(1.15 + ph*.7), 0, 6.3); ctx.stroke(); ctx.restore(); }   /* d607: 置いた 直後だけ 端の 丸が ゆっくり 光る */
         ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = '#8a5f36'; ctx.lineWidth = kind ? 2.5 : 2; ctx.beginPath(); ctx.arc(0, 0, kind ? kr : kr*.6, 0, 6.3); ctx.fill(); ctx.stroke(); if(!kind){ ctx.restore(); return; }
         ctx.fillStyle = '#8a5f36'; ctx.beginPath(); ctx.moveTo(-kr*.66, 0); ctx.lineTo(-kr*.16, -kr*.36); ctx.lineTo(-kr*.16, kr*.36); ctx.closePath(); ctx.moveTo(kr*.66, 0); ctx.lineTo(kr*.16, -kr*.36); ctx.lineTo(kr*.16, kr*.36); ctx.closePath(); ctx.fill(); ctx.restore(); }
       handles().forEach(function(h){ grip(h.x, h.y, h.a, h.type === 'move'); });
@@ -14470,6 +14531,7 @@ Game.login = (function(){
       root.classList.toggle('done', all);
       if(C) root.classList.toggle('signed', wd.time() >= lastT + FALLT);
       if(fresh) fresh.classList.toggle('on', wd.time() >= lastT + FALLT*.6);
+      maybeGrabHint();
     }
     function settle(){ for(var i = 0, m = Math.ceil((lastT + 6.3)*60); i < m && !wd.asleep(); i++) wd.step(); }   /* 演出なしで 積もった 形まで 進める（最大8秒ぶん） */
     function loop(now){
@@ -14484,6 +14546,22 @@ Game.login = (function(){
     }
     function run1(){ if(closed || paused || !wd) return; draw(); if(!raf){ last = null; acc = 0; raf = requestAnimationFrame(loop); } }
     function unpick(){ tag.hidden = true; }
+    /* d607（本人の依頼）: 初見向けの ひとこと。①おもちゃを はじめて 置いた 直後（端の 丸も 光る）②ずかんを 開いて 山が 落ち着いた とき 1羽だけ ゆれる。どちらも 1回だけ（保存 pileHintToy／pileHintGrab）。さわる か 数秒で 消える */
+    var hintT = 0, hintToyOn = false, hintBird = -1, hintBirdT = 0, imgMode = false, liftT = 0, grabDone = !!C;
+    function seen(k){ try{ return !!store.get(k, null); }catch(e){ return true; } }
+    function mark(k){ try{ store.set(k, 1); }catch(e){} }
+    if(!grabDone) grabDone = seen('pileHintGrab');
+    function placeHint(){ hint.style.bottom = ((shelf.hidden ? bar : shelf.offsetHeight) + 10) + 'px'; }
+    function showHint(key, ms){ hint.textContent = Game.t(key); hint.hidden = false; placeHint(); clearTimeout(hintT); hintT = setTimeout(hideHint, ms); }
+    function hideHint(){ clearTimeout(hintT); var was = hintToyOn || hintBird >= 0; hint.hidden = true; hintToyOn = false; hintBird = -1; if(was && !closed) run1(); }
+    function toyHint(){ if(C || seen('pileHintToy')) return; mark('pileHintToy'); hintToyOn = true; showHint('pile.hint.toy', 7000); }
+    function maybeGrabHint(){
+      if(grabDone || !wd || paused || closed || drag || press || !shelf.hidden || hintToyOn || wd.time() < lastT + FALLT + .8) return;
+      grabDone = true; mark('pileHintGrab'); var pick = -1, by = 1e9;
+      for(var i = 0; i < wd.n; i++){ if(!wd.on[i] || role[i] || wd.held() === i) continue; if(wd.y[i] > wd.rr[i] && wd.y[i] < by){ by = wd.y[i]; pick = i; } }
+      if(!calm && pick >= 0){ hintBird = pick; hintBirdT = performance.now(); }
+      showHint('pile.hint.grab', 5000); run1();
+    }
     /* さわる: ①つかむ丸＝板を動かす ②鳥さんの 丸の 中＝名前の札 ③板＝板を動かす ④降っている 途中の ほかの場所＝積もった形まで とばす ⑤鳥さんの 近く＝札 */
     function at(e){ var q = cv.getBoundingClientRect(); return {x:e.clientX - q.left - L.pile.x, y:e.clientY - q.top - L.pile.y}; }
     function handleAt(q){ var best = null, bd = 24; handles().forEach(function(h){ var d = Math.hypot(q.x - h.x, q.y - h.y) + (h.type === 'size' ? 2 : 0); if(d < bd){ bd = d; best = h; } }); return best; }
@@ -14506,13 +14584,14 @@ Game.login = (function(){
     /* 鳥さんを つかむ（d494）: 触った だけなら 札と ぴょん。指を 6px 動かすか 0.25秒 おさえると つかめる。放す 直前の 指の 速さで 投げる */
     var press = null;
     function sample(list, q){ var now = performance.now(); list.push({t:now, x:q.x, y:q.y}); while(list.length > 2 && now - list[0].t > 100) list.shift(); }
-    function holdStart(){ var p = press; if(!p || !wd) return; press = null; clearTimeout(p.timer); if(closed || paused || !wd.hold(p.i, L.pile.y)) return; unpick(); drag = {h:{type:'bird'}, id:p.id, ox:wd.x[p.i] - p.sx, oy:wd.y[p.i] - p.sy, list:p.list, moved:true}; run1(); }
-    function pressBird(i, q, e){ press = {i:i, id:e.pointerId, sx:q.x, sy:q.y, list:[], timer:setTimeout(holdStart, 250)}; sample(press.list, q); try{ cv.setPointerCapture(e.pointerId); }catch(x){} }
+    function holdStart(){ var p = press; if(!p || !wd) return; press = null; clearTimeout(p.timer); if(closed || paused || !wd.hold(p.i, L.pile.y)) return; unpick(); drag = {h:{type:'bird'}, id:p.id, ox:wd.x[p.i] - p.sx, oy:wd.y[p.i] - p.sy, list:p.list, moved:true}; liftT = performance.now(); run1(); }
+    function pressBird(i, q, e){ press = {i:i, id:e.pointerId, sx:q.x, sy:q.y, list:[], timer:setTimeout(holdStart, 300)}; sample(press.list, q); try{ cv.setPointerCapture(e.pointerId); }catch(x){} }
     function throwBird(d, up){ var l = d.list, a = l[0], z = l[l.length - 1], dt = z && a ? (z.t - a.t)/1000 : 0, live = up && !calm && dt >= .015 && performance.now() - z.t < 80; wd.release(live ? (z.x - a.x)/dt : 0, live ? (z.y - a.y)/dt : 0); }
     cv.addEventListener('pointerdown', function(e){
       if(!wd || paused || press || drag) return;
-      if(!shelf.hidden){ closeShelf(); return; }
+      if(!hint.hidden) hideHint();
       var q = at(e), h = handleAt(q); if(h){ grab(h, q, e); return; }
+      if(!shelf.hidden){ var hb = boardAt(q); if(hb){ grab(hb, q, e); return; } closeShelf(); return; }   /* d607: 棚が 開いて いても おもちゃは すぐ つかめる（置いた直後の ひとことの とおり）。ほかの ところを さわると 棚が とじる */
       var dropping = wd.time() < lastT + FALLT, b = birdAt(q, false); if(b >= 0 && !dropping){ pressBird(b, q, e); return; }
       h = boardAt(q); if(h){ grab(h, q, e); return; }
       if(dropping){ while(wd.time() < lastT + SETTLE && !wd.asleep()) wd.step(); unpick(); run1(); return; }
@@ -14538,7 +14617,7 @@ Game.login = (function(){
       var gr = x.createLinearGradient(0, 0, 0, Hs); gr.addColorStop(0, '#fffdf8'); gr.addColorStop(1, '#f7e6cb'); x.fillStyle = gr; x.fillRect(0, 0, W, Hs);
       upgradeCells(tierFor(dszOf(wd.r)*k)); birds.forEach(function(b){ if(b.prism) prismOf(b.id); });
       x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
-      x.save(); x.translate(L.pile.x, L.pile.y); drawScene(x, true); x.restore();
+      imgMode = true; x.save(); x.translate(L.pile.x, L.pile.y); drawScene(x, true); x.restore(); imgMode = false;
       var rq = root.getBoundingClientRect();
       function box(e){ var q = e.getBoundingClientRect(); return {x:q.left - rq.left, y:q.top - rq.top, w:q.width, h:q.height}; }
       function font(e){ var st = getComputedStyle(e); x.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; x.fillStyle = st.color; return st; }
@@ -14554,7 +14633,7 @@ Game.login = (function(){
         if(line){ var lb = box(line); font(line); halo(line.textContent, lb.x + lb.w/2, lb.y + lb.h/2); }
         if(root.classList.contains('signed')){ var sb0 = box(sign), rr0 = sb0.h/2; x.beginPath(); x.moveTo(sb0.x + rr0, sb0.y); x.arcTo(sb0.x + sb0.w, sb0.y, sb0.x + sb0.w, sb0.y + sb0.h, rr0); x.arcTo(sb0.x + sb0.w, sb0.y + sb0.h, sb0.x, sb0.y + sb0.h, rr0); x.arcTo(sb0.x, sb0.y + sb0.h, sb0.x, sb0.y, rr0); x.arcTo(sb0.x, sb0.y, sb0.x + sb0.w, sb0.y, rr0); x.closePath(); x.fillStyle = getComputedStyle(sign).backgroundColor; x.fill(); font(sign); x.fillText(sign.textContent, sb0.x + sb0.w/2, sb0.y + sb0.h/2); }
       }
-      x.font = '800 12px sans-serif'; x.fillStyle = '#6f564a'; halo(Game.t('pile.foot'), W/2, Hs - 9);
+      x.font = '800 12px sans-serif'; x.fillStyle = '#6f564a'; halo(Game.t('pile.foot'), W/2, Hs - 25); halo(Game.t('sh.road.store'), W/2, Hs - 9);   /* d608: ゲーム名の 行の 下に App Store の 1行（URL なし） */
       return c;
     }
     function shareWindow(){
@@ -14684,7 +14763,7 @@ Game.profile = (function(){
   }
   /* ---- ドロップアイテム（d212・本人の決め）: お客さんが 落としていく物の ずかん。「その他」タブ。見つけた物に印。説明は 見つける前から 出す（どんな物が あるか 知りたい）。ゲームの 中身（落ちる確率）は 変えない ---- */
   var ITEMS = [
-    {id:'tea',  name:'お茶',       effect:'お待たせメーターを、半分くらい もどすよ。', how:'★1〜2 の 鳥さんが、ときどき くれるよ。', art:function(){ return Game.art.prop('tt2'); }},
+    {id:'tea',  name:'お茶',       effect:'お待たせメーターを、半分くらい もどすよ。おえらいさん戦では、次の 技を 1手 おくらせるよ（1戦に 1個）。', how:'★1〜2 の 鳥さんが、ときどき くれるよ。', art:function(){ return Game.art.prop('tt2'); }},
     {id:'film', name:'おやつ',     effect:'お客さんに あげると、その席の 記念写真が 撮れやすくなるよ。', how:'★1〜2 と ★4 以上の 鳥さんが、ときどき くれるよ。', art:function(){ return el('span','art','🍪'); }},
     {id:'app',  name:'前菜',       effect:'つかうと、いまの注文が ぜんぶ ひとつ かるくなるよ。', how:'★3 以上の 鳥さんが、ときどき くれるよ。', art:function(){ return Game.art.prop('app'); }},
     {id:'seed', name:'スキルの種', effect:'パーティ みんなの、まだ 使えない スキルが、すぐ 使えるようになるよ。', how:'★3 以上の 鳥さんが、まれに くれるよ。', art:function(){ return el('span','art','🌱'); }},
@@ -14815,6 +14894,7 @@ Game.profile = (function(){
     gw.appendChild(el('span','zkGoalTx', gl.left ? '鳥さんずかん　' + gl.n + ' / ' + gl.t + '羽　' + gl.pct + '％　あと ' + gl.left + '羽で 完成' : '🏆 鳥さんずかん　コンプリート！')); gw.appendChild(gbar); hero.appendChild(gw);
     try{ var frL = vb0().filter(function(b){ return Game.packs && Game.packs.packOf(b.id) === 'base'; }), frG = frL.filter(function(b){ return hasBird(b.id); }).length;   /* d569（本人の決め・最高責任者 追記2）: 金の 巣（無料の 鳥さん ぜんぶ）までの 進み */
       if(frL.length) hero.appendChild(el('div','zkNestLine', Game.t(frG >= frL.length ? 'zk.nest.done' : 'zk.nest.line', {n:frG, t:frL.length, left:frL.length - frG}))); }catch(eN){}
+    try{ if(Game.gungun && Game.gungun.ownLine) hero.appendChild(Game.gungun.ownLine()); }catch(eGg){}   /* d608: もっている ぐんぐんの実の 数 */
     try{ if(Game.trophy){ var trB = el('button','pbtn ghost sm zkTrBtn',Game.t('tp.shelf')); trB.type = 'button'; trB.addEventListener('click', function(){ Game.trophy.openShelf(); }); hero.appendChild(trB); } }catch(eTb){}   /* d584: トロフィーの たなの 入口（いつでも） */
     box.appendChild(hero);
 
@@ -14864,7 +14944,7 @@ Game.profile = (function(){
       var c = el('div','zkAll'), row = el('div','pwRow'), left = 0;
       PK.forEach(function(p){ if(!p.paid) return; var id = Game.packs.samples(p.id)[0]; if(id){ var s = el('span','pwArt'); s.setAttribute('aria-hidden','true'); s.appendChild(Game.art.char(id)); row.appendChild(s); } left += vb.filter(function(b){ return Game.packs.packOf(b.id) === p.id && !hasBird(b.id); }).length; });
       c.appendChild(row); c.appendChild(el('p',null,Game.t('zk.all.lead', {n:left})));
-      var buy = el('button','pbtn primary sm zkPackBuy',(window.__WEB ? Game.t('pw.web.show') : Game.t('zk.all.btn', {price:Game.platform.purchases.price('all')}))); buy.type = 'button'; buy.addEventListener('click', function(){ Game.paywall.open({reason:'settings'}).then(function(r){ if(r === 'bought'){ try{ render(cur); }catch(e){} } }); }); c.appendChild(buy);
+      var buy = el('button','pbtn primary sm zkPackBuy',(window.__WEB ? Game.t('pw.web.show') : (Game.platform.purchases.priceKnown('all') ? Game.t('zk.all.btn', {price:Game.platform.purchases.price('all')}) : Game.t('zk.all.btnNoPrice')))); buy.type = 'button'; buy.addEventListener('click', function(){ Game.paywall.open({reason:'settings'}).then(function(r){ if(r === 'bought'){ try{ render(cur); }catch(e){} } }); }); c.appendChild(buy);
       return c;
     }
     function bar(frac, cls){ var o = el('span','zkBar' + (cls ? ' ' + cls : '')), i2 = el('i'); i2.style.width = Math.round(Math.max(frac,0)*100) + '%'; o.appendChild(i2); return o; }
@@ -15083,7 +15163,7 @@ Game.backup = (function(){
   function be(){ try{ return backend(); }catch(e){ return null; } }   /* localStorage が、使えない環境では、null（メモリだけ） */
   function wr(k, s){ var b = be(), n = k.slice(PREFIX.length); try{ if(!b) throw 0; b.setItem(k, s); delete memStore[n]; }catch(e){ memStore[n] = s; } }
   /* 製品版（--release）だけ: 購入の印（ent:〜）と課金モード（entMode）は、引き継ぎに入れない・読みこまない（コードの貼りつけで、有料が、ひらくのを、防ぐ。復元は、ストアの「購入を復元」）。ウェブ版・開発版は、いままでどおり（d216） */
-  function skipKey(k){ return !!window.__RELEASE && (k.indexOf(PREFIX + 'ent:') === 0 || k === PREFIX + 'entMode'); }
+  function skipKey(k){ return k === PREFIX + 'updateState' || (!!window.__RELEASE && (k.indexOf(PREFIX + 'ent:') === 0 || k === PREFIX + 'entMode')); }   /* d607: 新しい版の 確認の 回数は 端末ごと＝運ばない */
   function rm(k){ var b = be(); try{ if(b) b.removeItem(k); }catch(e){} delete memStore[k.slice(PREFIX.length)]; }
   function u8b64(s){ return btoa(unescape(encodeURIComponent(s))); }
   function b64u8(t){ return decodeURIComponent(escape(atob(t))); }
@@ -15409,7 +15489,7 @@ Game.partner = (function(){
     var sk = skill(id), box = el('div','ptSkill'); box.appendChild(skHead(sk)); var dsc = el('span','ptSkDesc', sk.desc); box.appendChild(dsc);
     if(Game.gungun && Game.gungun.panel){ var gp = Game.gungun.panel(id, function(){ dsc.textContent = skill(id).desc; if(onChange) onChange(); }); if(gp) box.appendChild(gp); }   /* d527: ずかんの プロフィールにも ぐんぐんの実の 段 */
     var btn = el('button','pbtn ghost sm ptBtn'), cur = el('p','ptCur'); btn.type = 'button';
-    function paint(){ var g = get(), me = g === id; btn.textContent = Game.t(me ? 'pt.stop.short' : 'pt.make.short'); btn.className = 'pbtn sm ptBtn ' + (me ? 'primary on' : 'ghost'); btn.setAttribute('aria-pressed', me ? 'true' : 'false'); btn.setAttribute('aria-label', Game.t(me ? 'pt.stop' : 'pt.make')); cur.textContent = g ? Game.t('pt.current', {name:nameOf(g)}) : Game.t('pt.currentNone'); }
+    function paint(){ var g = get(), me = g === id; btn.textContent = Game.t(me ? 'pt.stop.short' : 'pt.make.short'); btn.className = 'pbtn sm ptBtn ' + (me ? 'primary on' : 'ghost'); btn.setAttribute('aria-pressed', me ? 'true' : 'false'); btn.setAttribute('aria-label', Game.t(me ? 'pt.stop' : 'pt.make')); cur.textContent = '';   /* d608: 「いまの パートナー」の 行は やめた（入れかえボタンが あるので 名前は いらない・本人の指摘） */ }
     btn.addEventListener('click', function(e){ e.stopPropagation(); if(get() === id){ clear(); paint(); if(onChange) onChange(); } else change(id, function(){ paint(); if(onChange) onChange(); }); });
     paint(); return {box:box, btn:btn, cur:cur};
   }
@@ -15420,7 +15500,7 @@ Game.partner = (function(){
     wrap.appendChild(box);
     var btn = el('button','pbtn primary ptBtn'); btn.type = 'button';
     var cur = el('p','ptCur');
-    function paint(){ var g = get(); btn.textContent = Game.t(g === id ? 'pt.stop' : 'pt.make'); btn.className = 'pbtn ptBtn ' + (g === id ? 'ghost' : 'primary'); cur.textContent = g ? Game.t('pt.current', {name:nameOf(g)}) : Game.t('pt.currentNone'); }
+    function paint(){ var g = get(); btn.textContent = Game.t(g === id ? 'pt.stop' : 'pt.make'); btn.className = 'pbtn ptBtn ' + (g === id ? 'ghost' : 'primary'); cur.textContent = '';   /* d608: 「いまの パートナー」の 行は やめた（入れかえボタンが あるので 名前は いらない・本人の指摘） */ }
     btn.addEventListener('click', function(e){ e.stopPropagation(); if(get() === id){ clear(); paint(); if(onChange) onChange(); } else change(id, function(){ paint(); if(onChange) onChange(); }); });
     paint(); wrap.appendChild(btn); wrap.appendChild(cur);
     return wrap;
@@ -15822,15 +15902,18 @@ Game.paywall = (function(){
     }
   }
   var last = null, onEnt = null;
-  Game.on('entitlement', function(){ if(onEnt) onEnt(); });   /* d505: あとから 承認・復元が 届いたら、開いて いる 窓にも 反映 */
+  Game.on('entitlement', function(why){ if(onEnt) onEnt(why); });   /* d505: あとから 承認・復元が 届いたら、開いて いる 窓にも 反映 */
   function open(o){
     o = o || {}; var reason = o.reason || 'settings', E = Game.entitlements, prod = 'all', showPid = o.pack || (/^pack_/.test(o.product || '') ? o.product.slice(5) : '');   /* d220: 売るのは「ぜんぶひらく」だけ（本人の決め）。パックの名前が来たら、そのパックの鳥さんを 見せて、ぜんぶひらくを すすめる */
     return new Promise(function(res){
       var isPack = !!(showPid && Game.packs && Game.packs.byId && Game.packs.byId(showPid)), pid = isPack ? showPid : '', box = el('div','pwBox'), msg = el('p','pwMsg',''), busy = false, dlg = null, finished = false, owned = !window.__WEB && E.bought(prod);
       msg.id = 'pwMsg'; msg.setAttribute('role','status'); msg.setAttribute('aria-live','polite');
+      var priceEl = null, buyBtn = null;
+      function priceText(){ var P = Game.platform.purchases; return P.priceKnown(prod) ? Game.t('pw.price', {price:P.price(prod)}) : Game.t('pw.priceNoPrice'); }
+      function buyLabel(){ var P = Game.platform.purchases; return P.priceKnown(prod) ? Game.t('pw.buy', {price:P.price(prod)}) : Game.t('pw.buyNoPrice'); }
       content(box, reason, pid);
       if(window.__WEB){ box.insertBefore(el('p','pwPrice', Game.t('pw.web.note')), box.firstChild); }   /* d505: 下の ほうに かくれないように いちばん 上 */   /* d242: web お試し版（build.py --web）は、買う入口を 出さない。「つづきは アプリで」の 案内だけ */
-      else if(!owned) box.appendChild(el('p','pwPrice', Game.t('pw.price', {price:Game.platform.purchases.price(prod)})));
+      else if(!owned){ priceEl = el('p','pwPrice', priceText()); box.appendChild(priceEl); box.appendChild(el('p','pwFree pwId', Game.t('pw.idNote'))); }
       if(owned) msg.textContent = Game.t('pw.owned');
       box.appendChild(el('p','pwFree', Game.t('pw.freeNote')));
       box.appendChild(msg);
@@ -15838,9 +15921,9 @@ Game.paywall = (function(){
       function offline(){ say(Game.t(window.__RELEASE ? 'pw.offline.release' : 'pw.offline.web')); }
       function done(){ if(finished) return; finished = true; try{ toast(Game.t('pw.done')); }catch(e){} if(dlg) dlg.close('bought'); }
       var actions = [
-        {label:Game.t('pw.buy', {price:Game.platform.purchases.price(prod)}), kind:'primary', value:'buy', run:function(){
+        {label:buyLabel(), kind:'primary', value:'buy', run:function(){
           if(busy) return false; busy = true; say(Game.t('pw.wait'));
-          E.buy(prod).then(function(r){ busy = false; if(r && r.ok) done(); else if(r && r.cancel) say(''); else offline(); }, function(){ busy = false; say(Game.t('pw.fail')); });
+          E.buy(prod).then(function(r){ busy = false; if(r && r.ok) done(); else if(r && r.cancel) say(''); else if(r && r.reason === 'pending') say(Game.t('pw.pending')); else offline(); }, function(){ busy = false; say(Game.t('pw.fail')); });
           return false; }},
         {label:Game.t('pw.restore'), kind:'ghost', value:'restore', run:function(){
           if(busy) return false; busy = true; say(Game.t('pw.wait'));
@@ -15857,7 +15940,7 @@ Game.paywall = (function(){
         res(v === 'bought' ? 'bought' : (v === 'trial' ? 'trial' : 'later')); }});
       if(o.trial){ var tb = [].slice.call(dlg.wrap.querySelectorAll('.uiFoot .pbtn')).filter(function(b){ return b.textContent === Game.t('pw.trialBtn'); })[0]; if(tb){ tb.classList.add('pwTrial'); tb.appendChild(el('small',null,Game.t('pw.trialSub'))); } }
       var foot = dlg.wrap.querySelector('.uiFoot'); if(foot) foot.insertBefore(msg, foot.firstChild);   /* d505: お知らせは ボタンの すぐ 上（下に かくれて「押しても 何も 起きない」に 見えて いた） */
-      onEnt = function(){ if(!owned && E.bought(prod)) done(); };
+      onEnt = function(why){ if(!owned && E.bought(prod)){ done(); return; } if(why === 'price' && !owned && !finished){ if(priceEl) priceEl.textContent = priceText(); if(!buyBtn){ buyBtn = dlg.wrap.querySelector('.uiFoot .pbtn.primary'); } if(buyBtn) buyBtn.textContent = buyLabel(); } };   /* d607: 価格が あとから 届いたら、窓の 金額も 書きかえる */
       try{ var P = Game.platform.purchases; if(!owned && !P.available && P.reload) P.reload(); }catch(eRl){}   /* d505: 起動時に 商品が 取れなかったら、窓を 開く 時に 読み直す */
       last = dlg;
     });
@@ -15928,8 +16011,13 @@ Game.gungun = (function(){
     if(count() <= 0) return {ok:false, why:'empty'};
     return {ok:true, from:cdAt(id,l), to:cdAt(id,l + 1), lv:l + 1};
   }
+  /* 使った 瞬間に、いま 開いている 一覧・パートナーの ボタンの 印（芽）を つけなおす（開きなおさなくても 追いつく） */
+  function syncMarks(id){
+    try{ var q = document.querySelectorAll('[data-bird="' + id + '"], [data-gg-id="' + id + '"]');
+      Array.prototype.forEach.call(q, function(b){ var o = b.querySelector('.zkGg'); if(o) o.parentNode.removeChild(o); var m = mark(id); if(m) b.appendChild(m); }); }catch(e){}
+  }
   function use(id){
-    var c = canUse(id); if(!c.ok) return c; var v = load(); v.n = Math.max(0, v.n - 1); v.lv[id] = c.lv; save(v);
+    var c = canUse(id); if(!c.ok) return c; var v = load(); v.n = Math.max(0, v.n - 1); v.lv[id] = c.lv; save(v); syncMarks(id);
     try{ if(Game.diner && Game.diner.repaintPartner) Game.diner.repaintPartner(); }catch(eR){}   /* d552: 営業中なら、いま ためている 分も すぐ 短く（40_diner.js の ggSync） */
     return c;
   }
@@ -15984,7 +16072,12 @@ Game.gungun = (function(){
     });
     wrap.appendChild(sum); wrap.appendChild(btn); wrap.appendChild(own); paint(); return wrap;
   }
-  return {count:count, lv:lv, cut:cut, apply:apply, applyAt:applyAt, cdAt:cdAt, bank:bank, canUse:canUse, use:use, ask:ask, celebrate:celebrate, icon:icon, mark:mark, panel:panel, HOLD_MAX:HOLD_MAX, LV_MAX:LV_MAX, CD_MIN:CD_MIN};
+  /* ずかんの 上に 出す「もっている 実」の 1行。実を 使う・拾うたびに 数が かわる */
+  function ownLine(){
+    var p = el('div','zkGgOwn'); function paint(){ p.textContent = Game.t('gg.heroOwn', {n:count(), max:HOLD_MAX}); }
+    paint(); try{ Game.on('gungun', function(){ if(p.isConnected) paint(); }); }catch(e){} return p;
+  }
+  return {ownLine:ownLine, syncMarks:syncMarks, count:count, lv:lv, cut:cut, apply:apply, applyAt:applyAt, cdAt:cdAt, bank:bank, canUse:canUse, use:use, ask:ask, celebrate:celebrate, icon:icon, mark:mark, panel:panel, HOLD_MAX:HOLD_MAX, LV_MAX:LV_MAX, CD_MIN:CD_MIN};
 })();
 
 /*@file src/js/47_records.js*/
@@ -17390,7 +17483,7 @@ Game.modes.free = function(ctx, shopVariant){
   function roadData(S, goal, popped){
     if(!Game.diner.goalOn(S) || (isShop && !goal)) return null;   /* d566（㉓の1）: おみせも 営業達成は 道のりの 画像（閉店は これまでの 写真の カード） */
     var tot = Game.diner.goalTotal(S), n = goal ? tot : Math.max(0, Math.min(servedN(S), tot)), mc = S.free.maxChain | 0, gl = S.free.gl || {};
-    var tabs = [{t:isShop ? Game.t('sa.title.shop') : Game.t('sh.run.chip.free', {n:size})}].concat(Game.shibari.names(isShop ? Game.shibari.none() : sbSel()).map(function(q){ return {t:q, on:1}; }), [{t:Game.t('sh.road.moves', {n:fmt((goal && gl.hm) || S.moves | 0)})}]); if(mc >= 2) tabs.push({t:Game.t('sh.road.chain', {n:mc})});   /* d519（本人の決め）: 要素は タブ。しばりだけ 色 */
+    var tabs = [{t:isShop ? Game.t('sa.title.shop') : Game.t('sh.run.chip.free', {n:size})}].concat(Game.shibari.names(isShop ? Game.shibari.none() : sbSel()).map(function(q){ return {t:q, on:1}; }), [{t:Game.t('sh.road.moves', {n:fmt((goal && gl.hm) || S.moves | 0)}), k:'mv'}]); if(mc >= 2) tabs.push({t:Game.t('sh.road.chain', {n:mc}), k:'ch'});   /* d519（本人の決め）: 要素は タブ。しばりだけ 色 */
     var bz = (S.cust || []).filter(function(c){ return c.boss && !c.done; })[0], lw = popped && bz && bz.bl && bz.bl.lw ? bz.bl.lw : null, wl = popped && bz && bz.bl && bz.bl.why;
     var kind = goal ? null : (popped ? (lw ? lw.why : (wl && wl.length ? wl[wl.length - 1] : 'line')) : 'full');
     var rw = gl.gb ? {id:Game.diner.GOAL.clear.bird, prism:false} : (gl.rw ? {id:gl.rw, prism:!!gl.rwp} : {id:Game.diner.GOAL.clear.bird, prism:false});
@@ -17804,10 +17897,10 @@ Game.modes.free = function(ctx, shopVariant){
               bt.disabled = false; bt.classList.toggle('fbOff', offS); bt.setAttribute('aria-disabled', offS ? 'true' : 'false'); bt.classList.toggle('fbGold', sh);   /* d232（本人の指摘）: 押せない 棚も ボタンは 生かして、押すと 理由の ひとこと（disabled に しない） */ bt.setAttribute('aria-label', bt._nm + '。おやつ ' + fm + '個。' + (fMax ? 'おやつは いっぱいです' : 'つぎのおやつまで、あと ' + fRem + '羽に 料理を 出します') + (sh ? '。特別な お客さんは、出すと、かならず 撮れます' : '') + '。' + DESC[k] + (offS ? '。いまは、使えません' : '')); return;
             }
             var pr = Game.diner.freePrice(S0,k), appHave = k === 'app' && (S0.app | 0) > 0, appNone = k === 'app' && !appHave && !Game.diner.appetizerCan(S0), off = appHave || appNone || (k === 'm' && mats >= 3) || money < pr;
-            var own = k === 'spice' ? (S0.free.spc | 0) : k === 'app' ? (S0.app | 0) : k === 'm' ? (S0.matStock | 0) : k === 'rest' ? (S0.free.tea | 0) : 0; if(own > 0){ off = false; }   /* 手持ちが あれば、押すと 手持ちから つかう（d231） */ bt.querySelector('.fbP').textContent = own > 0 ? (heldK ? '' : 'つかう') : (k === 'fly' && S0.free.fly) ? 'くばった' : (k === 'fly' && Game.diner.flyLeft(S0) <= 0) ? 'おわり' : yen(pr); if(!bt._cnt){ bt._cnt = mk('b','fbCnt'); bt.appendChild(bt._cnt); } bt._cnt.hidden = own <= 0; if(own > 0) bt._cnt.textContent = '×' + own;   /* 持っている数のバッジ（d231） */
+            var own = k === 'spice' ? (S0.free.spc | 0) : k === 'app' ? (S0.app | 0) : k === 'm' ? (S0.matStock | 0) : k === 'rest' ? (S0.free.tea | 0) : 0; if(own > 0){ off = false; }   /* 手持ちが あれば、押すと 手持ちから つかう（d231） */ var tbS = k === 'rest' ? Game.diner.teaBoss(S0) : null; if(tbS && own > 0 && tbS !== 'ok') off = true;   /* d609: ボス戦で つかえない お茶（この戦いで つかった・かまくら中）は 灰色。押すと ひとこと */ bt.querySelector('.fbP').textContent = own > 0 ? (heldK ? '' : 'つかう') : (k === 'fly' && S0.free.fly) ? 'くばった' : (k === 'fly' && Game.diner.flyLeft(S0) <= 0) ? 'おわり' : yen(pr); if(!bt._cnt){ bt._cnt = mk('b','fbCnt'); bt.appendChild(bt._cnt); } bt._cnt.hidden = own <= 0; if(own > 0) bt._cnt.textContent = '×' + own;   /* 持っている数のバッジ（d231） */
             var upK = !!(S0.free.up && S0.free.up[k] != null && (S0.moves | 0) - S0.free.up[k] < 10);   /* d493（本人の指摘「いつまでも消えない」）: ▲は ねあげから 10手まで（買えば その場で 消える） */ bt.classList.toggle('fbUp', upK && own <= 0 && !heldK); if(!bt._nx){ bt._nx = mk('span','fbNx'); bt.appendChild(bt._nx); } bt._nx.hidden = !(upK && own > 0 && !heldK); if(upK && own > 0) bt._nx.textContent = Game.t('en.m.next', {price:yen(pr)});   /* d490: ねあげされた 品物には ▲。手持ちが あるときは「つかう」の 下に 次の お値段 */
-            bt.disabled = false; bt.classList.toggle('fbOff', off); bt.setAttribute('aria-disabled', off ? 'true' : 'false'); bt.setAttribute('aria-label', bt._nm + 'を買う。' + pr + '円。' + DESC[k] + (k === 'fly' ? '。この営業で、あと' + Game.diner.flyLeft(S0) + '枚' : '') + (own > 0 ? Game.t('pd.have.aria', {n:own}) : '') + (upK ? '。値上がりしています' : '') + (appHave ? '' : appNone ? '。かるくできる注文が、いまは ありません（4の注文は これ以上 かるくなりません）' : off ? '。いまは、買えません' : '') + (k === 'rest' && !(S0.free.quiet | 0) ? '。お待たせが たまっていないので、いまは 使えません' : ''));
-            if(heldK) bt.setAttribute('aria-label', Game.t('pd.held.aria', {name:bt._nm, n:ownLk}));   /* お茶は おかねが あれば いつも 押せる（お待たせが ないときは 押すと「いまは つかえないよ」・d214） */
+            bt.disabled = false; bt.classList.toggle('fbOff', off); bt.setAttribute('aria-disabled', off ? 'true' : 'false'); bt.setAttribute('aria-label', bt._nm + 'を買う。' + pr + '円。' + DESC[k] + (k === 'fly' ? '。この営業で、あと' + Game.diner.flyLeft(S0) + '枚' : '') + (own > 0 ? Game.t('pd.have.aria', {n:own}) : '') + (upK ? '。値上がりしています' : '') + (appHave ? '' : appNone ? '。かるくできる注文が、いまは ありません（4の注文は これ以上 かるくなりません）' : off ? '。いまは、買えません' : '') + (k === 'rest' && !tbS && !(S0.free.quiet | 0) ? '。お待たせが たまっていないので、いまは 使えません' : '') + (k === 'rest' && tbS && own > 0 ? Game.t('tea.boss.aria.' + tbS, {n:own}) : ''));
+            if(heldK) bt.setAttribute('aria-label', Game.t('pd.held.aria', {name:bt._nm, n:ownLk})); if(heldK && tbS) bt.setAttribute('aria-label', Game.t('tea.boss.aria.' + tbS, {n:ownLk}));   /* お茶は おかねが あれば いつも 押せる（お待たせが ないときは 押すと「いまは つかえないよ」・d214） */
           });
         }
         var tl = sc && sc.querySelector('.b-total small'); if(tl) tl.textContent = 'おさいふ';
@@ -18062,7 +18155,7 @@ Game.jawa = (function(){
     try{
       if(!document.body.classList.contains('jwStage') || !document.querySelector('.mgBoard') || document.querySelector('.jwArrive')) return;
       var c = document.createElement('div'); c.className = 'jwArrive'; c.setAttribute('role','status');
-      c.textContent = Game.t('jw.arrive.title');
+      var t1 = document.createElement('b'), t2 = document.createElement('span'); t1.textContent = Game.t('jw.arrive.title'); t2.textContent = Game.t('jw.arrive.sub'); c.appendChild(t1); c.appendChild(t2);   /* d608: 2行（1行目＝島の 名前・2行目＝ひとこと） */
       var br = document.querySelector('.mgBoard').getBoundingClientRect(); c.style.bottom = Math.max(4, Math.round(window.innerHeight - br.top + 8)) + 'px'; c.style.left = Math.round(br.left + br.width/2) + 'px';
       document.body.appendChild(c); var done = 0, gone = function(){ if(done) return; done = 1; document.removeEventListener('pointerdown', gone, true); c.classList.add('out'); setTimeout(function(){ c.remove(); }, 600); }; document.addEventListener('pointerdown', gone, true); setTimeout(gone, 3000);   /* d525: カードは 盤面の スワイプを じゃましない（pointer-events:none）。どこかを さわったら 閉じる */   /* d524（本人の指摘）: 説明は 2行に 短く・タップで すぐ 閉じる・6秒ほど 出す */
     }catch(e){}
@@ -19723,6 +19816,130 @@ Game.why = (function(){
   };
 })();
 
+/*@file src/js/89_update.js*/
+/* =====================================================================
+   「新しい版が出ています」のおすすめ（d607・本人の決め 2026-12-15・docs/最高責任者_相談_2026-12-15_更新のすすめ.md）
+   ・窓口: Game.update.check() … ストアの版を 確かめる（1日1回・4秒で 打ち切り・失敗は 何も 出さず 何も 記録しない）。Promise<status()>
+           Game.update.paintHome() … ホームの 帯を 出す／出さない（homeRefresh から 呼ぶ）。出す とき だけ 回数を 数える
+           Game.update.paintAbout(box) … 「このゲームについて」の 常設の 1行
+           Game.update.status() → {newer:'1.5'|null, ready:Boolean}（newer＝ストアの 版が 自分より 大きい／ready＝帯に 出して よい〔公開から3日・OS が 足りる〕）
+   ・判定: iTunes Lookup だけ（Apple の 公開の 窓口）。送るのは 識別名と 国だけ。自分の 版は アプリの 外枠の @capacitor/app の App.getInfo().version（window.Capacitor.Plugins.App）。
+           web版・Artifact・TestFlight テスター版・プラグインが ない とき は 何も しない（通信も しない）。
+   ・出し方: 同じ 版で 最大3回・最低3日 あける・同じ日は 数えなおさない・「あとで」で その日は 閉じる・「App Store で 見る」を 押したら その版は 以後 出さない。強制は しない。遊び中・窓が 開いている 間は 出さない。
+   ・保存キー（新規・update で 始まる）: 'updateState'＝{chk 最後に 確認した 時刻, sv ストアの 版, rel 公開日(ms), min 最低OS, v 数えている 版, n 回数, last 最後に 出した 日, dis 「あとで」の 日, hit 押した}（引き継ぎには 入れない）／'updateOn'＝確認の 入切（既定 オン）
+   ・やめる とき: このファイル・css/89_update.css・辞書 upd.*・shell.html の #updateOn の 行・90_app.js の 呼び出し 2か所・45_backup.js の skipKey の 1語。
+   ===================================================================== */
+Game.update = (function(){
+  var KEY = 'updateState', ON = 'updateOn', URL = 'https://itunes.apple.com/lookup?bundleId=jp.bunchoudiner.app&country=jp';
+  var DAY = 86400000, MAX_SHOW = 3, GAP_DAYS = 3, WAIT_DAYS = 3, TIMEOUT = 4000, START_DELAY = 3500;
+  var appVer = null, clock = null, busy = null, scheduled = false, bar = null;
+  function now(){ return clock ? clock() : Date.now(); }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function today(){ var d = new Date(now()); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function dayNo(s){ var m = /^(\d+)-(\d+)-(\d+)$/.exec(s || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / DAY : NaN; }
+  /* 版は 数字で 比べる（1.10 は 1.9 より 新しい）。形が おかしい ものは null（＝何も 出さない） */
+  function parseVer(s){ if(typeof s !== 'string' || !/^\d+(\.\d+){0,3}$/.test(s)) return null; return s.split('.').map(Number); }
+  function cmp(a, b){ for(var i = 0; i < Math.max(a.length, b.length); i++){ var x = a[i] || 0, y = b[i] || 0; if(x !== y) return x > y ? 1 : -1; } return 0; }
+  function enabled(){ return store.get(ON, true) !== false; }
+  function native(){ return !window.__WEB && !window.__TESTER && !!Game.platform && Game.platform.kind === 'ios'; }
+  function plugin(){ try{ var C = window.Capacitor; return (C && C.Plugins && C.Plugins.App) || null; }catch(e){ return null; } }
+  function st(){ var s = store.get(KEY, null); return (s && typeof s === 'object') ? s : {}; }
+  function save(s){ try{ store.set(KEY, s); }catch(e){} }
+  function readAppVer(){
+    if(appVer) return Promise.resolve(appVer);
+    var p = plugin(); if(!p || typeof p.getInfo !== 'function') return Promise.resolve(null);
+    return Promise.resolve().then(function(){ return p.getInfo(); }).then(function(i){ var v = i && i.version; if(parseVer(v)){ appVer = v; return v; } return null; }, function(){ return null; });
+  }
+  function parse(j){
+    var r = j && j.results && j.results[0]; if(!r || !parseVer(r.version)) return null;
+    return {sv:r.version, rel:Date.parse(r.currentVersionReleaseDate) || 0, min:(typeof r.minimumOsVersion === 'string') ? r.minimumOsVersion : ''};
+  }
+  /* 問い合わせ。4秒で 打ち切り。どんな 失敗でも null（何も せず 終わる） */
+  function lookup(){
+    return new Promise(function(res){
+      var done = false, ac = null, t = 0;
+      function fin(v){ if(done) return; done = true; clearTimeout(t); res(v); }
+      t = setTimeout(function(){ try{ if(ac) ac.abort(); }catch(e){} fin(null); }, TIMEOUT);
+      try{
+        ac = (typeof AbortController === 'function') ? new AbortController() : null;
+        window.fetch(URL, ac ? {signal:ac.signal} : {}).then(function(r){ return r && r.ok ? r.json() : null; }).then(function(j){ fin(parse(j)); }, function(){ fin(null); });
+      }catch(e){ fin(null); }
+    });
+  }
+  function osOk(min){
+    var d = /OS (\d+)[_.](\d+)/.exec((navigator && navigator.userAgent) || ''), m = parseVer(min);
+    if(!d || !m) return true;   /* 読めない ときは 止めない（Lookup の 版が あれば 設定の 行には 出る） */
+    return cmp([+d[1], +d[2]], m) >= 0;
+  }
+  function status(){
+    var none = {newer:null, ready:false};
+    if(!native() || !enabled() || !appVer) return none;
+    var s = st(), a = parseVer(appVer), b = parseVer(s.sv); if(!a || !b || cmp(b, a) <= 0) return none;
+    var waited = !s.rel || (now() - s.rel) >= WAIT_DAYS * DAY;   /* 公開から 3日 たってから（自動アップデートの 人が 先に 新しくなる・ストアの 反映の 遅れ） */
+    return {newer:s.sv, ready:waited && osOk(s.min)};
+  }
+  function check(){
+    if(busy) return busy;
+    if(!native() || !enabled()) return Promise.resolve(status());
+    busy = readAppVer().then(function(av){
+      if(!av) return status();
+      var s = st(), t = now();
+      if(s.chk && t >= s.chk && t - s.chk < DAY) return status();   /* 1日1回 */
+      return lookup().then(function(r){
+        if(r){ s = st(); s.chk = t; s.sv = r.sv; s.rel = r.rel; s.min = r.min; save(s); }   /* 失敗した ときは 何も 記録しない（次の 確認は 普通に） */
+        return status();
+      });
+    }).then(function(x){ busy = null; return x; }, function(){ busy = null; return status(); });
+    return busy;
+  }
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+  function openStore(){ var s = st(), v = status().newer; if(v){ s.v = v; s.hit = 1; save(s); } try{ Game.platform.openUrl(Game.config.appStoreUrl); }catch(e){} if(bar) bar.hidden = true; }
+  function ensureBar(){
+    if(bar && bar.parentNode) return bar;
+    var sv = document.querySelector('#intro .introSave'); if(!sv || !sv.parentNode) return null;
+    bar = el('div', 'introUpd'); bar.hidden = true; bar.setAttribute('role', 'status');
+    var tx = el('span', 'updTxt', Game.t('upd.band')), go = el('button', 'pbtn ghost sm', Game.t('upd.store')), later = el('button', 'pbtn ghost sm', Game.t('upd.later'));
+    go.type = 'button'; later.type = 'button';
+    go.addEventListener('click', openStore);
+    later.addEventListener('click', function(){ var s = st(); s.dis = today(); save(s); bar.hidden = true; });
+    bar.appendChild(tx); bar.appendChild(go); bar.appendChild(later);
+    sv.parentNode.insertBefore(bar, sv.nextSibling);   /* 「保存できない」の 知らせ（.introSave）の すぐ 下＝同じ 場所 */
+    return bar;
+  }
+  /* 帯を 出して よいか。出す と 決めた とき だけ 回数を 数える（同じ日は 数えなおさない） */
+  function decide(){
+    var intro = document.getElementById('intro'); if(!intro || intro.hidden) return false;
+    var sv = intro.querySelector('.introSave'); if(sv && !sv.hidden) return false;   /* 保存できない 知らせが 先 */
+    var u = status(); if(!u.newer || !u.ready) return false;
+    var s = st(), t = today();
+    if(s.v !== u.newer){ s = {chk:s.chk, sv:s.sv, rel:s.rel, min:s.min, v:u.newer, n:0, last:'', dis:'', hit:0}; save(s); }   /* 新しい 版が 出たら 数えなおし */
+    if(s.hit) return false;
+    if(s.last === t) return s.dis !== t;
+    if((s.n | 0) >= MAX_SHOW) return false;
+    if(s.last && dayNo(t) - dayNo(s.last) < GAP_DAYS) return false;
+    s.n = (s.n | 0) + 1; s.last = t; s.dis = ''; save(s); return true;
+  }
+  function paintHome(){
+    var b = ensureBar(); if(!b) return;
+    if(!scheduled && native()){ scheduled = true; setTimeout(function(){ check().then(function(){ paintHome(); }); }, START_DELAY); }   /* ホームが 出てから 数秒 あと */
+    if(Game.ui && Game.ui.isOpen && Game.ui.isOpen()) return;   /* 窓が 開いている 間は 触らない */
+    b.hidden = !decide();
+  }
+  function paintAbout(box){
+    var u = status(); if(!u.newer) return;   /* 新しい 版が ない／確認 できない ときは 行ごと 出さない（「最新です」とも 出さない） */
+    var sec = el('section', 'crSec updSec'); sec.appendChild(el('h4', null, Game.t('upd.set.title'))); sec.appendChild(el('p', null, Game.t('upd.set.body', {v:u.newer})));
+    var b = el('button', 'pbtn ghost sm crLink', Game.t('upd.store')); b.type = 'button'; b.addEventListener('click', openStore); sec.appendChild(b);
+    box.appendChild(sec);
+  }
+  (function(){   /* 設定の 入切（アプリの 版だけ 出す） */
+    var cb = document.getElementById('updateOn'), tx = document.getElementById('updateOnText'); if(!cb) return;
+    if(tx) tx.textContent = Game.t('upd.toggle'); cb.checked = enabled();
+    var row = cb.parentNode; if(row && !native()) row.style.display = 'none';
+    cb.addEventListener('change', function(){ store.set(ON, !!cb.checked); if(bar) bar.hidden = true; if(cb.checked) check().then(function(){ paintHome(); }); });
+  })();
+  return {check:check, paintHome:paintHome, paintAbout:paintAbout, status:status, setClock:function(f){ clock = f || null; }, MAX_SHOW:MAX_SHOW, KEY:KEY};
+})();
+
 /*@file src/js/90_app.js*/
 /* =====================================================================
    アプリ（はじめる・ダイナーを開く・確認用の入口）。本編の「dineronly」と「boot」に、あたるもの。
@@ -19766,11 +19983,12 @@ Game.why = (function(){
     var box = el('div','crBox');
     [['文鳥ダイナー', 'お客さんの「となり」に、ほしい料理を、くっつけて、出す、あたたかい、合体パズル。'],
      ['版', Game.version],
-     ['データの扱い', 'ベスト・つづき・ずかん・設定は、この端末の中だけに、保存されます。アカウントは、いりません。あそんだ記録を、外部のサーバーへは、送りません。'],
+     ['データの扱い', 'ベスト・つづき・ずかん・設定は、この端末の中だけに、保存されます。アカウントは、いりません。あそんだ記録を、外部のサーバーへは、送りません。アプリ版では、新しい版の確認のため、Apple の公開の窓口へ、1日に1回まで、問い合わせることがあります（設定で、オフにできます）。'],
      ['字体', 'Zen Maru Gothic（Copyright 2021 The Zen Maru Gothic Project Authors）・Nunito（Copyright 2014 The Nunito Project Authors）。どちらも SIL Open Font License, Version 1.1 です（https://openfontlicense.org）。'],
      ['絵', '鳥さんの絵は、手づくりの絵です。料理の絵は、Noto Emoji（Copyright Google LLC）をもとに、こい色の輪郭を足すなどの改変をしています。Apache License, Version 2.0（https://www.apache.org/licenses/LICENSE-2.0）。ホーム画面の お店の 絵と トロフィーの 絵は、画像生成AI（ChatGPT）で 作り、切り抜いて 使っています。アプリの アイコンも、画像生成AI で 作った 案を もとに しています。']
     ].forEach(function(r){ var sec = el('section','crSec'); sec.appendChild(el('h4',null,r[0])); sec.appendChild(el('p',null,r[1])); box.appendChild(sec); });
     /* 行き先の一覧（d216）: オープンソースのライセンス（いつも）・プライバシーポリシー／利用規約／サポート（URL が Game.config.legalUrls に入っているものだけ） */
+    try{ Game.update.paintAbout(box); }catch(eUp){}   /* d607: 新しい版が あるときだけ 1行 */
     var links = el('div','crLinks'), U = (Game.config && Game.config.legalUrls) || {};
     function link(label, fn){ var b = el('button','pbtn ghost sm crLink',label); b.type = 'button'; b.addEventListener('click', fn); links.appendChild(b); }
     [['privacy','プライバシーポリシー'],['terms','利用規約'],['support','サポート']].forEach(function(p){ if(U[p[0]]) link(p[1], function(){ Game.platform.openUrl(U[p[0]]); }); });
@@ -19790,7 +20008,7 @@ Game.why = (function(){
   }
   /* ホームと、モードの、切りかえ（d115・遊び導線。docs/遊び導線.md）: 大きなボタンは「つづきから」1つ（最後に遊んだモード）。もうひとつのモードは、状況つきの札。どの画面からでも、goHome（盤面を、保存して、ホームへ） */
   function okSave(sv, needFree){ try{ if(!sv || !sv.s || !((sv.s.moves | 0) > 0)) return false; if(needFree && !sv.s.free) return false; return !(Game.diner && Game.diner.validState) || !!Game.diner.validState(sv.s); }catch(e){ return false; } }   /* 続きの 保存が 本当に 読めるか（読めない保存を「つづきから」と 出さない・d227） */
-  function homeRefresh(){ try{ if(Game.memory) Game.memory.paintHome(); }catch(eMm){} try{ if(Game.homeCase) Game.homeCase.paint(); }catch(eHc){} try{ if(Game.trophy) Game.trophy.check(); }catch(eTr){}   /* d584: エリアの トロフィー */   /* d566（㉓）: トロフィー */
+  function homeRefresh(){ try{ if(Game.memory) Game.memory.paintHome(); }catch(eMm){} try{ if(Game.update) Game.update.paintHome(); }catch(eUp){} try{ if(Game.homeCase) Game.homeCase.paint(); }catch(eHc){} try{ if(Game.trophy) Game.trophy.check(); }catch(eTr){}   /* d584: エリアの トロフィー */   /* d566（㉓）: トロフィー */
     var lm = store.get('lastMode','story'), last = lm === 'm24' ? 'm24' : (lm === 'free' ? 'free' : 'story'), ms = (Game.mode1024 && Game.mode1024.status) ? Game.mode1024.status() : {has:false, best:0};
     var shopSv = store.get('saveShop',null), shopBest = Math.max(store.get('shopReach',0) | 0, store.get('shopBest',0) | 0), hasShop = okSave(shopSv, false), st = '', s24 = '';   /* d544: 手数も 出さない */   /* d229（本人の決め）: 「はじめる」「いちばん ◯」は 出さない。つづきが あるときだけ、ボタンの 角に「つづき」の札（CSS の .hasCont）。小さい文字は、手数と 達成だけ */
     /* 入口は3つ（ストーリー・フリーモード・1024モード）。**位置は、いつも、同じ**。見た目の 印は なし（「つづき」の札と 青枠は d543・d544 で やめた） */
@@ -19804,6 +20022,20 @@ Game.why = (function(){
         var gnF = store.get('freeGoalN',0) | 0; if(gnF > 0) fst += (fst ? '　' : '') + '達成' + gnF + '回';
     fb.classList.toggle('isLast', last === 'free' && hasFree); fb.classList.toggle('hasCont', hasFree);
     if(fb.querySelector('.ioS')) fb.querySelector('.ioS').textContent = fst || Game.t('home.desc.free'); fb.setAttribute('aria-label', 'フリーモード。4×4 か 5×5 を選びます。' + (hasFree ? 'つづきから あそべます。' : '') + (freach ? '最高 ' + freach + '羽。' : '') + (gnF > 0 ? '営業達成 ' + gnF + '回。' : ''));
+    /* d608（本人の決め 2026-12-15・A案）: はじめての 人だけ、大きな 赤ボタンを おみせモードに 入れかえる（d115「位置は いつも 同じ」の 例外・docs/遊び導線.md）。
+       はじめて ＝ howSeen・保存・各 到達羽数・1024の 記録が ぜんぶ 空（新しい 保存キーは 作らない）。起動後の 最初の 1回で 決めて 固定。
+       あとは「盤面で 手を うごかした しるし」（保存・到達羽数・1024）が できたら 慣れた 人の 並びへ（片方向）。あそびかたを 見ただけ（howSeen）では 変えない */
+    var trace = hasShop || hasFree || shopBest > 0 || freach > 0 || !!ms.has || (ms.best | 0) > 0;
+    if(Game.app.newbie === undefined) Game.app.newbie = !trace && !store.get('howSeen',false);
+    else if(Game.app.newbie && trace) Game.app.newbie = false;
+    var nb = !!Game.app.newbie, intro = $('intro');
+    if(intro) intro.classList.toggle('hmNew', nb);
+    sb.classList.toggle('hmMain', nb); fb.classList.toggle('hmMain', !nb);
+    if(nb){
+      sb.querySelector('.ioS').textContent = Game.t('home.desc.newbie');
+      sb.setAttribute('aria-label', 'おみせモード。はじめては ここからです。');
+      fb.setAttribute('aria-label', 'フリーモード。4×4 か 5×5 を選びます。');
+    }
     if(Game.zukan) zukanBtns();
   }
   Game.app = {

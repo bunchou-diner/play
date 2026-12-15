@@ -3698,7 +3698,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-15-d604',
+    version: '2026-12-15-d605',
     att: null
   };
 })();
@@ -6430,6 +6430,63 @@ Game.birds.forEach(function(b){ var t = Game.oshiOf(b.id); if(t) b.oshi = t; });
     /* data-art="種類:id" の場所を、絵に、かえる */
     mount:function(root){ [].slice.call((root || document).querySelectorAll('[data-art]')).forEach(function(n){ var p = n.getAttribute('data-art').split(':'); if(p.length < 2 || n.firstChild) return; n.appendChild(make(p[0],p.slice(1).join(':'))); }); }
   };
+})();
+
+/*@file src/js/10_art_fit.js*/
+/* =====================================================================
+   絵を 画面の 大きさに 合わせて 縮める（d605・本人の指摘: iPhone XR〔2倍の濃さ〕で ぜんぶ ガピガピ・にじんで 見える）
+   原因の見当: 160〜320px の 絵を、ブラウザに 約0.6倍へ 一気に 縮めさせると、iPhone（WebKit）では 輪郭が 崩れる。
+   直し方: 2倍・1倍の 端末だけ、絵を、表示する 大きさ（実ピクセル）まで、半分ずつ・なめらかに 縮めた 絵に 差しかえる。
+   元の 絵は 残し、大きさが 変わったら（回転など）元から やりなおす。3倍以上の 端末では 何もしない（そのままで きれい）。
+   ===================================================================== */
+(function(){
+  var DPR = window.devicePixelRatio || 1;
+  if(DPR >= 2.5 || !window.MutationObserver || !document.createElement('canvas').getContext) return;
+  var cache = {}, queue = [], busy = false;
+  function shrink(img, src0, want){   /* want＝実ピクセルの 一辺。大きい 絵を、半分ずつ 縮めて、仕上げに ぴったりへ */
+    var key = want + '|' + src0.length + '|' + src0.slice(-40);
+    if(cache[key]) return cache[key];
+    var w = img.naturalWidth, h = img.naturalHeight; if(!w || !h) return null;
+    var k = want / Math.max(w, h); if(k >= .85) return null;   /* ほとんど 縮まないなら そのまま */
+    var cur = img, cw = w, ch = h;
+    while(cw * k < cw / 2 && cw / 2 >= want * 1.01 && cw > 8){   /* 半分ずつ */
+      var c0 = document.createElement('canvas'); c0.width = Math.max(1, Math.round(cw / 2)); c0.height = Math.max(1, Math.round(ch / 2)); var x0 = c0.getContext('2d'); if(!x0) return null;
+      x0.imageSmoothingEnabled = true; x0.imageSmoothingQuality = 'high'; x0.drawImage(cur, 0, 0, c0.width, c0.height); cur = c0; cw = c0.width; ch = c0.height;
+    }
+    var fw = Math.max(1, Math.round(w * k)), fh = Math.max(1, Math.round(h * k)), c1 = document.createElement('canvas'); c1.width = fw; c1.height = fh; var x1 = c1.getContext('2d'); if(!x1) return null;
+    x1.imageSmoothingEnabled = true; x1.imageSmoothingQuality = 'high'; x1.drawImage(cur, 0, 0, fw, fh);
+    var url; try{ url = c1.toDataURL('image/png'); }catch(e){ return null; }
+    cache[key] = url; return url;
+  }
+  function apply(img, src0, want, base){
+    var url = shrink(base, src0, want); img._fitW = want; img._src0 = src0;
+    img.src = url || src0;
+  }
+  function fit(img){
+    try{
+      if(!img || img.tagName !== 'IMG' || !img.isConnected) return;
+      var cs = img.offsetWidth, ch = img.offsetHeight; if(!cs || !ch) return;   /* 大きさ0（見えない）ものは あとで */
+      var src0 = img._src0 || img.src; if(!src0 || src0.indexOf('data:image/') !== 0) return;
+      var want = Math.round(Math.max(cs, ch) * DPR);
+      if(img._fitW === want) return;
+      if(img._src0){   /* もう 縮めてある: 元の 絵から やりなおす */
+        var t = new Image(); t.onload = function(){ if(img.isConnected) apply(img, src0, want, t); }; t.src = src0; return;
+      }
+      if(img.complete && img.naturalWidth) apply(img, src0, want, img);
+      else img.addEventListener('load', function once(){ img.removeEventListener('load', once); if(!img._src0 && img.isConnected) apply(img, src0, want, img); });
+    }catch(e){}
+  }
+  function scan(root){ var l = root.querySelectorAll ? root.querySelectorAll('.art img') : []; for(var i = 0; i < l.length; i++) queue.push(l[i]); if(root.matches && root.matches('.art img')) queue.push(root); pump(); }
+  function pump(){
+    if(busy) return; busy = true;
+    requestAnimationFrame(function(){
+      var n = 0; while(queue.length && n < 40){ fit(queue.shift()); n++; }
+      busy = false; if(queue.length) pump();
+    });
+  }
+  new MutationObserver(function(ms){ ms.forEach(function(m){ for(var i = 0; i < m.addedNodes.length; i++){ var nd = m.addedNodes[i]; if(nd.nodeType === 1) scan(nd); } }); }).observe(document.documentElement, {childList:true, subtree:true});
+  var rt = 0; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ scan(document); }, 250); });
+  window.addEventListener('load', function(){ scan(document); });
 })();
 
 /*@file src/js/11_art_mini.js*/

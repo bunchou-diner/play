@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>文鳥ダイナー</title>
 <meta name="description" content="お客さんの「となり」に、ほしい料理をくっつけて出す、あたたかい合体パズル。">
-<meta property="og:title" content="文鳥ダイナー"><meta property="og:description" content="お客さんの「となり」に、ほしい料理をくっつけて出す、あたたかい合体パズル。"><meta property="og:type" content="website">
+<meta property="og:url" content="https://bunchou-diner.github.io/play/"><meta property="og:image" content="https://bunchou-diner.github.io/play/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="apple-itunes-app" content="app-id=6835111661"><meta property="og:title" content="文鳥ダイナー"><meta property="og:description" content="お客さんの「となり」に、ほしい料理をくっつけて出す、あたたかい合体パズル。"><meta property="og:type" content="website">
 <meta name="theme-color" content="#12a3b8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffe9c9'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle'%3E%F0%9F%90%A6%3C/text%3E%3C/svg%3E">
 <style>
@@ -200,7 +200,7 @@ details summary{cursor:pointer;font-weight:700;font-size:calc(13px*var(--fs,1))}
 @keyframes dnBow{0%{translate:0 0;scale:1 1}40%{translate:0 4px;scale:1 .9}100%{translate:0 0;scale:1 1}}
 @keyframes dnFade{to{opacity:0}}
 .dnC.land.land{animation:dnSeatIn .2s ease-out backwards;animation-delay:var(--landDelay,0ms)}   /* d562（本人の決め・案X）: 来た お客さんは 上から ふわっと 降りて 着地（同じ 席の 入れ替わりも わかる） */
-.dnC.land .dnBird{animation:dnLand .7s ease-in-out backwards;animation-delay:var(--landDelay,0ms);transform-origin:50% 100%}   /* d565（本人の決め・案B）: 自分の 席の 枠の 中・少し 奥（上へ 30%・0.55倍）から 2回 跳ねて 手前へ（見本 https://claude.ai/artifact/VQMnY6xu5e6gC7BQfLkU3m の B） */
+.dnC.land .dnBird{animation:dnLand .7s ease-in-out backwards;animation-delay:var(--landDelay,0ms);transform-origin:50% 100%}   /* d565（本人の決め・案B）: 自分の 席の 枠の 中・少し 奥（上へ 30%・0.55倍）から 2回 跳ねて 手前へ（見本  の B） */
 @keyframes dnSeatIn{from{opacity:0}}
 @keyframes dnLand{0%{opacity:0;translate:0 -30%;scale:.6 .5}5%{opacity:.5;translate:0 -28%;scale:.55 .62}10%{opacity:1}22%{translate:0 -44%;scale:.68}40%{translate:0 -14%;scale:.86 .7}46%{translate:0 -12%;scale:.77 .87}63%{translate:0 -32%;scale:.89}82%{translate:0 -1%;scale:1.12 .84}91%{translate:0 0;scale:.97 1.04}100%{opacity:1;translate:0 0;scale:1}}
 @media (prefers-reduced-motion:reduce){ .dnC.bowing .dnBird,.dnC.land.land,.dnC.land .dnBird{animation:none} .dnC.bye.fading{animation-duration:.2s} }
@@ -3698,7 +3698,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-15-d600',
+    version: '2026-12-15-d601',
     att: null
   };
 })();
@@ -3845,7 +3845,11 @@ Game.i18n.add('ja', {
   'pw.done':'ひらいたよ。ありがとう！',
   'pw.buy':'ひらく　{price}',
   'pw.restore':'購入を復元',
-  'pw.web.note':'ウェブ版は ここまで。つづきは アプリ版で あそべるよ（じゅんび中）。',
+  'pw.web.note':'ウェブ版は ここまで。つづきは iPhone の アプリ版で あそべるよ。',
+  'pw.web.store':'App Store で 見る',
+  'pw.web.show':'アプリ版の ご案内',
+  'pw.web.link':'iPhone アプリ版（日本の App Store）',
+  'pw.web.sub':'アプリ版では、この先も あそべます',
   'pw.wait':'しょうしょう まってね…',
   'pw.fail':'うまく いかなかったよ。あとで もういちど ためしてね。',
   'pw.restored':'復元したよ。',
@@ -5407,7 +5411,9 @@ Game.i18n.add('en', {
     /* 法的な案内のURL（d216）。空の間は、「このゲームについて」に、その行を出さない。ストア提出のとき、ここへ、URLを入れるだけで、行が出る */
     legalUrls:{privacy:'https://bunchou-diner.github.io/play/legal/privacy.html', terms:'https://bunchou-diner.github.io/play/legal/terms.html', support:'https://bunchou-diner.github.io/play/legal/support.html'},   /* d480: 公開ページ（bunchou-diner/play の legal/） */
     /* 結果の 共有に つける URL（d457・本人の決め）。版ごとに Game.platform.shareUrl() が えらぶ。ここ 1か所。アプリ版は ストアの URL（公開までは 空＝URL なし） */
-    shareUrls:{artifact:'https://claude.ai/artifact/X9HpecXsg3QVUkq1A7AsJv', web:'https://bunchou-diner.github.io/play/', ios:'https://apps.apple.com/app/id6835111661', android:''}};                        // 開発用: true のとき、購入ボタンが、試しに、成功する
+    /* App Store の ページ（d601）。日本だけの 公開なので /jp/ を 付ける（付けないと 404） */
+    appStoreUrl:'https://apps.apple.com/jp/app/id6835111661',
+    shareUrls:{artifact:'', web:'https://bunchou-diner.github.io/play/', ios:'https://apps.apple.com/jp/app/id6835111661', android:''}};                        // 開発用: true のとき、購入ボタンが、試しに、成功する
   Game.platform = {
     kind:'web', backend:null, syncNow:null, purchases:purchases,
     haptic:function(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} },
@@ -14740,7 +14746,7 @@ Game.profile = (function(){
       var c = el('div','zkAll'), row = el('div','pwRow'), left = 0;
       PK.forEach(function(p){ if(!p.paid) return; var id = Game.packs.samples(p.id)[0]; if(id){ var s = el('span','pwArt'); s.setAttribute('aria-hidden','true'); s.appendChild(Game.art.char(id)); row.appendChild(s); } left += vb.filter(function(b){ return Game.packs.packOf(b.id) === p.id && !hasBird(b.id); }).length; });
       c.appendChild(row); c.appendChild(el('p',null,Game.t('zk.all.lead', {n:left})));
-      var buy = el('button','pbtn primary sm zkPackBuy',Game.t('zk.all.btn', {price:Game.platform.purchases.price('all')})); buy.type = 'button'; buy.addEventListener('click', function(){ Game.paywall.open({reason:'settings'}).then(function(r){ if(r === 'bought'){ try{ render(cur); }catch(e){} } }); }); c.appendChild(buy);
+      var buy = el('button','pbtn primary sm zkPackBuy',(window.__WEB ? Game.t('pw.web.show') : Game.t('zk.all.btn', {price:Game.platform.purchases.price('all')}))); buy.type = 'button'; buy.addEventListener('click', function(){ Game.paywall.open({reason:'settings'}).then(function(r){ if(r === 'bought'){ try{ render(cur); }catch(e){} } }); }); c.appendChild(buy);
       return c;
     }
     function bar(frac, cls){ var o = el('span','zkBar' + (cls ? ' ' + cls : '')), i2 = el('i'); i2.style.width = Math.round(Math.max(frac,0)*100) + '%'; o.appendChild(i2); return o; }
@@ -15675,7 +15681,7 @@ Game.paywall = (function(){
     if(five){
       var kind = reason === 'shop5' || reason === 'trial' ? reason : 'free5';
       box.appendChild(el('p','pwLead', lead(kind)));
-      if(kind !== 'free5') box.appendChild(el('p','pwSub', kind === 'trial' ? Game.t('pw.sub.trial') : Game.t('pw.sub.shop5')));
+      if(kind !== 'free5') box.appendChild(el('p','pwSub', kind === 'trial' ? Game.t(window.__WEB ? 'pw.web.sub' : 'pw.sub.trial') : Game.t('pw.sub.shop5')));
       box.appendChild(boards());
       box.appendChild(list(kind === 'shop5' ? [Game.t('pw.li.shopNext', nm), Game.t('pw.li.bosses', nm), Game.t('pw.list.free')] : [Game.t('pw.li.free2'), Game.t('pw.li.shopNext2', nm)]));
       box.appendChild(birdsRow());
@@ -15723,7 +15729,7 @@ Game.paywall = (function(){
           E.restore().then(function(r){ busy = false; var n = r && r.ok ? (r.ids || []).length : 0; if(E.bought(prod)) done(); else if(n) say(Game.t('pw.restored')); else if(!r || !r.ok) say(Game.t('pw.fail')); else say(Game.t('pw.restoreNone')); }, function(){ busy = false; say(Game.t('pw.fail')); });
           return false; }}
       ];
-      if(window.__WEB) actions = [];   /* web お試し版: 買う・復元の ボタンは なし */
+      if(window.__WEB) actions = [{label:Game.t('pw.web.store'), kind:'primary', run:function(){ Game.platform.openUrl(Game.config.appStoreUrl); return false; }}];   /* web お試し版: 買う・復元は なし。d601: App Store への ボタン */
       if(owned) actions = [];   /* d505: 購入ずみなら「ひらく ¥…」を 出さない */
       if(o.trial) actions.push({label:Game.t('pw.trialBtn'), kind:'ghost', value:'trial'});   /* d220: 買う前に 5×5 を 少し あそべる */
       actions.push({label:Game.t(owned ? 'pw.close' : (reason === 'trial' ? 'pw.endHere' : (reason === 'shop5' ? 'pw.keep4' : 'pw.later'))), kind:'ghost', value:'later'});
@@ -15748,7 +15754,7 @@ Game.paywall = (function(){
     }catch(e){ return null; }
   }
   function mountSettings(){
-    var sw = $('entOpen'), sh = $('entShow'); if(!sh || sh.dataset.ready) return; sh.dataset.ready = '1';   /* 製品版は #entOpen（テスト用のスイッチ）が、ない（build.py --release が消す）。#entShow だけは、いつも */
+    var sw = $('entOpen'), sh = $('entShow'); if(!sh || sh.dataset.ready) return; sh.dataset.ready = '1'; if(window.__WEB) sh.textContent = Game.t('pw.web.show');   /* 製品版は #entOpen（テスト用のスイッチ）が、ない（build.py --release が消す）。#entShow だけは、いつも */
     if(sw) sw.addEventListener('change', function(){ Game.entitlements.setMode(sw.checked ? 'open' : 'paywall'); try{ if(Game.app && Game.app.refreshHome) Game.app.refreshHome(); }catch(e){} });
     sh.addEventListener('click', function(){ open({reason:'settings'}); });
     /* d495: 購入の お試し（公開ページだけ。製品版などでは 部品が ない） */
@@ -17453,7 +17459,7 @@ Game.modes.free = function(ctx, shopVariant){
     ctx.later(function(){ Game.paywall.open({reason:'trial'}).then(function(r){
       var S2 = ctx.state(); trialAsked = false;
       if(r === 'bought' || Game.entitlements.has('all')){ if(S2 && S2.free) S2.free.trial = 0; return; }
-      try{ toast('お試し、おつかれさま！ つづきは「ぜんぶひらく」で、ここから あそべるよ'); }catch(e){}   /* d279: 保存は のこす（買うと 続きから。出会えた 鳥さんは ずかんに のこる） */
+      try{ toast(window.__WEB ? Game.t('pw.web.note') : 'お試し、おつかれさま！ つづきは「ぜんぶひらく」で、ここから あそべるよ'); }catch(e){}   /* d279: 保存は のこす（買うと 続きから。出会えた 鳥さんは ずかんに のこる） */
       if(Game.app && Game.app.goHome) Game.app.goHome();
     }); }, 4200);   /* おえらいさんの お祝いを 見てから 窓を 出す */
   }
@@ -19650,6 +19656,7 @@ Game.why = (function(){
     var links = el('div','crLinks'), U = (Game.config && Game.config.legalUrls) || {};
     function link(label, fn){ var b = el('button','pbtn ghost sm crLink',label); b.type = 'button'; b.addEventListener('click', fn); links.appendChild(b); }
     [['privacy','プライバシーポリシー'],['terms','利用規約'],['support','サポート']].forEach(function(p){ if(U[p[0]]) link(p[1], function(){ Game.platform.openUrl(U[p[0]]); }); });
+    if(window.__WEB) link(Game.t('pw.web.link'), function(){ Game.platform.openUrl(Game.config.appStoreUrl); });   /* d601: web版だけ */
     link('オープンソースのライセンス', function(){ openLicenses(); });
     box.appendChild(links);
     Game.ui.open({title:'このゲームについて', content:box, actions:[{label:'とじる', kind:'primary', run:function(){}}]});

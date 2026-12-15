@@ -3237,7 +3237,7 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 @keyframes zkPileWind{0%,56%,100%{transform:rotate(-.8deg)}64%{transform:rotate(.35deg)}74%{transform:rotate(-1.7deg)}83%{transform:rotate(-.25deg)}91%{transform:rotate(-1.05deg)}}
 .zkPile:active .zkPileCard{animation:none}
 /* d598: 写真から 飛び出す 1羽（跳ねる・首を かしげる・ふくらむ） */
-.zkPile.hasPeek{margin-top:26px}
+.zkPile.hasPeek{margin-top:50px}   /* d602: 跳ねた とき 頭が 枠から 切れないよう 上の あきを ふやす */
 .zkPilePeek{position:absolute;right:8px;top:-40px;width:76px;height:76px;pointer-events:none;z-index:2;transform-origin:50% 90%;filter:drop-shadow(0 3px 2px rgba(59,42,34,.28));animation:zkPeekMove 7s ease-in-out infinite}
 .zkPilePeek canvas{display:block;width:100%;height:100%}
 @keyframes zkPeekMove{0%,10%,22%,40%,52%,70%,82%,100%{transform:none}13%{transform:translateY(0) scale(1.07,.92)}16%{transform:translateY(-22%) scale(.97,1.04)}19%{transform:translateY(0) scale(1.05,.95)}43%,49%{transform:rotate(11deg)}75%{transform:scale(1.09,1.06)}}
@@ -3698,7 +3698,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-15-d601',
+    version: '2026-12-15-d602',
     att: null
   };
 })();
@@ -5184,6 +5184,7 @@ Game.i18n.add('ja', {
   'sb.sum.none':'しばりなし（ふつう）',
   'sa.new':'はじめから',
   'sa.cont':'つづきから（{n}/{t}羽）',
+  'sa.cont.hit':'クリアの結果を見る（{n}/{t}羽）',
   'sa.cont.shop':'つづきから（{n}羽 出した ところ）',
   'sa.cont.mv':'つづきから（{n}手）',
   'sa.cont.m24':'つづきから（いま {v}）',
@@ -5226,6 +5227,7 @@ Game.i18n.add('ja', {
   /* d566（㉒）: 広さを えらんだ あとの 窓（つづきは 広さごとに 1つ） */
   'sb.course':'コースを えらぶ',
   'sb.cont.go':'つづきから',
+  'sb.cont.go.hit':'クリアの結果を見る',
   'sb.cont.sub':'{name}・{cnt}',
   'sb.new.head':'あたらしく はじめる',
   'sb.go.new':'はじめから（{name}）',
@@ -10017,7 +10019,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
     try{ if(!Game.partner || !S || !S.free) return []; var sk = skSt(S); if(!sk) return []; var m = S.moves | 0, list = [];
       Game.partner.members().forEach(function(id){ var cur = sk[Game.partner.kind(id)]; if(!cur || cur.on) return; var cd = cur.cd || Game.partner.cd(id) || 15, wait = Math.max(0, (cur.ready | 0) - m), nw = wait > cd ? wait + n : Math.min(cd, wait + n); if(nw > wait) list.push({id:id, cur:cur, wait:wait, nw:nw}); });
       var g = rngAt(S,6599,((m*7) + (seed | 0)) | 0), out = [];
-      while(list.length && out.length < (cnt || 1)){ var q = list.splice(Math.floor(g()*list.length),1)[0]; q.cur.ready = m + q.nw; out.push({id:q.id, n:q.nw - q.wait}); }
+      while(list.length && out.length < (cnt || 1)){ var q = list.splice(Math.floor(g()*list.length),1)[0]; q.cur.ready = m + q.nw; out.push({id:q.id, n:q.nw - q.wait, was:q.wait}); }
       return out;
     }catch(e){ return []; }
   }
@@ -11775,7 +11777,40 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       var dx = b.x - a.x, dy = b.y - a.y; fly.animate([{transform:'translate(-50%,-50%) scale(.8)'},{transform:'translate(calc(-50% + ' + (dx/2) + 'px), calc(-50% + ' + (dy/2 - a.w*0.6) + 'px)) scale(1.25) rotate(180deg)', offset:.5},{transform:'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(.9) rotate(360deg)'}], {duration:620, easing:'ease-in-out', fill:'forwards'});
       later(function(){ fly.remove(); if(to) to.classList.remove('dnChipWait'); FX.burst(n.tile.x,n.tile.y,3,1); }, 620);
     }
-    function drainFx(cu,list,bird){ if(!cu || !list || !list.length) return false; paintPartner(); list.forEach(function(q,i){ var u = ptUnits.filter(function(z){ return z.id === q.id; })[0], el2 = u ? u.btn : ptBtn; if(!el2 || el2.hidden) return; var go = function(){ peckFx(cu,{n:0},bird,{el:el2, text:Game.t('drain.loss', {n:q.n})}); }; if(i && !calm) later(go, i*260); else go(); }); return true; }   /* d438: パートナーを つつく */
+    function drainFx(cu,list,bird){ if(!cu || !list || !list.length) return false; paintPartner();   /* d602（本人の決め・案B）: 2羽を つつくときは、1羽の 鳥さんが となりへ そのまま わたって つつく。「あと◯手」は つつかれた 瞬間に 1羽ずつ ふえる */
+      var tg = []; list.forEach(function(q){ var u = ptUnits.filter(function(z){ return z.id === q.id; })[0], el2 = u ? u.btn : ptBtn; if(!el2 || el2.hidden) return; tg.push({el:el2, text:Game.t('drain.loss', {n:q.n}), u:u || ptUnits[0], q:q}); });
+      if(!tg.length) return false;
+      if(!calm){ tg.forEach(function(t){ if(!t.q.was && t.q.was !== 0) return; var nn = t.u.n, k0 = nn.dataset.k, tx0 = nn.textContent; t.show = function(){ nn.textContent = tx0; nn.dataset.k = k0; }; nn.textContent = t.q.was > 0 ? Game.t('pt.tag.n', {n:t.q.was}) : Game.t('pt.tag.ready'); nn.dataset.k = t.q.was > 0 ? 'chg' : 'ready'; }); }   /* つつかれる まで 古い 数字を 見せる */
+      if(tg.length === 1 || calm){ tg.forEach(function(t){ if(t.show) t.show(); }); if(tg.length === 1) return peckFx(cu,{n:0},bird,tg[0]) || true; tg.forEach(function(t){ peckFx(cu,{n:0},bird,t); }); return true; }
+      return peckChain(cu,tg,bird); }   /* d438: パートナーを つつく */
+    function peckChain(cu,tg,bird){   /* d602: 1羽が 席から とんで いき、1羽目を どん・どん・どん → そのまま 2羽目へ わたって どん・どん・どん → 席へ もどる（約2.6秒） */
+      var made = [], done = false, seat = cEls[cu.id], sb = seat && seat.querySelector('.dnBird');
+      function tag(cls,text,x,y,ms){ var t = el('div',cls,text); t.setAttribute('aria-hidden','true'); t.style.left = x + 'px'; t.style.top = y + 'px'; document.body.appendChild(t); made.push(t); later(function(){ t.remove(); }, ms); }
+      function loss(t){ var g = t.el.getBoundingClientRect(); tag('dnPeckLoss', t.text, Math.min(g.left + g.width/2, (document.documentElement.clientWidth || innerWidth) - 62), g.top - 4, 1100); }
+      try{
+        if(!seat || tg.some(function(t){ return !t.el.offsetWidth; })){ tg.forEach(function(t){ if(t.show) t.show(); loss(t); }); return true; }
+        var a = (sb || seat).getBoundingClientRect(), sz = Math.max(48, Math.round(a.width)), f = el('div','dnPeckFly'); f.setAttribute('aria-hidden','true'); f.appendChild(Game.art.char(bird,'dnPeckImg')); f.style.width = f.style.height = sz + 'px'; document.body.appendChild(f); made.push(f);
+        var x0 = a.left + a.width/2 - sz/2, y0 = a.bottom - sz;
+        function at(x,y,r){ return 'translate(' + x + 'px,' + y + 'px) rotate(' + r + 'deg)'; }
+        var FLY = 480, BLK = 680, MV = 300, BACK = 500, DUR = FLY + BLK*tg.length + MV*(tg.length - 1) + BACK, kf = [{transform:at(x0,y0,0), offset:0}], t0 = FLY, hits = [];
+        tg.forEach(function(t,i){
+          var b = t.el.getBoundingClientRect(), x1 = b.left + b.width/2 - sz/2, y1 = b.top - sz*.8, up = at(x1, y1 - 6, -8), hit = at(x1, y1 + sz*.26, 20);
+          if(i === 0) kf.push({transform:at((x0 + x1)/2, Math.min(y0,y1) - 34, 10), offset:(FLY/2)/DUR});
+          kf.push({transform:up, offset:t0/DUR});
+          [120,340,560].forEach(function(d,j){ kf.push({transform:hit, offset:(t0 + d)/DUR}); hits.push({t:t0 + d, i:i, j:j}); if(j < 2) kf.push({transform:up, offset:(t0 + d + 110)/DUR}); });
+          kf.push({transform:up, offset:(t0 + BLK)/DUR}); t0 += BLK + MV;
+        });
+        kf.push({transform:at(x0,y0,0), offset:1, opacity:0});
+        f.animate(kf, {duration:DUR, easing:'ease-in-out', fill:'forwards'});
+        if(sb) sb.style.visibility = 'hidden';
+        function end(){ if(done) return; done = true; if(sb) sb.style.visibility = ''; made.forEach(function(m){ m.remove(); }); tg.forEach(function(t){ if(t.show){ t.show(); t.show = null; } }); }
+        hits.forEach(function(h){ later(function(){ if(done || over) return; var t = tg[h.i], g = t.el.getBoundingClientRect(), big = h.j === 2 ? 1.5 : 1;
+          t.el.animate([{translate:'0 0', rotate:'0deg', scale:'1'},{translate:(-4*big) + 'px ' + (6*big) + 'px', rotate:(-10*big) + 'deg', scale:'.9'},{translate:(4*big) + 'px ' + (-2*big) + 'px', rotate:(9*big) + 'deg', scale:'1.04'},{translate:'-2px 1px', rotate:'-4deg', scale:'1'},{translate:'0 0', rotate:'0deg', scale:'1'}], {duration:230});
+          tag('dnPeckKnock', Game.t('peck.knock'), g.left + (h.j === 1 ? g.width - 2 : 2), g.top + 8 + h.j*6, 420); try{ sfxPon(h.j); }catch(eS){} FX.vib(h.j === 2 ? [25,30,25] : 18);
+          if(h.j === 2){ loss(t); if(t.show){ t.show(); t.show = null; } } }, h.t); });
+        later(end, DUR + 40); cleanups.push(end); return true;
+      }catch(eP){ tg.forEach(function(t){ if(t.show) t.show(); }); return false; }
+    }
     function peckFx(cu,n,bird,to){   /* ゲージつんつん（d435・本人の依頼）: 鳥さんが そうじゲージまで とんで いき、くちばしで「どん・どん・どん」と つついて 揺らす。見た目だけ（へる 量は かわらない） */
       try{
         var tgt = to ? to.el : gaugeRow; if(!tgt.offsetWidth) return false;
@@ -14483,8 +14518,8 @@ Game.login = (function(){
   }
   /* d598: 写真から 飛び出して 動く 1羽（ずかんの 入口。山と 同じ 絵を 小さい 板に 写す） */
   function peek(bird, size){
-    var dpr = Math.min(2, window.devicePixelRatio || 1), cv = document.createElement('canvas'); cv.width = cv.height = Math.round(size*dpr);
-    makeCell(bird.id).then(function(){ var c = (bird.prism ? prismOf(bird.id) : null) || cells[bird.id]; if(!c) return; cv.getContext('2d').drawImage(c, 0, 0, cv.width, cv.height); cv.setAttribute('data-ready','1'); });
+    var dpr = Math.min(3, window.devicePixelRatio || 1), cv = document.createElement('canvas'); cv.width = cv.height = Math.round(size*dpr);
+    makeCell(bird.id).then(function(){ try{ upgradeCells(tierFor(cv.width), [bird.id]); }catch(eU){}   /* d602: 小さい 板の 引き伸ばしで ぼやけたので、出る 大きさ以上の 解像度の 板から 描く */ var c = (bird.prism ? prismOf(bird.id) : null) || cells[bird.id]; if(!c) return; cv.getContext('2d').drawImage(c, 0, 0, cv.width, cv.height); cv.setAttribute('data-ready','1'); });
     return cv;
   }
   Game.pile = {peek:peek, open:open, thumb:thumb,preload:preload, isReady:isReady, simulate:simulate, world:world, layout:layout, ratioOf:ratioOf, TOTAL:TOTAL};
@@ -16900,7 +16935,7 @@ Game.shibari = (function(){
     function nowName(){ return setId ? setName(setId) : (has(sel) ? names(sel).join('・') : Game.t('sb.set.none.name')); }
     if(cont){
       var cb = el('button','pbtn primary sbContGo'); cb.type = 'button'; cb.setAttribute('data-act','cont');
-      cb.appendChild(el('span',null,Game.t('sb.cont.go'))); cb.appendChild(el('small',null,Game.t('sb.cont.sub', {name:contName(), cnt:o.info ? o.info(cont).cnt : ''})));
+      cb.appendChild(el('span',null,Game.t(o.info && o.info(cont).hit ? 'sb.cont.go.hit' : 'sb.cont.go'))); cb.appendChild(el('small',null,Game.t('sb.cont.sub', {name:contName(), cnt:o.info ? o.info(cont).cnt : ''})));
       cb.addEventListener('click', function(){ sel = cSel; setId = cSet; run(true); });
       box.appendChild(cb);
       if(canNew) box.appendChild(el('div','sbSep', Game.t('sb.new.head')));
@@ -17420,14 +17455,14 @@ Game.modes.free = function(ctx, shopVariant){
   /* ---- 開始の窓（d546・48_startask.js） ---- */
   /* 聞かずに つづける: 営業達成の 札を 選ぶ 前（ごほうびを 守る）・買う前の 5×5（お試しの 保存） */
   function canAsk(S){
-    if(!S || !S.free || !Game.startAsk) return false; var g = S.free.gl; if(g && g.hit && !g.dec) return false;
+    if(!S || !S.free || !Game.startAsk) return false;   /* d602（本人の指摘）: 営業達成の 札を 選ぶ 前の 保存も「はじめから」を 出す（押すと 記録してから 新しく＝「おしまい」と 同じ）。ボタン名は「クリアの結果を見る」 */
     return !(!Game.entitlements.has('all') && (S.free.trial || (!isShop && S.n === 5)));
   }
   function saveInfo(S){
     var on = false; try{ on = !!Game.diner.goalOn(S); }catch(e){}
-    var n = on ? servedN(S) : S.moves | 0, long = on ? n >= Game.startAsk.LONG.served : false;
+    var gh = S.free.gl, hitW = !!(on && gh && gh.hit && !gh.dec), n = on ? servedN(S) : S.moves | 0, long = on ? n >= Game.startAsk.LONG.served : false;
     var cnt = on ? (S.free.shop ? Game.t('sa.cnt.shop', {n:n}) : Game.t('sa.cnt', {n:n, t:Game.diner.GOAL.total[S.n === 4 ? 4 : 5]})) : Game.t('sa.cnt.mv', {n:n});
-    return {cnt:cnt, cont:on ? (S.free.shop ? Game.t('sa.cont.shop', {n:n}) : Game.t('sa.cont', {n:n, t:Game.diner.GOAL.total[S.n === 4 ? 4 : 5]})) : Game.t('sa.cont.mv', {n:n}), sure:long ? Game.t('sa.sure', {n:n}) : (!on && n >= 100 ? Game.t('sa.sure.mv', {n:n}) : ''), note:Game.t('sa.note')};
+    return {cnt:cnt, hit:hitW, cont:on ? (S.free.shop ? Game.t('sa.cont.shop', {n:n}) : Game.t(hitW ? 'sa.cont.hit' : 'sa.cont', {n:n, t:Game.diner.GOAL.total[S.n === 4 ? 4 : 5]})) : Game.t('sa.cont.mv', {n:n}), sure:long ? Game.t('sa.sure', {n:n}) : (!on && n >= 100 ? Game.t('sa.sure.mv', {n:n}) : ''), note:Game.t('sa.note')};
   }
   /* 続きを 消す。その回の 自己ベスト（出せた羽数・出した合計・おさいふ）を 記録してから。古い形式の 保存（末尾 s）も まとめて 消す（のこすと あとで 復活する） */
   function discard(keys){

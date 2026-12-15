@@ -1777,6 +1777,8 @@ body{background:radial-gradient(130% 55% at 50% 0%,var(--sheen),transparent 62%)
 .gdCard p{margin:0;font-size:var(--t-3,14px);line-height:1.5}
 .gdCard .gdLater{min-height:44px;align-self:flex-end}
 @media (prefers-reduced-motion:reduce){.gdHole::after{animation:none;opacity:.9}}
+/* d605（本人の決め・iPhone XR）: 高さの 足りない 画面では、まだ 出していない 写真の帯・道具の 列は 場所も とらない（盤面を 優先して 大きく）。出す ときは そのぶん 盤面が 少し ちぢむ */
+@media (max-height:780px){ .mgWrap.gdNo-strip .dnGRow .m24Strip,.mgWrap.gdNo-partner .dnGRow .dnPtRow{display:none} }
 /* 自動で作る（tools/make_home_art.py）。手で直さない。ホーム画面の絵の部品 */
 :root{
 --hm-awning:url("data:image/webp;base64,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");
@@ -3091,6 +3093,10 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 /* d436: 鳥さんカードが「机の上の ポラロイド」に なったので、虹色の 台紙は やめて、光の 帯と 星を ポラロイドの 範囲だけに（39_share.js の CARD と そろえる） */
 .bdImgWrap.bdDesk{padding:0;background:none;animation:none}
 .bdImgWrap .bdPol{position:absolute;left:9.72%;top:4.9%;width:80.56%;height:71.9%;rotate:-2deg;overflow:hidden;border-radius:4px;pointer-events:none}
+/* d605: プリズム券を つかうとき、えらべる お客さんが 光る（席は z-index・transform・filter を つかわない決め → 影の 輪だけ） */
+.dnPrPick .dnC.prPick{box-shadow:0 0 0 3px var(--brass),0 0 14px 4px var(--brass);animation:prPickPulse 1.1s ease-in-out infinite}
+@keyframes prPickPulse{0%,100%{box-shadow:0 0 0 3px var(--brass),0 0 8px 2px var(--brass)}50%{box-shadow:0 0 0 4px var(--brass),0 0 18px 6px var(--brass)}}
+@media (prefers-reduced-motion:reduce){ .dnPrPick .dnC.prPick{animation:none} }
 /* 金の 枠の 光沢（d339・本人の決め: 光らせないと 黄色の 枠と 区別が つかず、特別感が ない。金を 使う 場所は 光沢で そろえる）。
 
    ・枠＝--gold-metal（金属の グラデーション）を border-box に 敷く。光の 筋＝--gold-sheen を ゆっくり 1往復（動きを へらす 設定では 止める）。
@@ -3698,7 +3704,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-15-d605',
+    version: '2026-12-15-d606',
     att: null
   };
 })();
@@ -4549,6 +4555,8 @@ Game.i18n.add('ja', {
   'pr.tk.no':'プリズム券が ないよ。ログインの スタンプが 5つで もらえるよ',
   'pr.tk.done':'{name}が プリズムの お客さんに！ 帰るとき、かならず 撮れるよ',
   'pr.tk.say':'プリズム！',
+  'pr.tk.pick':'プリズムに したい お客さんを えらんでね（光った 席を タップ。やめるときは もういちど 券を おす）',
+  'pr.tk.cancel':'えらぶのを やめたよ',
   'pr.snack.par':'プリズムの お客さんは、おやつが なくても、かならず 撮れるよ！',
   'sp.cap.hint':'どの 料理も もう {n}。スパイスで 育てられるのは {n}までだよ',
   'goal.rw.got':'ずかんに のったよ！',
@@ -9149,16 +9157,18 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
     S.free.film--; S.free.signN = (S.free.signN | 0) + 1; fed.forEach(function(c){ c.snack = 1; }); return {ok:true, n:fed.length, fed:fed.map(function(c){ return {id:c.id, x:c.x, y:c.y}; })};
   }
   /* ===== プリズム券（d295・本人の決め）: ログインの スタンプカード（5つ）で もらう。持てるのは 1枚まで（store の prismTicket）。
-     つかうと、いま 席にいる お客さんの うち ランダムに 1羽が プリズムの お客さんに なる（帰るとき かならず 撮れる＝既存の c.par）。
+     つかうと、いま 席にいる お客さんの うち 盤面で えらんだ 1羽が プリズムの お客さんに なる（d605: 対象が 1羽だけなら すぐ 決まる・0羽なら 何も 起きない・ボスは 対象外）（帰るとき かならず 撮れる＝既存の c.par）。
      対象: 鳥さんの 絵がある（ずかんの 鳥さん。ずかんに まだ いなくても よい＝撮れると ふつうの 登録も いっしょに）・まだ その鳥さんの プリズムを もっていない・まだ プリズムに なっていない。グルメさん・団体は 対象外（写真の 対象外と 同じ）。ボス・ボスの おともは 対象。 ===== */
   function prismTargets(S){
     if(!S || !S.free || !Game.birdById || !Game.zukan) return [];
-    return S.cust.filter(function(c){ if(c.done || c.par || c.grp || c.kind === 'gourmet') return false; var bk = c.sp || c.bird; return !!bk && !!Game.birdById(bk) && !(Game.zukan.parHas && Game.zukan.parHas(bk)); });
+    return S.cust.filter(function(c){ if(c.done || c.par || c.grp || c.boss || c.esc || c.en || c.kind === 'gourmet') return false;   /* d605: ボス・おとも・敵は えらべない */
+     var bk = c.sp || c.bird; return !!bk && !!Game.birdById(bk) && !(Game.zukan.parHas && Game.zukan.parHas(bk)); });
   }
-  function prismUse(S){
+  function prismUse(S,pickId){
     if(!S || !S.free) return {ok:false, why:'kind'}; if(!(Game.parallel && Game.parallel.ticket.has())) return {ok:false, why:'ticket'};
     var cs = prismTargets(S); if(!cs.length) return {ok:false, why:'none'};
-    var g = rngAt(S,8821,(S.moves | 0)*31 + (S.ci | 0)), c = cs[Math.floor(g()*cs.length)];
+    var c = null; if(pickId != null){ c = cs.filter(function(q){ return q.id === pickId; })[0]; if(!c) return {ok:false, why:'none'}; }   /* d605（本人の決め）: 盤面の 鳥さんを えらんで つかう */
+    else { var g = rngAt(S,8821,(S.moves | 0)*31 + (S.ci | 0)); c = cs[Math.floor(g()*cs.length)]; }   /* えらばない 呼びかた（試験・古い 呼びかた）は 今までどおり ランダム */
     c.par = 1; c.pt = 1; Game.parallel.ticket.take(); return {ok:true, id:c.id, x:c.x, y:c.y, bird:c.sp || c.bird};
   }
   /* ===== お客さんからのドロップ（d182・本人の決め・2026-11-01。数字は、仮。ここだけ）: 料理を出して帰るとき、鳥さんが、レア度ごとの確率で、アイテムを落とす（盤面のアイテム拾いは、やめた）。
@@ -11895,6 +11905,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       var e = cEls[cu.id]; if(!e) return; var b = e._bub, label = fillBubble(b,cu);
       var gi = cu.grp ? groupInfo(S.cust)[S.cust.indexOf(cu)] : null;   /* 団体: 色の枠は、つかわない。なかまと、木の「つなぎ」で、つながり、すみに、人数の、点 */
       e.className = 'dnC' + (cu.boss ? ' boss' : '') + (cu.esc ? ' escort' : '') + (cu.bn ? ' bonusC' : '') + (isEither(cu) ? ' eitherC' : '') + (' k-' + cu.kind) + (cu.grp ? ' grp' : '') + (cu.daily ? ' dnDaily' : '') + (cu.par ? ' dnPrism' : '') + (cu.pdk ? ' dnPd' + (cu.pdk === 's' ? ' dnPdS' : ' dnPdT') : '') + (gi && gi.r ? ' lk-r' : '') + (gi && gi.d ? ' lk-d' : '') + (cu.pty ? ' pty' : '') + (cu.done ? ' done' : '') + (cu.kam && !cu.done ? ' kam' : '') + (cu.en === 'bunchou' && !cu.done ? ' dnAngry' : '') + (cu.snack ? ' fed' : '') + (e.classList.contains('ready') && !cu.done ? ' ready' : '') + (e.classList.contains('land') ? ' land' : '');   /* d562: 着地の 動きの あいだは 消さない */
+      if(prPick && !cu.done && prismTargets(S).indexOf(cu) >= 0) e.classList.add('prPick');   /* d605: 描きなおしても 光りが 消えない */
       kamPaint(e,cu,!!kamFresh); paintFid(e,cu);   /* d483: 再描画しても そわそわは 消えない */
       var gub = b.querySelector('.dnGuUp'); if(((cu.gu && cu.gu.i === (cu.got | 0)) || (cu.mhUp && cu.mhUp.i === (cu.got | 0))) && !cu.done){ e.classList.add('dnGu'); if(!gub){ gub = el('i','dnGuUp'); gub.setAttribute('aria-hidden','true'); (b.querySelector('.dnI') || b).appendChild(gub); } } else if(gub) gub.remove();   /* d345: がっちりさん ＝ 注文の 数字が 上がっている あいだ、吹き出しに 赤い 上向きの 印と 太い ふち（盾の 絵は 使わない） */
       if(S.free){   /* フリー: ずかんに、のっている鳥さんか、まだか（NEW の印）。サイン色紙を、えらぶときは、のっている鳥さんを、うすく */
@@ -12298,6 +12309,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
     /* ---- おまかせのお客さん: めずらしい・いいお客さん（金色・登場のとき・出したとき、ちょっと、豪華）。となりに、料理が、2つ以上あるときは、お客さんを、タップ → 出す料理を、タップで、えらぶ ---- */
     /* ---- 早めの閉店（メニュー・手で片づける・おまかせで片づける）---- */
     function onCustTap(cu){
+      if(prPick){ var okp = prismTargets(S).indexOf(cu) >= 0; prismEnd(); if(okp) prismDo(cu.id); else hint(Game.t('pr.tk.cancel')); return; }   /* d605: プリズム券の えらぶ 中の タップ */
       doServe(cu.id,undefined,undefined,true);
     }
     function dropCust(id){ var e = cEls[id]; if(e){ e.remove(); delete cEls[id]; } }
@@ -12423,7 +12435,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
         if(teaN){ var tb2 = el('button','dnMatB dnTea'); tb2.appendChild(el('span',null,'お茶')); tb2.appendChild(el('span',null,'×' + teaN)); tb2.type = 'button'; tb2.setAttribute('aria-label','お茶 ' + teaN + '個。押すと、つかえます。お待たせメーターが、もどります'); chipBind(tb2,'tea',teaTap); matChip.appendChild(tb2); }   /* お茶（盤面でひろったぶん・d177） */
         if(spcN){ var sb = el('button','dnMatB dnSpiceItem'); sb.appendChild(el('span',null,'スパイス')); sb.appendChild(el('span',null,'×' + spcN)); sb.type = 'button'; sb.setAttribute('aria-label','スパイス ' + spcN + '個。押すと、つかえます。盤面の材料が、ぜんぶ、ひとつ上の数字になります。' + SPICE_CAP + '以上の料理は、そのままです'); chipBind(sb,'spc',spiceTap); matChip.appendChild(sb); }   /* d234: スパイスも 前菜・お茶と 同じ、盤面よこの 持ち物の列に（行の アイコンは やめた） */
         if(seedN){ var sdb = el('button','dnMatB dnSeed'); sdb.appendChild(el('span',null,'種')); sdb.appendChild(el('span',null,'×1')); sdb.type = 'button'; sdb.setAttribute('aria-label','スキルの種 1個。押すと、つかえます。パーティみんなの、まだ使えないスキルが、すぐ使えるようになります。長押しで説明'); chipBind(sdb,'seed',seedTap); matChip.appendChild(sdb); }   /* スキルの種（d277）: 前菜・おやつと同じ、盤面よこの 持ち物の列へ */
-        if(prN){ var pb = el('button','dnMatB dnPrism'); pb.appendChild(el('span',null,'プリズム券')); pb.appendChild(el('span',null,'×' + prN)); pb.type = 'button'; pb.setAttribute('aria-label','プリズム券 ' + prN + '枚。押すと、席にいるお客さんの中から ランダムに1羽が プリズムのお客さんになります。帰るとき、かならず撮れます。長押しで説明'); chipBind(pb,'prism',prismTap); matChip.appendChild(pb); }   /* d295: プリズム券 */
+        if(prN){ var pb = el('button','dnMatB dnPrism'); pb.appendChild(el('span',null,'プリズム券')); pb.appendChild(el('span',null,'×' + prN)); pb.type = 'button'; pb.setAttribute('aria-label','プリズム券 ' + prN + '枚。押すと、プリズムにしたいお客さんを選べます。光った席をタップして決めます。帰るとき、かならず撮れます。長押しで説明'); chipBind(pb,'prism',prismTap); matChip.appendChild(pb); }   /* d295: プリズム券 */
         if(filmN){ var fb = el('button','dnMatB dnFilm' + (filmGold ? ' gold' : '')); fb.appendChild(el('span',null,'おやつ')); fb.appendChild(el('span',null,'×' + filmN)); fb.type = 'button'; fb.setAttribute('aria-label','おやつ ' + filmN + '個。押すと、席にいる、ずかんに ない 鳥さん全員が、帰るとき、撮らせてくれやすく なります' + (filmGold ? '。特別な お客さんは、出すと、かならず 撮れます' : '')); chipBind(fb,'film',feedAll); matChip.appendChild(fb); }   /* d234（本人の決め）: おやつは 棚ではなく、前菜・お茶と同じ、盤面よこの 持ち物の列に。ワンタッチで 席ぜんいんに */
       }
       appSlot.className = 'dnSlot dnAppSlot' + ((S.app | 0) ? ' have' : ''); if((S.app | 0) && !appSlot.firstChild){ appSlot.appendChild(Game.art.prop('app')); appSlot.setAttribute('aria-label','前菜。押すと、つかえます'); }
@@ -12455,6 +12467,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       Game.play.swipeDemo({wrap:wrap, inner:inner, later:later, hint:hint, text:'ゆびで、スワイプすると、料理が、すべって、動くよ。', alive:function(){ return !(dead || over || (S.moves | 0) > 0 || busy); }});
     }
     function move(dir,forced){
+      if(prPick) prismEnd();   /* d605: スワイプしたら えらぶのは やめる */
       cancelLongPress();   /* d339: スワイプが 動いたら、長押しの 窓の タイマーは ぜんぶ 取り消す */
       if(stopT) return false;   /* 時とめ中の スワイプは 静かに むし（ゆれも ことばも 出さない・d201）*/
       if(matBuy){ setMatBuy(false); hint(''); }
@@ -13231,14 +13244,26 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       var swPl = !!(Game.peddler && Game.peddler.swPlus(S)); FX.say(swSm ? Game.t('pd.sweep.sm', {n:gone.length}) : (swPl ? Game.t('pd.sweep.big', {n:gone.length}) : '🧹 大そうじ！ いちばん小さい料理を ' + gone.length + 'こ'), 2200); FX.shake(); sfxCheer(); FX.vib([20,30,20]); announce(swSm ? Game.t('pd.sweep.smSay', {n:gone.length}) : (swPl ? Game.t('pd.sweep.bigSay', {n:gone.length}) : '大そうじ。いちばん小さい料理を、' + gone.length + 'こ、かたづけました'));
       setOver(false); refresh(); evaluate(); saveNow();   /* d506 */
     }
-    function prismTap(){   /* プリズム券（d295）: 押したら、席の お客さん1人が プリズムに */
-      if(dead || busy || !S || !S.free || replaying) return;
-      var r = prismUse(S); if(!r.ok){ hint(Game.t(r.why === 'none' ? 'pr.tk.none' : 'pr.tk.no')); return; }
+    var prPick = false;   /* プリズム券の「えらぶ」状態（d605） */
+    function prOutside(e){ var t = e.target; if(t && t.closest && (t.closest('.dnC.prPick') || t.closest('.dnPrism'))) return; prismEnd(); }   /* 光った 席と 券の ボタン いがい（道具・スキル・はじめから…）を 押したら えらぶのを やめる */
+    cleanups.push(function(){ document.removeEventListener('pointerdown', prOutside, true); });
+    function prismEnd(){ if(!prPick) return; document.removeEventListener('pointerdown', prOutside, true); prPick = false; board.classList.remove('dnPrPick'); S.cust.forEach(function(q){ var e = cEls[q.id]; if(e) e.classList.remove('prPick'); }); }
+    function prismDo(id){
+      var r = prismUse(S,id); if(!r.ok){ hint(Game.t(r.why === 'none' ? 'pr.tk.none' : 'pr.tk.no')); return; }
       recJump('prism'); sfxCoin(); FX.vib([10,20,10]);
       var bi = Game.birdById ? Game.birdById(r.bird) : null, nm = bi ? bi.name : 'お客さん';
       later(function(){ if(!over) FX.sayAt(r.x,r.y,Game.t('pr.tk.say'),{k:'hi',ms:1800}); }, 60);
       hint(Game.t('pr.tk.done', {name:nm})); announce(nm + 'が、プリズムのお客さんに、なりました。帰るとき、かならず、撮れます');
       saveNow(); S.cust.forEach(function(q){ if(cEls[q.id]) paintCust(q); }); refresh();
+    }
+    function prismTap(){   /* プリズム券（d295 → d605）: 押す → 光った お客さんを タップして えらぶ（1羽だけなら すぐ 決まる・0羽なら 何も 起きない） */
+      if(dead || busy || !S || !S.free || replaying) return;
+      if(prPick){ prismEnd(); hint(Game.t('pr.tk.cancel')); return; }
+      if(!(Game.parallel && Game.parallel.ticket.has())){ hint(Game.t('pr.tk.no')); return; }
+      var ts = prismTargets(S); if(!ts.length){ hint(Game.t('pr.tk.none')); return; }
+      if(ts.length === 1){ prismDo(ts[0].id); return; }
+      prPick = true; document.addEventListener('pointerdown', prOutside, true); board.classList.add('dnPrPick'); ts.forEach(function(q){ var e = cEls[q.id]; if(e) e.classList.add('prPick'); });
+      hint(Game.t('pr.tk.pick')); announce(Game.t('pr.tk.pick'));
     }
     /* おやつをあげる（d182）: ボタン1回で、いま席にいる「ずかんにない鳥さん」全員に。撮れるかは、料理を出して帰るとき、確率で決まり、撮れたら、自動で撮る（押す手間は、なし） */
     function feedAll(){
@@ -13397,7 +13422,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       refresh(); evaluate(); saveNow();
     }
     /* 盤面よこの 持ち物（前菜・お茶・スパイス・おやつ・種）: タップ＝つかう／長押し（0.5秒）＝説明（d277・本人の決め）。長押しのあとの タップは 無視 */
-    var CHIP_INFO = {prism:['プリズム券','タップで つかうと、いま 席にいる お客さんの 中から ランダムに 1羽が プリズムの お客さんに なるよ。帰るとき、かならず プリズムの 写真が 撮れるよ。ほかの お客さんを 先に 出して、ねらう 鳥さん 1人に してから つかうのも あり！'], app:['前菜','1個まで 持てるよ。タップで つかうと、いま 席にいる お客さんの 注文が ぜんぶ、1つ かるくなるよ。' + Game.t('app.boss.info')], tea:['お茶','タップで つかうと、お待たせメーターが もどるよ。'], spc:['スパイス','タップで つかうと、盤面の 材料が ぜんぶ、ひとつ 上の 数字になるよ。' + SPICE_CAP + ' 以上の 料理は、そのままだよ。'], film:['おやつ','タップで あげると、席にいる ずかんに ない 鳥さん全員が、帰るとき 撮らせてくれやすく なるよ。'], sand:['ときもどしの砂','1個まで 持てるよ。タップで つかうと、直前の 1手を もどせるよ。お客さんに 出した あとでも もどせる。'], seed:['スキルの種','1個まで 持てるよ。タップで つかうと、パーティ みんなの うち、まだ 使えない 鳥さんの スキルが すぐ つかえるように なるよ。']};
+    var CHIP_INFO = {prism:['プリズム券','タップで つかうと、プリズムに したい お客さんを えらべるよ（光った 席を タップ。ボスと 団体は えらべないよ）。えらんだ 1羽は、帰るとき、かならず プリズムの 写真が 撮れるよ。'], app:['前菜','1個まで 持てるよ。タップで つかうと、いま 席にいる お客さんの 注文が ぜんぶ、1つ かるくなるよ。' + Game.t('app.boss.info')], tea:['お茶','タップで つかうと、お待たせメーターが もどるよ。'], spc:['スパイス','タップで つかうと、盤面の 材料が ぜんぶ、ひとつ 上の 数字になるよ。' + SPICE_CAP + ' 以上の 料理は、そのままだよ。'], film:['おやつ','タップで あげると、席にいる ずかんに ない 鳥さん全員が、帰るとき 撮らせてくれやすく なるよ。'], sand:['ときもどしの砂','1個まで 持てるよ。タップで つかうと、直前の 1手を もどせるよ。お客さんに 出した あとでも もどせる。'], seed:['スキルの種','1個まで 持てるよ。タップで つかうと、パーティ みんなの うち、まだ 使えない 鳥さんの スキルが すぐ つかえるように なるよ。']};
     function chipBind(b,key,fn){
       var lp = null, long = false, lx = 0, ly = 0;
       b.addEventListener('pointermove',function(e){ if(lp && Math.hypot(e.clientX - lx, e.clientY - ly) > 8){ clearTimeout(lp); lp = null; } });   /* d344: 指（マウス）が 8px 以上 動いたら 長押しの 説明は やめる（スクロール式の 列を ドラッグ中に 説明が 出ない） */

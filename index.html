@@ -1758,7 +1758,7 @@ body{background:radial-gradient(130% 55% at 50% 0%,var(--sheen),transparent 62%)
 @keyframes dnSharePrimed{from{scale:1}to{scale:1.35}}
 @media (prefers-reduced-motion: reduce){.dnC .dnShare.primed{animation:none;scale:1.3}}
 /* はじめての 人の 案内（d469・41_guide.js）: まだ 出していない 部品は、場所を のこして 見えなくする */
-.mgWrap.gdNo-next .dnNext,.mgWrap.gdNo-wait .mgBox.b-day,.mgWrap.gdNo-tools .dnGauge,.mgWrap.gdNo-tools .dnFreeBar,.mgWrap.gdNo-tools .mgBox.b-total,.mgWrap.gdNo-bulb .dnBulb,.mgWrap.gdNo-strip .dnGRow .m24Strip,.mgWrap.gdNo-snack .dnFilm,.mgWrap.gdNo-partner .dnPartner{visibility:hidden}
+.mgWrap.gdNo-next .dnNext,.mgWrap.gdNo-wait .mgBox.b-day,.mgWrap.gdNo-tools .dnGauge,.mgWrap.gdNo-tools .dnFreeBar,.mgWrap.gdNo-tools .mgBox.b-total,.mgWrap.gdNo-bulb .dnBulb,.mgWrap.gdNo-strip .dnGRow .m24Strip,.mgWrap.gdNo-snack .dnFilm,.mgWrap.gdNo-partner .dnPartner,.mgWrap.gdNo-partner .dnPtNm{visibility:hidden}
 .mgWrap .dnGRow .m24Strip,.mgWrap .dnRail .dnGauge,.mgWrap .dnFreeBar{transition:opacity .4s ease}
 /* d478: はじめて 電球が 出たとき、場所が わかるように 光の輪を ひろげる（7秒・動きを へらす設定では 輪を 太くするだけ） */
 .dnBulb.gdPoint{position:relative;overflow:visible}
@@ -3698,7 +3698,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-15-d602',
+    version: '2026-12-15-d604',
     att: null
   };
 })();
@@ -10781,7 +10781,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
      はさみ提供: ふつうの注文 r の客の、反対がわの2マス（左右 または 上下）の両方に r/2 の料理 → その2つで 提供。スワイプは 1方向なので、先に 片がわに あった料理に、もう片がわが すべって 着いた しゅんかんに 成り立つ。
      おつり提供: ふつうの注文 r の客の となりに 2r の料理 → 提供して、その料理は その場で r に 半分になって のこる（売上は 注文ぶんだけ）。
      対象は「ふつうの 1品注文の客」だけ（セット・大食い・ボス本人・がっちり中・団体・どっちでも・おかわり・グルメさん・道具屋は 対象外＝安全がわ）。d580: 厄介な客・ボスの とりまきも 対象（後始末は ぴったり提供と 同じ serveOne を 通る。試験 d580FoesExtraSameAsExact）。料理は 印のない ふつうの 料理だけ。d588（本人の決め）: 金の ＋ つきは 使える（出せば ＋の ごほうびも 出る）。 */
-  function plainOrder(c){ return !!c && !c.done && !c.boss && !c.gu && !c.mhUp && !c.together && !c.grp && !c.pdk && !c.kam && c.kind === 'normal' && !(c.alt && c.alt.length) && !!c.req && c.req.length === 1 && !(c.got | 0) && FOOD[c.req[0]] != null && !isRare(c.req[0]); }
+  function plainOrder(c){ return !!c && !c.done && !c.boss && !c.gu && !c.together && !c.grp && !c.pdk && !c.kam && c.kind === 'normal' && !(c.alt && c.alt.length) && !!c.req && c.req.length === 1 && !(c.got | 0) && FOOD[c.req[0]] != null && !isRare(c.req[0]); }
   function plainTile(t){ return !t.b && !t.z && !t.gd && !t.kg && !t.w && !t.wall && !t.hid && !t.frz && !t.wet && FOOD[t.v] != null && !isRare(t.v); }
   var FRESH = {};   /* d579: この 手に 新しく 置かれた 料理（入荷・来客の 材料など）。置いた 手では、はさみ・おつりの 判定から 外す（つぎの スワイプから） */
   function cornerSeat(S,c){ var n = nOf(S); return (c.x === 0 || c.x === n - 1) && (c.y === 0 || c.y === n - 1); }
@@ -10791,8 +10791,8 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
     out.forEach(function(m){ done[m.cust] = 1; });
     function pool(c){ return neighbors(S,c).filter(function(q){ return !used[q.id] && !frozenAt(S,q) && plainTile(q) && (probe || !FRESH[q.id]); }); }
     /* d585（本人の決め）: はさみ・おつりを おえらいさん・セット・おかわりにも。はさみ＝ふつうの 1品注文の 最初の 皿と、おえらいさんの いまの 1皿（セット皿は 除く）だけ。おつり＝どの 客の いまの 皿でも、1つ 上の 料理（2倍）で 出せる（セットは 皿ごとに）。 */
-    function sandOk(c){ if(plainOrder(c)) return true; return !!c && c.boss && !c.done && !c.gu && !c.mhUp && !c.pdk && !c.kam && !(c.alt && c.alt.length) && !pairV(c,c.got | 0) && FOOD[c.req[c.got | 0]] != null && !isRare(c.req[c.got | 0]); }
-    function chgOk(c){ return !!c && !c.done && !c.gu && !c.mhUp && !c.grp && !c.pdk && !c.kam && !(c.alt && c.alt.length) && !!c.req && c.kind !== 'gourmet' && c.kind !== 'big'; }
+    function sandOk(c){ if(plainOrder(c)) return true; return !!c && c.boss && !c.done && !c.gu && !c.pdk && !c.kam && !(c.alt && c.alt.length) && !pairV(c,c.got | 0) && FOOD[c.req[c.got | 0]] != null && !isRare(c.req[c.got | 0]); }
+    function chgOk(c){ return !!c && !c.done && !c.gu && !c.grp && !c.pdk && !c.kam && !(c.alt && c.alt.length) && !!c.req && c.kind !== 'gourmet' && c.kind !== 'big'; }
     if(sandOn) order.forEach(function(c){
       if(done[c.id] || !sandOk(c)) return;
       var h = c.req[c.got | 0]/2; if(h < 4 || FOOD[h] == null || isRare(h)) return;   /* d579（本人の決め）: 片がわが 4 未満（注文 4 以下）は 対象外 */
@@ -12764,6 +12764,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       if(r.gone && r.gone.length){ r.gone.forEach(function(o){ var ce = cEls[o.id]; if(ce){ delete cEls[o.id]; if(calm){ ce.remove(); } else { ce.style.pointerEvents = 'none'; byeKeep(ce,o.x,o.y,THX_MS + BYE_MS); (function(e){ later(function(){ byeGo(e); }, THX_MS); })(ce); } } }); r.gone.forEach(function(o,i){ later(function(){ FX.sayAt(o.x,o.y,'また来るね！',{k:'yum',ms:THX_MS + BYE_MS - 60}); }, 60 + i*90); });   /* d561: 言ってから 帰る */ announce('お客さんが、帰りました'); }
       if(r.arrived) showArrival(r.arrived);
       showFilled(r.filled);
+      if(r.mh && r.mh.type === 'start' && r.mh.up && r.mh.up.length){ r.mh.up.forEach(function(u){ var uq = S.cust.filter(function(z){ return z.id === u.id; })[0]; if(uq && cEls[uq.id]){ paintCust(uq); if(!calm) FX.ring(uq.x,uq.y); } }); refresh(); }   /* d603（本人の指摘）: ぺこぺこで 1段重くなった 席の 吹き出しを、その場で 描きなおす（これが なく、リプレイするまで 4のままに 見えた） */
       if(r.mhNew && r.mhNew.length){ r.mhNew.forEach(function(q,i){ var go = function(){ var here = S.cust.some(function(z){ return z.id === q.id; }) && !cEls[q.id]; if(here) showArrival(q); }; if(calm) go(); else later(go, 900 + i*260); }); }   /* ぺこぺこ だいしゅうごう: 追加の お客さんが 順に 着席 */
       if(r.ctrNew && r.ctrNew.length){ var cn9 = r.ctrNew.slice().sort(function(p,q){ return q.req[0] - p.req[0]; }); cn9.forEach(function(q,i){ var go = function(){ var here = S.cust.some(function(z){ return z.id === q.id; }) && !cEls[q.id]; if(here){ mkCust(q,'in'); if(!calm){ FX.burst(q.x,q.y,3,1); sfxPon(i); } refresh(); } }; if(calm) go(); else later(go, 250 + i*110); }); if(!calm) later(function(){ var h = cn9[0]; if(!dead && !over && cEls[h.id]){ FX.ring(h.x,h.y); FX.sayAt(h.x,h.y,Game.t('ctr.order'),{k:'yum',ms:1400}); } }, 750); hint(Game.t('ctr.come')); announce(Game.t('ctr.come')); }   /* d593: カウンター席 */
       if(r.penCame) showArrival(r.penCame);   /* 罰の お客さんは、その手の うちに（d396） */

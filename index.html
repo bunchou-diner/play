@@ -3918,7 +3918,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-19-d639',
+    version: '2026-12-19-d640',
     att: null
   };
 })();
@@ -11416,27 +11416,36 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       return ps;
     }
     function resolve(c,allowChg){
-      var opts = dishOpts(c), pl = pool(c);
+      var opts = dishOpts(c), pl = pool(c), ps = sandPairs(c);
       for(var oi = 0; oi < opts.length; oi++){
-        var opt = opts[oi], taken = {}, picks = [], chgs = {}, nS = 0, nC = 0, ok = true;
-        for(var di = 0; di < opt.length && ok; di++){
-          var v = opt[di], t = null, k;
-          for(k = 0; k < pl.length; k++) if(!taken[pl[k].id] && pl[k].v === v){ t = pl[k]; break; }
-          if(t){ taken[t.id] = 1; picks.push(t); continue; }
-          var h = v/2, got = false;
-          if(h >= 4 && FOOD[h] != null && !isRare(h)){   /* d579（本人の決め）: 片がわが 4 未満は 対象外 */
-            var at = {}; pl.forEach(function(q){ if(!taken[q.id] && q.v === h) at[q.x + ',' + q.y] = q; });
-            var ps = sandPairs(c);
-            for(k = 0; k < ps.length; k++){ var a = at[ps[k][0].join(',')], b = at[ps[k][1].join(',')]; if(a && b){ taken[a.id] = 1; taken[b.id] = 1; picks.push(a, b); nS++; got = true; break; } }
-          }
-          if(got) continue;
-          var u = v*2;
-          if(allowChg && FOOD[u] != null && !isRare(u)){ for(k = 0; k < pl.length; k++) if(!taken[pl[k].id] && pl[k].v === u){ taken[pl[k].id] = 1; picks.push(pl[k]); chgs[pl[k].id] = v; nC++; got = true; break; } }
-          if(!got) ok = false;
-        }
-        if(ok && (allowChg ? nC > 0 : nS > 0)){ var mo = {cust:c.id, tile:picks[0].id, tiles:picks.map(function(q){ return q.id; })}; if(nS) mo.sand = 1; if(nC){ mo.chg = 1; mo.chgs = chgs; } return mo; }
+        var opt = opts[oi]; if(allExact(opt)) continue;   /* 最高責任者の確認（d640）: ぴったりだけで そろう 案は ここの 対象外（旧と同じ）。ぴったりで 出る 客は 前半で 先に 出る */
+        var r = fit(opt, 0, {}, [], {}, 0, 0);
+        if(r){ var mo = {cust:c.id, tile:r.picks[0].id, tiles:r.picks.map(function(q){ return q.id; })}; if(r.nS) mo.sand = 1; if(r.nC){ mo.chg = 1; mo.chgs = r.chgs; } return mo; }
       }
       return null;
+      function allExact(opt){ var tk = {}; return opt.every(function(v){ for(var k = 0; k < pl.length; k++) if(!tk[pl[k].id] && pl[k].v === v){ tk[pl[k].id] = 1; return true; } return false; }); }
+      /* d640: 皿を 1つずつ 順に 決めるだけだと、「8 + 4」の 皿で 上の 8 を 8 の 皿に 使ってしまい、4 の 皿の おつり元が なくなる（16 → 8 ・8 → 4 の 両がわ おつりが 通らない）。ぴったり → はさみ → おつり の 順に 試し、あとの 皿が 失敗したら ひとつ 前の 皿から やりなおす（皿は 最大 3・となりは 最大 4 マス） */
+      function fit(opt, di, taken, picks, chgs, nS, nC){
+        if(di >= opt.length) return (allowChg ? nC > 0 : nS > 0) ? {picks:picks, chgs:chgs, nS:nS, nC:nC} : null;
+        var v = opt[di], k, r, t2;
+        for(k = 0; k < pl.length; k++) if(!taken[pl[k].id] && pl[k].v === v){   /* ① ぴったり */
+          taken[pl[k].id] = 1; r = fit(opt, di + 1, taken, picks.concat([pl[k]]), chgs, nS, nC); delete taken[pl[k].id]; if(r) return r;
+        }
+        var h = v/2;
+        if(h >= 4 && FOOD[h] != null && !isRare(h)){   /* ② はさみ（d579（本人の決め）: 片がわが 4 未満は 対象外） */
+          var at = {}; pl.forEach(function(q){ if(!taken[q.id] && q.v === h) at[q.x + ',' + q.y] = q; });
+          for(k = 0; k < ps.length; k++){ var a = at[ps[k][0].join(',')], b = at[ps[k][1].join(',')];
+            if(a && b){ taken[a.id] = 1; taken[b.id] = 1; r = fit(opt, di + 1, taken, picks.concat([a, b]), chgs, nS + 1, nC); delete taken[a.id]; delete taken[b.id]; if(r) return r; } }
+        }
+        var u = v*2;
+        if(allowChg && FOOD[u] != null && !isRare(u)){   /* ③ おつり */
+          for(k = 0; k < pl.length; k++) if(!taken[pl[k].id] && pl[k].v === u){
+            taken[pl[k].id] = 1; t2 = {}; for(var kk in chgs) t2[kk] = chgs[kk]; t2[pl[k].id] = v;
+            r = fit(opt, di + 1, taken, picks.concat([pl[k]]), t2, nS, nC + 1); delete taken[pl[k].id]; if(r) return r;
+          }
+        }
+        return null;
+      }
     }
     [false,true].forEach(function(allowChg){ order.forEach(function(c){
       if(done[c.id]) return; var mo = resolve(c,allowChg); if(!mo) return;
@@ -12903,6 +12912,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       }
       var snap = JSON.stringify(S), r = toggleMat(S,c[0],c[1]);
       if(!r){ if(!(S.matStock | 0) && itemsPlaced(S) && cellBare(S,c[0],c[1])) hint('アイテムは、ぜんぶ、置いてあるよ。置いたアイテムを、タップすると、つぎのアイテムに、変わるよ（さいごは、はずれる）。'); return; }
+      if(!matBuy && !matAim) inner.classList.remove('matPick');   /* d640: 持っている マットを 置く 案内（金のふち）は、置いたら おわり */
       recAct({t:'mat', x:c[0], y:c[1], buy:!!boughtMat});
       if(r.kind === 'put') try{ if(!replaying && Game.records){ Game.records.bump('items',1); Game.records.bump('iMat',1); } }catch(eB){} hist.push(snap); if(hist.length > HIST_MAX) hist.shift(); syncMats(true); sfxTick(); FX.vib(8); var ITN = {m:'すべり止めマット', r:'予約席'}; announce(r.kind === 'put' ? ITN[r.t] + 'を置きました' : ITN[r.t] + 'を、はずしました');
       refresh(); saveNow();
@@ -13110,7 +13120,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       cancelLongPress();   /* d339: スワイプが 動いたら、長押しの 窓の タイマーは ぜんぶ 取り消す */
       if(matAim){ hint(Game.t('sk.mat.swipe')); return false; }
       if(stopT) return false;   /* 時とめ中の スワイプは 静かに むし（ゆれも ことばも 出さない・d201）*/
-      if(matBuy){ setMatBuy(false); hint(''); }
+      if(matBuy){ setMatBuy(false); hint(''); } else if(!matAim && inner.classList.contains('matPick')) inner.classList.remove('matPick');   /* d640: 在庫マットの 案内も スワイプで おわり */
       if(FX.isLocked()) return false;   /* お祝いの画面の、ロック中 */
     ctrFlush();
       try{ if(Game.diag && !replaying) Game.diag.rec('move',{dir:dir, f:forced ? 1 : 0}); }catch(eDg){}   /* diag: 記録 */
@@ -14065,7 +14075,7 @@ announce(Game.t('boss.munch.ann', {n:r.gobble.tiles.length})); }
       if(over || FX.isLocked()){ hint('いまは 使えないよ'); return {ok:false}; }   /* d504: 閉店した 盤面で お金だけ へらない */
       if(k === 'app' && (S.app | 0) > 0){ appetizerTap(); return {ok:false}; }   /* 手持ちが あれば、買わずに 手持ちから つかう（d231・本人の決め） */
       if(k === 'rest' && (S.free.tea | 0) > 0){ teaTap(); return {ok:false}; }
-      if(k === 'm' && (S.matStock | 0) > 0){ setMatBuy(false); hint('持っている マットを 置くマスを、タップ'); announce('持っているマットを、置くマスを、タップしてください'); return {ok:false}; }
+      if(k === 'm' && (S.matStock | 0) > 0){ setMatBuy(false); if(!matAim) inner.classList.add('matPick'); hint('持っている マットを 置くマスを、タップ'); announce('持っているマットを、置くマスを、タップしてください'); return {ok:false}; }
       if(k === 'spice' && (S.free.spc | 0) > 0){ spiceTap(); return {ok:false}; }
       if(Game.peddler && !Game.peddler.has(S,k)){ hint(Game.t('pd.locked')); announce(Game.t('pd.locked')); return {ok:false}; }   /* peddler: まだ 棚に ならんで いない */   /* 手持ちが あれば つかう（d234: スパイスは 棚で 買える・高め） */
       if(k === 'spice' && !S.grid.some(function(t){ return !t.wall && !isRare(t.v) && t.v < SPICE_CAP; })){ hint(S.grid.some(function(t){ return !t.wall && !isRare(t.v); }) ? Game.t('sp.cap.hint', {n:SPICE_CAP}) : 'いまは 材料が ないよ'); return {ok:false}; }
@@ -14167,7 +14177,7 @@ announce(Game.t('boss.munch.ann', {n:r.gobble.tiles.length})); }
     function rpBegin(recs,depth){
       rpTele = 0;   /* 試験・点検用: この再生で 瞬間移動した 回数（記録と 計算が ずれたときだけ ふえる） */
       if(autoT){ clearTimeout(autoT); autoT = 0; } if(atkT){ clearTimeout(atkT); atkT = 0; }
-      if(matBuy) setMatBuy(false); hint('');
+      if(matBuy) setMatBuy(false); else if(!matAim) inner.classList.remove('matPick'); hint('');
       var wasOver = over; if(over) setOver(false);
       RP = {wasOver:wasOver, bk:{S:JSON.stringify(S), hist:hist.slice(), rc:rcSnap(), mx:maxSeen}, recs:recs, i:0, j:0, tm:0, stopping:false, depth:depth, t0:Date.now(), endAt:false, band:null};
       replaying = true; FX.dismissAll(); rpLoad(recs[0]);
@@ -14249,7 +14259,7 @@ announce(Game.t('boss.munch.ann', {n:r.gobble.tiles.length})); }
 
     /* ---- 入力: スワイプは、盤面の上だけ。お客さんをタップすると、そのお客さんに、出す ---- */
     var sx = null, sy = null;
-    wrap.addEventListener('pointerdown', function(e){ if(e.target && e.target.closest && e.target.closest('.sclOn')){ sx = null; sy = null; fired = false; return; }   /* d344: スクロール式の 列（バッジ・買うボタン）の 中の ドラッグは、スクロール。盤面の スワイプには しない */ if(replaying){ sx = null; sy = null; if(board.contains(e.target)) replayStop(); return; }   /* リプレイ中: 盤面にさわると、すぐ止まる（動かさない） */ if(FX.isLocked()){ sx = null; sy = null; return; } if(!board.contains(e.target)) FX.dismissAll(); swallowTap = FX.justDismissed() && !matBuy && !matAim; sx = e.clientX; sy = e.clientY; fired = false; });   /* 説明を消した、タップは、お客さんにも、マスにも、かかわらない（スワイプは、そのまま、動く） */
+    wrap.addEventListener('pointerdown', function(e){ if(e.target && e.target.closest && e.target.closest('.sclOn')){ sx = null; sy = null; fired = false; return; }   /* d344: スクロール式の 列（バッジ・買うボタン）の 中の ドラッグは、スクロール。盤面の スワイプには しない */ if(replaying){ sx = null; sy = null; if(board.contains(e.target)) replayStop(); return; }   /* リプレイ中: 盤面にさわると、すぐ止まる（動かさない） */ if(FX.isLocked()){ sx = null; sy = null; return; } if(!board.contains(e.target)) FX.dismissAll(); swallowTap = FX.justDismissed() && !matBuy && !matAim && !inner.classList.contains('matPick'); sx = e.clientX;   /* d640: 在庫マットの 案内（金のふち）中は、置く タップを のみこまない（1回めの タップが 案内の ふきだしを 消すだけで 置けなかった） */ sy = e.clientY; fired = false; });   /* 説明を消した、タップは、お客さんにも、マスにも、かかわらない（スワイプは、そのまま、動く） */
     wrap.addEventListener('pointermove', function(e){
       if(sx === null || fired) return; var dx = e.clientX - sx, dy = e.clientY - sy;
       if(Math.max(Math.abs(dx),Math.abs(dy)) < Game.play.SWIPE_MIN) return; fired = true;

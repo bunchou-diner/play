@@ -835,6 +835,9 @@ body.shootOn .dnHintBox{display:none!important}
 
 /* d566（㉓の4）: ずかんの「おみせで 会える 鳥さん」の 一言 */
 .zkShopOnly{ font-size:13px; font-weight:700; color:var(--accent-text); margin:-2px 0 6px; padding-left:4px; }
+
+.mgSayIc{display:inline-block;width:1.9em;height:1.9em;margin:-.3em .25em -.3em -.1em;vertical-align:-.5em}   /* d637: 吹き出しの 小さな 絵 */
+.mgSayIc .art{display:block;width:100%;height:100%}.mgSayIc .art img,.mgSayIc .art svg{display:block;width:100%;height:100%}
 /* ===== 決定ボタン（d541・本人の決め）。色と 立体感は、ここ だけで 決める。ほかの CSS は 大きさ・並びだけ。決まり: docs/ボタンの決まり.md =====
    ふつう（.pbtn.primary）: トマト赤・下の ふち 4px。形と 大きさは 置き場所の まま。
    うれしい 場面（.joy を 足す）: まるくて 大きい・光が 流れる。使える 場所は build.py の JOY の 表だけ。 */
@@ -2223,6 +2226,11 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 .dnBnTag[data-k="b"] .bnB{display:block}
 .dnBnTag[data-k="g"] .bnG{display:block}
 @media (prefers-reduced-motion:reduce){.blShine::before,.blShine::after{animation:none;opacity:.85}.blPuff{display:none}.blPuff.mid{display:block;animation:none;opacity:.85}.blStar{display:none}}
+
+
+/* d637: お茶で おくらせている 間の 予告の 印は うすく（動きも とめる） */
+.teaWait .blMark{opacity:.42;filter:saturate(.3)}
+.teaWait .blMark .blDanger{animation:none}
 /* ===== 売上の演出・レシート（d83）。色は --rc-◯◯（05_tokens.css）。紙は、固定色 ===== */
 .dnSaleFly{position:fixed;left:0;top:0;z-index:var(--z-fly);pointer-events:none;will-change:transform,opacity;text-align:center;white-space:nowrap}
 .dnSaleFly.ch1 b{color:var(--chain-num);scale:1.06;filter:drop-shadow(0 0 4px rgba(255,230,120,.95))} .dnSaleFly.ch2 b{color:var(--chain-num);scale:1.12;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px rgba(255,210,60,.95))} .dnSaleFly.ch3 b,.dnSaleFly.ch4 b{color:var(--chain-num-hi);scale:1.18;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px rgba(255,190,40,1))}   /* d564（本人の決め・案A・最高責任者の調整）: れんさの ボーナス入りの 金額は 色は ずっと 金。れんさが 伸びるほど 白い 光が 強く・大きさ 1.06／1.12／1.18 倍。光は 文字の すぐ 外まで（となりの 吹き出しを かぶせない）。d562 の 金→橙→赤は にごって 見えた */
@@ -3900,7 +3908,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-19-d636',
+    version: '2026-12-19-d638',
     att: null
   };
 })();
@@ -4384,6 +4392,7 @@ Game.i18n.add('ja', {
   'pd.held.aria':'{name}。{n}個 もっています。棚には まだ ありません。タップで つかいます。道具屋の ツバメに 会えると 買えます',
   'pd.have.aria':'。いま {n}個 もっています（棚にある）',
   'pd.tea.later':'あとで つかえるよ',
+  'tea.boss.pop':'ほっ',
   'tea.boss.done':'☕ お茶で ひと息。次の 技が 1手 おくれたよ',
   'tea.boss.ann':'お茶を、つかいました。おえらいさんの 次の 技が、1手 おくれます。手は 使いません',
   'tea.boss.used':'この 戦いでは、お茶は 1回までだよ',
@@ -7435,7 +7444,7 @@ Game.mgAbove = function(board, e, half){
        画面全体への、お知らせは、say（上のまん中）。 */
     function sayAt(x,y,text,opt){
       opt = opt || {}; var ms = (opt.k === 'yum' && opt.ms) ? opt.ms : Game.notice.ms(text), t = nowMs();   /* d585（本人の指摘）: お礼（yum）は 鳥が 帰る 時間に 合わせた 長さ（opt.ms）を 使う。d579 で 表に そろえて 鳥より 後まで 残って いた */   /* d579: 消える 時間は 表（Game.notice）の 1つの 数字 */
-      var e = document.createElement('div'), tx = document.createElement('span'); e.className = 'mgSay k-' + (opt.k || 'info'); tx.className = 'mgSayT'; Game.text.set(tx, text, {wrap:'nowrap'}); e.appendChild(tx); e.style.visibility = 'hidden'; fx.appendChild(e);
+      var e = document.createElement('div'), tx = document.createElement('span'); e.className = 'mgSay k-' + (opt.k || 'info'); tx.className = 'mgSayT'; Game.text.set(tx, text, {wrap:'nowrap'}); if(opt.icon){ var ic = document.createElement('span'); ic.className = 'mgSayIc'; ic.appendChild(opt.icon); tx.insertBefore(ic, tx.firstChild); } e.appendChild(tx); e.style.visibility = 'hidden'; fx.appendChild(e);   /* d637: 吹き出しの 文字の 前に 小さな 絵（お茶の 湯のみ など） */
       var bw0 = board.clientWidth || 320; if(e.offsetWidth > bw0*0.86){ Game.text.set(tx, text); e.style.whiteSpace = 'normal'; e.style.width = Math.round(bw0*0.74) + 'px'; e.style.textAlign = 'center'; }   /* 長い文は、盤面からはみ出さないよう、文節で折って、2行以上に（幅で決める。端末の大きさに、左右されない） */
       var p = pos(x,y), bw = board.clientWidth || 320, g = bw*0.026, step = p.w + g, wc = e.offsetWidth/step, hc = e.offsetHeight/step;
       activeBubbles = activeBubbles.filter(function(a){ return a.until > t; }); zones = zones.filter(function(z){ return z.until > t; });
@@ -10734,7 +10743,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       for(var ri=0; ri<14 && instantNow(); ri++){
         if(kind === 'set'){ var a1 = pickReq(S,g,true); req = [a1, nearReq(S,g,a1,0) || other(S,g,a1)]; if(req[0] + req[1] > BsA) continue; }
         else if(kind === 'triple'){ var b1 = pickReq(S,g,true), b2 = nearReq(S,g,b1,0) || other(S,g,b1), b3 = nearReq(S,g,b1,b2) || other(S,g,b1); if(b3 === b2) b3 = other(S,g,b1); req = [b1, b2, b3]; }
-        else if(kind === 'big'){ var c1 = pickReq(S,g,true,true); req = [c1, c1]; alt = (c1*2 <= capA && FOOD[c1*2] != null) ? [c1*2] : null; }
+        else if(kind === 'big'){ var c1 = pickReq(S,g,true,true); req = [c1, c1]; alt = (!S.noEither && c1*2 <= capA && FOOD[c1*2] != null) ? [c1*2] : null; }   /* d637（本人の指摘）: 「16 と 8+8 が 交互に 出る」どっちでも注文は フリー・お店では 廃止ずみ（noEither）。選びなおしの 道だけ すり抜けて 出ていた */
         else if(kind === 'okawari'){ var d1 = pickReq(S,g), d2 = other(S,g,d1); req = d2 !== d1 ? [d1, d2] : [d1]; alt = null; if(req.length < 2) kind = 'normal'; }
         else { var e1 = easy ? easyReq(S,g) : pickReq(S,g); if(fpre && fpre.dbl && Game.enemies && e1 > Game.enemies.EXTRA_MAX) e1 = Game.enemies.EXTRA_MAX; req = [e1]; alt = null; }
       }
@@ -12835,7 +12844,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       kamFresh = (k === 'kama'); if(k !== 'masara') rebuild(); kamFresh = false; saveNow();   /* まっさらは 古い 料理を 消す 演出の ために、描き直しは masaraFx が する */
       if(k === 'inf'){ var foe = bossHere(S) || S.cust.some(function(c){ return c.en && !c.done; }); FX.say(foe ? Game.t('sk.inf.foe', {n:SKILL.inf.len}) : '⚡ サクサクタイム！ ' + SKILL.inf.len + '手のあいだ、お待たせは 溜まらないよ', 2200); announce(foe ? Game.t('sk.inf.foe', {n:SKILL.inf.len}) : 'サクサクタイム。' + SKILL.inf.len + '手のあいだ、お待たせメーターが、溜まりません'); sfxStep(); }
       else if(k === 'masara'){ announce(Game.t('sk.masara.ann')); setOver(false); refresh(); masaraFx(res); }
-      else if(k === 'tea'){ if(res.boss){ var tbo = bossOne(S); FX.say(Game.t('tea.boss.done'), 2200); if(tbo && !calm){ FX.burst(tbo.x,tbo.y,5,2); FX.sayAt(tbo.x,tbo.y,'♨',{k:'hi',ms:1400}); } announce(Game.t('tea.boss.ann')); } else { announce(Game.t('sk.tea.ann')); } sfxCheer(); FX.vib(10); paintPartner(); refresh(); }
+      else if(k === 'tea'){ if(res.boss){ var tbo = bossOne(S); FX.say(Game.t('tea.boss.done'), 2200); if(tbo && !calm){ FX.burst(tbo.x,tbo.y,5,2); FX.sayAt(tbo.x,tbo.y,Game.t('tea.boss.pop'),{k:'hi',ms:1400,icon:Game.art.deco('matcha')}); } announce(Game.t('tea.boss.ann')); } else { announce(Game.t('sk.tea.ann')); } sfxCheer(); FX.vib(10); paintPartner(); refresh(); }
       else if(k === 'app'){ S.cust.forEach(function(c){ var ce = cEls[c.id]; if(ce){ paintCust(c); ce.classList.remove('more'); void ce.offsetWidth; ce.classList.add('more'); (function(e){ later(function(){ e.classList.remove('more'); }, 700); })(ce); } });
         res.changed.forEach(function(ch,i){ if(!calm) later(function(){ FX.burst(ch.x,ch.y,3,1); }, 80 + i*60); });
         sfxCheer(); appetizerFx(); fxSettle(calm ? 0 : 1000); announce(Game.t('sk.app.ann')); refresh(); try{ autoServeKick(); }catch(eAp){} evaluate(); }
@@ -13753,7 +13762,7 @@ announce(Game.t('boss.munch.ann', {n:r.gobble.tiles.length})); }
       if(tbs === 'used' || tbs === 'kam'){ hint(Game.t(tbs === 'used' ? 'tea.boss.used' : 'tea.boss.kam')); announce(Game.t(tbs === 'used' ? 'tea.boss.used' : 'tea.boss.kam')); try{ sfxTick(); }catch(eT){} return; }
       if(!tbs && (S.free.quiet | 0) <= 0){ hint(Game.t('pd.tea.later')); return; }   /* d572: 使えない ときは 「あとで つかえるよ」 */
       var snap = JSON.stringify(S); if(!teaUse(S)) return; try{ if(!replaying && Game.records){ Game.records.bump('items',1); Game.records.bump('iTea',1); } }catch(eB){} recAct({t:'tea'}); hist.push(snap); if(hist.length > HIST_MAX) hist.shift();
-      if(tbs){ var tbo = bossOne(S); sfxCoin(); FX.say(Game.t('tea.boss.done'), 2200); if(tbo && !calm){ FX.burst(tbo.x,tbo.y,5,2); FX.sayAt(tbo.x,tbo.y,'♨',{k:'hi',ms:1400}); } announce(Game.t('tea.boss.ann')); refresh(); saveNow(); return; }   /* 湯気（♨）と ひとこと。手は 使わない */
+      if(tbs){ var tbo = bossOne(S); sfxCoin(); FX.say(Game.t('tea.boss.done'), 2200); if(tbo && !calm){ FX.burst(tbo.x,tbo.y,5,2); FX.sayAt(tbo.x,tbo.y,Game.t('tea.boss.pop'),{k:'hi',ms:1400,icon:Game.art.deco('matcha')}); } announce(Game.t('tea.boss.ann')); refresh(); saveNow(); return; }   /* 湯気（♨）と ひとこと。手は 使わない */
       sfxCoin(); announce('お茶を、つかいました。お待たせが、少し、もどりました'); refresh(); saveNow();
     }
     function appNoHint(){ return S.cust.some(function(c){ return c.boss && !c.done && c.apd === (c.got | 0); }) ? Game.t('app.once') : 'いまは、かるくできる注文が、ないよ。（4の注文は、これ以上、かるくならないよ）'; }   /* d525: おえらいさんの 同じ お皿には 前菜は 1回まで */
@@ -18546,6 +18555,7 @@ Game.modes.free = function(ctx, shopVariant){
   }
   function gapThen(fn){ var w = Math.max(0, lastGoalSay + 900 - Date.now()); if(w > 0) ctx.later(fn, w); else fn(); }   /* 「◯羽に出せた！」を見せたあと、0.9秒は、あけてから、イベントの合図を出す（早い操作でも、順番が逆にならない） */
   function resume(S){   /* 自動セーブから、つづける */
+    if(S && S.noEither && S.cust) S.cust.forEach(function(c){ if(c.alt && !c.done) delete c.alt; });   /* d637: 古い 保存に のこった どっちでも注文は 1つの 注文に もどす */
     if(trialDone(S) && !Game.entitlements.has('all')){ Game.paywall.open({reason:'trial'}).then(function(r){ if(r === 'bought' || Game.entitlements.has('all')){ S.free.trial = 0; resume(S); } else if(Game.app && Game.app.goHome) Game.app.goHome(); }); return; }   /* d279: お試しが おわった保存は、買うまで 続けられない（保存は のこしてある） */
     size = S.n === 4 ? 4 : 5; shinMode = !!S.free.shin; dbl = !isShop && !!S.free.dbl; sb = isShop ? null : Game.shibari.of(S); sbSetId = isShop ? '' : Game.shibari.setOf(S); sbLimit(); if((S.free.off | 0) > 0) S.free.off = 0;   /* 古い保存の「むずかしい」の印〔off〕は、読んでも、無視する（d177） */
     blank = false; reveal(); resetFlags();   /* d432: ここで shown（ゲームオーバーの画面を 出した印）を 立てていたため、再開した営業は 行き止まりでも 画面が 出ず、固まっていた */
@@ -19898,7 +19908,8 @@ Game.balloon = (function(){
     try{
       var inner = boardEl && (boardEl.querySelector('.mgInner') || boardEl); paintBox(S, inner); if(!inner) return;
       [].forEach.call(inner.querySelectorAll('.blMark'), function(e){ e.remove(); });
-      if(!on(S)) return; var bo = bossOf(S), B = bo.bl, m = S.moves | 0;
+      inner.classList.remove('teaWait'); if(!on(S)) return; var bo = bossOf(S), B = bo.bl, m = S.moves | 0;
+      if(bo && bo.tzAt != null && (bo.tzAt === m + 1 || (bo.tzAt === m && S.atk))) inner.classList.add('teaWait');   /* d637: お茶で おくらせている 間は 予告の 印を うすく（⚠が 出たまま 来ない のが バグに 見えた） */
       if(B && B.w && B.w.cells) B.w.cells.forEach(function(p){ floor(inner, p[0], p[1]); mark(inner, p[0], p[1], 'blLine', null); });
       if(bo.mn) (bo.mn.tids || [bo.mn.tid]).forEach(function(id){ var t = S.grid.filter(function(q){ return q.id === id; })[0]; if(t) mark(inner, t.x, t.y, 'blMunch', Game.t('bl.mark.munch')); });   /* d445（ねらいは かならず 見せる）→ d503（本人の決め）: つまみぐいは 料理の 札（＋料理の ぷるぷる）。ねらい うちの 点線の マスとは 分ける */
       if(S.mun){ var tsp = S.grid.filter(function(q){ return q.id === S.mun.tid; })[0]; if(tsp) mark(inner, tsp.x, tsp.y, 'blMunch', Game.t('bl.mark.split')); }   /* d569: つつき割りも 風船の 技に なったので ねらいの 札を 出す（もぐもぐと 同じ 形） */

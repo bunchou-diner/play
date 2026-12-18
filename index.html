@@ -3616,6 +3616,10 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 .tpBig{display:block;width:118px;margin:4px auto 6px;aspect-ratio:var(--hm-case-ar);background:var(--hm-case) center bottom/contain no-repeat;filter:drop-shadow(0 4px 4px rgba(60,30,10,.3))}
 .tpName{font-weight:900;font-size:17px;margin:6px 0;color:var(--ink)}
 .tpText{font-size:14px;line-height:1.6;margin:0 0 6px;white-space:pre-line;color:var(--ink)}
+
+/* d639: ホームの ケースに かざる トロフィー（まもりの はね以外は 正方形の 絵） */
+.hmCase.egg{aspect-ratio:1}
+.hmCase.egg .hmCaseImg{width:15cqw;margin-left:-7.5cqw;background-size:contain;background-position:center bottom;background-repeat:no-repeat}
 /* ホームの 小さな山（d559）。部品は src/js/94_home_pile.js。位置は 窓の 絵（857×743）の 右の 額に 合わせた 割合 */
 .hmPile{position:absolute;left:70.3%;top:27.9%;width:18.8%;height:25.9%;min-width:44px;min-height:44px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hmPilePh{position:absolute;left:11.7%;top:9.7%;width:77%;height:80.7%;overflow:hidden;border-radius:2px;background:#fffdf8;box-shadow:inset 0 0 0 1px rgba(90,60,30,.25)}
@@ -3664,6 +3668,12 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 /* ずかんの 世界地図: そろえた 地域の 印を 金の たまごの 小さな 絵に */
 .zkMapBtn .zkStamp.zkEgg{flex:none;width:30px;height:30px;margin-top:0;border:0;border-radius:0;transform:none;box-shadow:none;background-color:transparent;background-size:contain;background-position:center bottom;background-repeat:no-repeat;filter:drop-shadow(0 1px 1px rgba(60,30,10,.3))}
 @media (max-width:420px){ .trGrid{gap:8px 5px} .trNm{font-size:12px} }
+
+/* d639: たなで ホームに かざり中の しるし */
+.trItem{position:relative}
+.trShownTag{display:none;position:absolute;right:3px;top:3px;padding:1px 6px;border-radius:999px;background:var(--accent-fill);color:#fff;font-size:11px;font-weight:var(--w-black);line-height:1.3}
+.trItem.shown{outline:3px solid var(--pin-gold-edge);outline-offset:-1px}
+.trItem.shown .trShownTag{display:block}
 /* しばりモード（d509・48_shibari.js）。色は トークンだけ */
 .sbWin .sbLead{margin:0 0 var(--sp-2);text-align:center;font-weight:var(--w-bold);font-size:var(--t-2)}
 .sbCont{margin:0 0 var(--sp-2);text-align:center;font-size:var(--t-2);font-weight:var(--w-black);color:var(--accent-text)}
@@ -3908,7 +3918,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-19-d638',
+    version: '2026-12-19-d639',
     att: null
   };
 })();
@@ -5222,6 +5232,9 @@ Game.i18n.add('ja', {
   'tp.shelfLead':'鳥さんに ぜんぶ 会えると もらえる 記念の かざりだよ。\n一度 もらったら、ずっと もてるよ。',
   'tp.left':'あと {n}羽',
   'tp.got':'もらった',
+  'tp.place':'ホームに かざる',
+  'tp.placed':'かざり中',
+  'tp.placedMsg':'ホームの ケースに かざったよ',
   'tp.hint':'あと {n}羽に 会えると もらえるよ。',
   'tp.toShelf':'たなを 見る',
   'tp.many':'{n}こ もらったよ！',
@@ -21439,12 +21452,18 @@ Game.homeCase = (function(){
     var win = document.querySelector('#intro .hmWin'); if(!win) return;
     var intro = document.getElementById('intro'), seen = !!(intro && !intro.hidden && intro.getClientRects().length) && !document.querySelector('.uiWrap') && !(Game.shoot && Game.shoot.current && Game.shoot.current());   /* ホームが 見えていて、ほかの 窓が ない ときだけ（遊んでいる 途中・撮影の 途中には 出さない） */
     if(!has() && earned() && !asking && seen){ asking = true; try{ store.set(KEY, Date.now()); }catch(e){} try{ if(typeof sfxCheer === 'function') sfxCheer(); }catch(eS){} card(true); return; }
-    if(!has()){ if(btn){ btn.remove(); btn = null; } return; }
+    var tid = Game.trophy ? Game.trophy.shown() : (has() ? 'mamori' : '');   /* d639: ホームに かざる トロフィー（えらんだ もの／いちばん 最近 もらった もの）。もらった 印（has）に たよらず、ずかんから 数えなおして 出す */
+    if(!tid){ if(btn){ btn.remove(); btn = null; } return; }
     if(!btn){
-      btn = el('button', 'hmCase'); btn.type = 'button'; btn.setAttribute('aria-label', Game.t('tp.home'));
+      btn = el('button', 'hmCase'); btn.type = 'button';
       btn.appendChild(caseImg('hmCaseImg')); var sp = el('i', 'hmCaseSpk'); sp.setAttribute('aria-hidden', 'true'); btn.appendChild(sp);
       btn.addEventListener('click', function(e){ e.stopPropagation(); if(Game.trophy) Game.trophy.openShelf(); else card(false); });   /* d584: ケースを タップ → トロフィーの たな（94_trophy.js） */
       var tiles = document.getElementById('introTiles'); if(tiles) tiles.insertBefore(btn, tiles.firstChild); else win.appendChild(btn);   /* d592（本人の決め）: 鳥さんより 奥に 置く（先に 並べると 後ろに 描かれる） */
+    }
+    if(btn.dataset.tid !== tid){
+      btn.dataset.tid = tid; var egg = tid !== 'mamori', im = btn.querySelector('.hmCaseImg');
+      btn.classList.toggle('egg', egg); if(im) im.style.backgroundImage = egg ? 'var(--tr-' + tid + ')' : '';
+      btn.setAttribute('aria-label', Game.t(egg ? 'tp.n.' + tid : 'tp.home'));
     }
   }
   return {paint:paint, earned:earned, has:has, list:list, card:card};
@@ -21524,6 +21543,17 @@ Game.trophy = (function(){
   function saved(){ try{ var s = store.get(KEY, {}); return (s && typeof s === 'object') ? s : {}; }catch(e){ return {}; } }
   function has(id){ return !!saved()[id]; }
   function hasArt(id){ return IDS.indexOf(id) > 0; }   /* 地図の 印に する 絵が ある 地域（金の 巣は 地図に 出ない） */
+  /* ホームの ケースに かざる（d639・本人の決め）: 持っている トロフィーの うち 1つを えらぶ。保存は store の 'homeTrophy'。えらんで いない ときは いちばん 最近 もらった もの。持っている かどうかは ずかんから 数えなおす（もらった 印が 消えても ケースが 空に ならない） */
+  var HKEY = 'homeTrophy';
+  function owns(id){ var hc = Game.homeCase; if(id === 'mamori') return !!(hc && (hc.has() || hc.earned())); return has(id) || earned(id); }
+  function stamp(id){ try{ if(id === 'mamori') return +store.get('endgTrophy', 0) || 0; }catch(e){} return +saved()[id] || 0; }
+  function shown(){
+    var all = IDS.concat(['mamori']).filter(owns), pick = ''; try{ pick = store.get(HKEY, '') || ''; }catch(e){}
+    if(pick && all.indexOf(pick) >= 0) return pick;
+    all.sort(function(a,b){ return stamp(b) - stamp(a); }); return all[0] || '';
+  }
+  function place(id){ try{ store.set(HKEY, id); }catch(e){} try{ if(Game.homeCase) Game.homeCase.paint(); }catch(e2){}
+    [].forEach.call(document.querySelectorAll('.trItem'), function(b){ b.classList.toggle('shown', b.dataset.tr === id); }); }
   function art(id, cls){ var i = el('span', 'trArt ' + (cls || '') + ' tr-' + id); i.setAttribute('aria-hidden', 'true'); return i; }
 
   /* 窓: ひとつの トロフィーの くわしい 説明（もらって いない ものも 見られる） */
@@ -21535,7 +21565,9 @@ Game.trophy = (function(){
     body.appendChild(el('p', 'tpName', Game.t(mam ? 'tp.name' : 'tp.n.' + id)));
     body.appendChild(el('p', 'tpText', own ? (mam ? Game.t('tp.body', {n:Game.homeCase.list().length}) : Game.t('tp.t.' + id)) : Game.t('tp.hint', {n:left})));
     if(own && !mam && left > 0) body.appendChild(el('p', 'trNote', Game.t('tp.left', {n:left})));   /* 鳥さんが ふえて あと◯羽。トロフィーは そのまま もっている */
-    Game.ui.open({title:Game.t('tp.shelf'), content:body, cls:'tpWin trDetailWin', actions:[{label:Game.t('ui.close'), kind:'primary'}]});
+    var acts = [{label:Game.t('ui.close'), kind:own ? 'ghost' : 'primary'}];
+    if(own){ if(shown() === id){ body.appendChild(el('p', 'trNote', Game.t('tp.placed'))); acts = [{label:Game.t('ui.close'), kind:'primary'}]; } else acts.unshift({label:Game.t('tp.place'), kind:'primary', run:function(){ place(id); try{ toast(Game.t('tp.placedMsg')); }catch(eT){} }}); }
+    Game.ui.open({title:Game.t('tp.shelf'), content:body, cls:'tpWin trDetailWin', actions:acts});
   }
 
   /* 窓: トロフィーの たな */
@@ -21545,7 +21577,7 @@ Game.trophy = (function(){
       var mam = (id === 'mamori'), hc = Game.homeCase, own, left;
       if(mam){ own = !!(hc && (hc.has() || hc.earned())); left = hc ? hc.list().filter(function(b){ return !hasBird(b.id); }).length : 0; }
       else { own = has(id) || earned(id); left = progress(id).left; }
-      var b = el('button', 'trItem' + (own ? '' : ' off')); b.type = 'button'; b.dataset.tr = id; b.dataset.own = own ? '1' : '0';
+      var b = el('button', 'trItem' + (own ? '' : ' off')); b.type = 'button'; b.dataset.tr = id; b.dataset.own = own ? '1' : '0'; if(own && shown() === id) b.classList.add('shown'); b.appendChild(el('span', 'trShownTag', Game.t('tp.placed')));
       var sp = mam ? el('span', 'trArt trMamori') : art(id); if(mam) sp.setAttribute('aria-hidden', 'true'); b.appendChild(sp);
       b.appendChild(el('span', 'trNm', Game.t('tp.s.' + id)));
       b.appendChild(el('span', 'trLeft' + ((own && left === 0) ? ' ok' : ''), own ? (left > 0 ? Game.t('tp.left', {n:left}) : Game.t('tp.got')) : Game.t('tp.left', {n:left})));
@@ -21582,7 +21614,7 @@ Game.trophy = (function(){
     try{ if(typeof sfxCheer === 'function') sfxCheer(); }catch(eS){}
     announce(fresh);
   }
-  return {check:check, openShelf:openShelf, progress:progress, earned:earned, has:has, hasArt:hasArt, members:members, ids:IDS, key:KEY};
+  return {owns:owns, shown:shown, place:place, check:check, openShelf:openShelf, progress:progress, earned:earned, has:has, hasArt:hasArt, members:members, ids:IDS, key:KEY};
 })();
 
 /*@file src/js/95_validate.js*/

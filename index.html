@@ -3819,6 +3819,13 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 @keyframes goalCeOut{from{opacity:1}to{opacity:0}}
 @media (prefers-reduced-motion:reduce){.goalCe,.goalCe.out{animation-duration:.01s}}
 .goalCe.calm,.goalCe.calm.out{animation-duration:.01s}
+/* d636: web版だけ。スマホを 横向きに すると 画面が 低すぎて 右の ボタンが 見えなくなる → 「たてに してね」の 札を 重ねる（アプリは たて固定。パソコンは pointer:fine なので 出ない） */
+.rotHint{display:none}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  .rotHint{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:var(--paper);color:var(--ink);font-weight:800;font-size:18px;line-height:1.5}
+  .rotHint i{font-style:normal;font-size:44px;line-height:1}
+  .rotHint small{font-size:13px;font-weight:700;opacity:.75}
+}
 </style>
 </head>
 <body>
@@ -3893,7 +3900,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-19-d635',
+    version: '2026-12-19-d636',
     att: null
   };
 })();
@@ -4043,7 +4050,9 @@ Game.i18n.add('ja', {
   'pw.idNote':'購入は、ログインしている Apple ID のものです。',
   'pw.pending':'承認を まっています。おうちの 人の 承認などが 済むと、自動で ひらきます。このまま あそんでいて いいよ。（ひらかないときは「購入を復元」を 押してね）',
   'pw.restore':'購入を復元',
-  'pw.web.note':'ウェブ版は ここまで。つづきは iPhone の アプリ版で あそべるよ。',
+  'pw.web.note':'ウェブ版は ここまで。つづきは iPhone・iPad の アプリ版で あそべるよ（Android・パソコン向けは まだ ないよ）。4×4 の フリーは、このまま ずっと あそべるよ。',
+  'pw.web.title':'アプリ版の ご案内',
+  'free.size.trialEnd':'お試しは おわったよ',
   'pw.web.store':'App Store で 見る',
   'pw.web.show':'アプリ版の ご案内',
   'pw.web.home':'iPhoneアプリ版も あります',
@@ -7859,7 +7868,7 @@ function bgmfKey(){
 /* 音量が きかない 端末での 段階: スライダー 20 以上＝ふつう・10〜19＝−6dB・1〜9＝−12dB（0 は 止める） */
 function bgmfLevel(){ var s = +AU.vol || 0; return s >= 20 ? 0 : (s >= 10 ? 1 : 2); }
 function bgmfNative(){ return !!(window.Game && Game.platform && Game.platform.kind && Game.platform.kind !== 'web'); }
-function bgmfWanted(){ return !!AU.on && (+AU.vol || 0) > 0 && bgmfActive() && !(document.hidden && bgmfNative()); }
+function bgmfWanted(){ return !!AU.on && (+AU.vol || 0) > 0 && bgmfActive() && !document.hidden; }
 function bgmfUrl(key, lvl){ return BGMF.base + key + BGMF.suf[lvl | 0] + '.mp4'; }
 function bgmfVolume(){
   if(!BGMF.a || BGMF.vols !== true) return;
@@ -16758,7 +16767,7 @@ Game.paywall = (function(){
       if(owned) actions = [];   /* d505: 購入ずみなら「ひらく ¥…」を 出さない */
       if(o.trial) actions.push({label:Game.t('pw.trialBtn'), kind:'ghost', value:'trial'});   /* d220: 買う前に 5×5 を 少し あそべる */
       actions.push({label:Game.t(owned ? 'pw.close' : (reason === 'trial' ? 'pw.endHere' : (reason === 'shop5' ? 'pw.keep4' : 'pw.later'))), kind:'ghost', value:'later'});
-      dlg = Game.ui.open({title:Game.t('pw.title'), content:box, cls:'uiPaywall' + (reason === 'shop5' ? ' pwSoft' : ''), closeTop:true, actions:actions, onClose:function(v){
+      dlg = Game.ui.open({title:Game.t(window.__WEB ? 'pw.web.title' : 'pw.title'), content:box, cls:'uiPaywall' + (reason === 'shop5' ? ' pwSoft' : ''), closeTop:true, actions:actions, onClose:function(v){
         onEnt = null;
         if(v === 'all'){ setTimeout(function(){ open({reason:reason, product:'all'}).then(res); }, 30); return; }
         res(v === 'bought' ? 'bought' : (v === 'trial' ? 'trial' : 'later')); }});
@@ -18671,7 +18680,8 @@ Game.modes.free = function(ctx, shopVariant){
     var box = mk('div','uiMsg');
     function mini(n){ var bd = mk('span','stBoard n' + n); bd.setAttribute('aria-hidden','true'); for(var i = 0; i < n*n; i++){ bd.appendChild(mk('span','stCell' + ((i*7 + n) % 5 === 0 ? ' a' : (i*5 + n) % 7 === 0 ? ' b' : (i*3 + n) % 11 === 0 ? ' c' : ''))); } return bd; }
     function sub(n){   /* カードの 下の 小さい 札: お試し・つづき */
-      var q = sizeSave(n); if(q) return mk('span','stCont', Game.t('free.size.cont', {n:fmt(q.moves)}));
+      var q = sizeSave(n); if(q && n === 5 && !Game.entitlements.has('all') && trialDone(q)) return mk('span','stSub', Game.t('free.size.trialEnd'));
+      if(q) return mk('span','stCont', Game.t('free.size.cont', {n:fmt(q.moves)}));
       if(n === 5 && !Game.entitlements.has('all')) return mk('span','stSub', Game.t('free.size.trial'));
       return null;
     }
@@ -20928,6 +20938,7 @@ Game.update = (function(){
     Game.ui.open({title:'このゲームについて', content:box, actions:[{label:'とじる', kind:'primary', run:function(){}}]});
   });
   if(window.__WEB){ var ab = document.createElement('button'); ab.type = 'button'; ab.id = 'introApp'; ab.className = 'introApp'; ab.textContent = Game.t('pw.web.home'); ab.addEventListener('click', function(){ Game.platform.openUrl(Game.config.appStoreUrl); }); $('introFoot').appendChild(ab); }   /* d611（本人の指摘）: Safari の 上の 帯の かわりに ホームに 1行（web版だけ・遊びの画面の 高さを けずらない） */
+  if(window.__WEB){ var rh = document.createElement('div'); rh.className = 'rotHint'; rh.setAttribute('role','status'); rh.innerHTML = '<i aria-hidden="true">📱</i><span>スマホを たてに してね</span><small>よこ向きだと ボタンが 見えなくなるよ</small>'; document.body.appendChild(rh); }   /* d636: web版・スマホ横向き対策（99_rotate.css） */
   $('introHowto').addEventListener('click', function(){ Game.howto.open({}); });
   Game.art.mount(document); Game.text.mount(document);   /* HTML の、絵の場所（data-art）と、文章（data-jp）を、そろえる */
   function openDiner(){

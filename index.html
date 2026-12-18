@@ -3,6 +3,7 @@
 <head><script>window.__RELEASE=true;window.__WEB=true;</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
 <title>文鳥ダイナー</title>
 <meta name="description" content="お客さんの「となり」に、ほしい料理をくっつけて出す、あたたかい合体パズル。">
 <meta property="og:url" content="https://bunchou-diner.github.io/play/"><meta property="og:image" content="https://bunchou-diner.github.io/play/og.jpg?v=20261215"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="文鳥ダイナー"><meta property="og:description" content="お客さんの「となり」に、ほしい料理をくっつけて出す、あたたかい合体パズル。"><meta property="og:type" content="website">
@@ -158,6 +159,7 @@ details summary{cursor:pointer;font-weight:700;font-size:calc(13px*var(--fs,1))}
   --z-mat:0; --z-look:1; --z-prop:2; --z-tile:3; --z-fence:5; --z-bubble:6; --z-held:7; --z-boardfx:8; --z-photo-fly:70;   /* d560: 盤面の 演出の 層（火花・浮かぶ 文字）は いちばん 上（料理に かくれない） */
   /* 画面ぜんたいの層（盤面の外・fixed）。窓・おおいは sheet、飛ぶ演出は fx、旗・パートナーの吹き出しは flag、コインは fly */
   --mh-a:#d2443a; --mh-b:#b02d26; --mh-ink:#ffffff; --mh-edge:#f6cf5a; --mh-shadow:rgba(120,30,20,.35); --mh-glow:rgba(240,110,40,.42); --mh-glow2:rgba(255,170,60,.7);   /* d577: ぺこぺこ だいしゅうごうの 帯（白い文字は 全体で 4.5:1 以上） */
+  --ce-gg-edge:#7fb862;   /* d635: 営業達成の 中央の 札の、ぐんぐんの実の 帯の ふち */
   --z-sheet:40; --z-flag:55; --z-fx:60; --z-fly:9999;
 
  
@@ -3802,6 +3804,21 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 .mhBand{position:absolute;left:50%;padding:var(--sp-3) var(--sp-3) var(--sp-3);box-sizing:border-box;text-align:center;border-radius:18px;background:linear-gradient(180deg,var(--mh-a),var(--mh-b));color:var(--mh-ink);border:3px solid var(--mh-edge);box-shadow:0 6px 0 var(--mh-shadow),0 0 26px var(--mh-glow2);font-weight:var(--w-black);opacity:0}
 .mhBand .mhT{display:block;font-size:calc(23px*var(--fs,1));letter-spacing:.06em;line-height:1.2}
 .mhBand .mhS{display:block;margin-top:4px;font-size:var(--t-3);font-weight:var(--w-bold);letter-spacing:.04em}
+/* d635: 営業達成の 中央の 札（49_mode_free.js の ceShow）。盤面・お客さんの 上の 層（fx＝窓より 上。演出中は 入力ロック）。押せない（下の 操作を じゃましない） */
+.goalCe{position:fixed;inset:0;z-index:var(--z-fx);display:flex;align-items:center;justify-content:center;background:rgba(40,25,10,.18);pointer-events:none;animation:goalCeIn .45s cubic-bezier(.2,1.4,.4,1) both}
+.goalCe.out{animation:goalCeOut .26s ease-in both}
+.goalCeCard{width:min(300px,calc(100vw - 40px));padding:22px 16px 18px;border-radius:22px;background:#fffdf8;border:4px solid var(--pin-gold-edge);box-shadow:0 0 0 3px var(--pin-gold-bg),0 10px 30px rgba(60,35,10,.45);text-align:center;color:#3b2a1d}
+.goalCeTop{font-size:15px;font-weight:800;color:#8a5c08}
+.goalCeBig{font-size:34px;font-weight:900;line-height:1.15;margin:4px 0 6px;color:#b8321f;text-shadow:0 2px 0 #fff3c4}
+.goalCeN{font-size:18px;font-weight:800;margin-bottom:12px}
+.goalCeN b{font-size:30px;font-weight:900}
+.goalCeGg{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;border-radius:14px;background:#eaf6df;border:2px solid var(--ce-gg-edge);font-size:15px;font-weight:800;color:#2a5219}
+.goalCeGg i{font-style:normal;font-size:26px}
+.goalCeHint{margin-top:10px;font-size:12px;color:#6f5b49;font-weight:700}
+@keyframes goalCeIn{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:none}}
+@keyframes goalCeOut{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.goalCe,.goalCe.out{animation-duration:.01s}}
+.goalCe.calm,.goalCe.calm.out{animation-duration:.01s}
 </style>
 </head>
 <body>
@@ -3876,7 +3893,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-18-d634',
+    version: '2026-12-19-d635',
     att: null
   };
 })();
@@ -11857,7 +11874,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       rescues:function(){ var P = Game.partner, kinds = []; if(P){ [P.get()].concat(P.party ? P.party() : []).forEach(function(id){ var kd = id && (!P.allowed || P.allowed(id)) && P.kind(id); if(kd && kinds.indexOf(kd) < 0) kinds.push(kd); }); } return rescueList(S,{kinds:kinds, histLen:hist.length}); },   /* 助け探し（d286） */
       hint:function(t){ hint(t); }, FX:null, later:function(f,ms){ return later(f,ms); }, announce:announce, stop:function(){ stop(); }, back:function(){ back(); }, store:store, calm:calm,
       N:function(){ return N; }, board:function(){ return board; }, resultEl:function(){ return resultEl; }, setOver:function(v){ setOver(v); }, isOver:function(){ return over; },
-      matches:function(){ return matches(S); }, doServe:function(id){ doServe(id); }, finale:function(ms){ return goalFinale(ms); },
+      matches:function(){ return matches(S); }, doServe:function(id){ doServe(id); }, finale:function(ms){ return goalFinale(ms); }, goneFx:function(list){ return goneFx(list); },
       closeSkip:function(){ if(finSkip){ var f = finSkip; finSkip = null; f(); } },
       closeFinale:function(ms){ var r = goalFinale(ms,{rate:.5,key:'cf'}); if(r){ FX.lockInput(r + 300); FX.say(Game.t('close.say'), 2600); } return r; },   /* おみせを たたむ（d343）: 盤面の 料理が 半分の お値段で 売上に。かかる ミリ秒（0＝料理が ない） */
       closePhoto:function(){ try{ var c = S.cust.filter(function(q){ return !q.boss && !q.done && q.sp && Game.birdById && Game.birdById(q.sp) && Game.zukan && !Game.zukan.hasBird(q.sp); })[0]; if(!c) return false; snapAuto({x:c.x, y:c.y, sp:c.sp, bird:c.bird, snap:{bk:c.sp, shutter:0, par:0}}); return true; }catch(e){ return false; } },   /* 閉店フォト: 席に、まだ ずかんに いない 鳥さんが いれば 1枚。いなければ 何もしない */
@@ -13191,6 +13208,21 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
     function bossInvite(n){   /* d443（本人の決め）: 部下を 呼ぶ ときの ひとこと（ふるまう 言いかた・4とおり） */
       var bo = S.cust.filter(function(q){ return q.boss && !q.done; })[0]; if(bo) FX.sayAt(bo.x,bo.y,Game.t('esc.call.' + (1 + (((n | 0) + (S.moves | 0)) % 4))),{k:'info',ms:2000});
     }
+    /* d635（本人の指摘）: 席を あけるために 消えた 料理（ぺこぺこ大集合）が、お客さんの 下に 残って 重なって 見えた。消えた 料理の 場所に、ぽんと ちぢんで 消える 影の タイルを 出す（お客さんの 下・約0.4秒・火花と ぽんの 音）。「動きを へらす」では 何も 出さない（すぐ 消える） */
+    function goneFx(list){
+      if(calm || !list || !list.length) return; var n = 0;
+      list.forEach(function(g, i){
+        try{
+          var e = Game.play.mkTile(), face = e._face; paint(face, g.v, false, false, false, false, false, 0); setVars(e, g.x, g.y); e.setAttribute('aria-hidden','true'); e.style.pointerEvents = 'none'; e.style.zIndex = '0';
+          inner.insertBefore(e, inner.firstChild); n++;
+          var done = function(){ if(e.parentNode) e.remove(); };
+          if(e.animate){ var an = e.animate([{scale:'1', opacity:1},{scale:'1.1', opacity:1, offset:.22},{scale:'.35', opacity:0}], {duration:380, delay:i*70, easing:'ease-in', fill:'both'}); an.onfinish = done; an.oncancel = done; }
+          later(done, 700 + i*70);
+          later(function(){ if(!over && !dead) FX.burst(g.x, g.y, 4, 1); }, i*70);
+        }catch(eG){}
+      });
+      if(n){ try{ sfxPon(0); }catch(eP){} }
+    }
     function seatMadeFx(){ var sm = S && S.free && S.free.seatMade; if(!sm) return; delete S.free.seatMade; sm.forEach(function(g,i){ var e = tEls[g.id]; if(e){ if(calm){ dropTile(g.id); } else { e.style.transition = 'opacity .35s, scale .35s'; e.style.opacity = '0'; e.style.scale = '.6'; later(function(){ dropTile(g.id); }, 380); } } if(!calm && i === 0){ FX.burst(g.x,g.y,4,1); } }); announce(Game.t('boss.seat.made')); }   /* d567: おえらいさんの 席を 用意した */
     function showArrival(ar){ seatMadeFx();
       var LW = (calm || ar.boss) ? 0 : (function(){ var lw = byeLeft(ar.x,ar.y); return lw > 0 ? Math.round(lw) + LAND_GAP : 0; })();   /* d617（本人の指摘）: 同じ席に 帰りぎわの お客さんが いると 新しい 鳥さんは その分 待ってから 降りる → ひとこと・光・音・鳴き声も 同じだけ 待つ */ if(ar.crew){ ar.crew.forEach(function(cid,i){ later(function(){ if(over || dead || !S || cEls[cid]) return; var q = S.cust.filter(function(z){ return z.id === cid; })[0]; if(q) mkCust(q,'in'); }, 260 + i*220); }); }   /* 部下を 引きつれて 来た（d281） */
@@ -14208,7 +14240,7 @@ announce(Game.t('boss.munch.ann', {n:r.gobble.tiles.length})); }
     wrap.addEventListener('pointerleave', function(){ sx = null; });
     wrap.addEventListener('click', function(e){ if(fired && e.detail !== 0 && !board.contains(e.target)){ e.stopPropagation(); e.preventDefault(); } }, true);   /* 盤面の外から、はじめた、スワイプの、あとの、クリックは、とりけす（ボタンが、押されない） */
     pauseWorld(); bigPanel(true);
-    cleanups.push(function(){ dead = true; [].slice.call(document.querySelectorAll('.dnSaleFly, .dnCoin')).forEach(function(n){ n.remove(); }); });   /* 古い画面の、あとしまつ（d85）: 保存を、止める・body 直下の演出を、消す */
+    cleanups.push(function(){ dead = true; [].slice.call(document.querySelectorAll('.dnSaleFly, .dnCoin, .goalCe')).forEach(function(n){ n.remove(); }); });   /* 古い画面の、あとしまつ（d85）: 保存を、止める・body 直下の演出を、消す */
     cleanups.push(function(){ clearInterval(salesTimer); salesRolling = false; });   /* 画面を、はなれたとき・つくりなおすとき: 動いている、時計を、止める（古い状態で、保存を、上書きしない） */
     keyFn = function(e){
       if(!mine() || e.ctrlKey || e.metaKey || e.altKey || Game.ui.isOpen()) return;   /* 窓（設定・確認・あそびかた）が、開いているあいだは、盤面を、うごかさない */
@@ -15167,12 +15199,12 @@ Game.zukanShapes = {
     /* d630（本人の決め #54/#55）: つかんだ 鳥さんの ルーペ。指で かくれるので、鳥さんの いつも 上に 丸い ルーペを 出す（左右・端の 逃がしは なし）。中の 鳥さんは ふだんの ごきげんの 動き（drawBird の まま）。外枠は 透明（うす白の ガラスの ふち）の ルーペ */
     function drawLoupe(ctx){
       var hd = wd.held(); if(hd < 0 || !drag || !drag.h || drag.h.type !== 'bird') return;
-      var s = wd.s, r = wd.rr[hd], LR = Math.max(34*s, r*1.7), cx = wd.x[hd], cy = wd.y[hd] - r - LR - 20*s, dsz2 = dszOf(wd.r);
+      var s = wd.s, r = wd.rr[hd], LR = Math.min(46*s, Math.max(34*s, r*1.7)), cx = wd.x[hd], cy = wd.y[hd] - r - LR - 20*s, dsz2 = dszOf(wd.r);
       ctx.save();
       ctx.shadowColor = 'rgba(70,40,15,.35)'; ctx.shadowBlur = 10*s; ctx.shadowOffsetY = 3*s; ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.arc(cx, cy, LR, 0, 6.3); ctx.fill(); ctx.shadowColor = 'transparent';
       ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, LR - 1, 0, 6.3); ctx.clip();
       ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.fillRect(cx - LR, cy - LR, LR*2, LR*2);   /* 中の 背景は クリア（白っぽい） */
-      var k = (LR*1.5)/Math.max(1, r*2), cell = cellOf(hd);
+      var k = (LR*1.3)/Math.max(1, r*2), cell = cellOf(hd);   /* d635: 上限つき・中の 鳥さんは 大きさに よらず 一定（はみ出さない） */
       if(cell){ ctx.translate(cx, cy + LR*.06); ctx.scale(k, k); drawBird(ctx, hd, 0, -r*.05, 0, dsz2*(wd.rr[hd]/(wd.r*(kf0 && kf0[hd] ? kf0[hd] : 1)))); }
       ctx.restore();
       ctx.lineWidth = 3*s; ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(cx, cy, LR, 0, 6.3); ctx.stroke();   /* 外枠は 透明（ガラスの ふち） */
@@ -15664,7 +15696,7 @@ Game.profile = (function(){
     var bl = birdList(), vb = bl.filter(function(b){ return !Game.packs || Game.packs.visible(b.id); });
     function areaName(b){   /* どの エリアの 鳥さんか（世界地図・トロフィー・カードの スタンプと 同じ 分けかた・d634）。ひなは アジア */
       if(b.endangered) return Game.t('zk.map.other'); if(b.region === 'maboroshi') return Game.t('zk.map.maboroIsle'); var k = b.hina ? 'asia' : b.region;
-      var r = (Game.birdRegions && k) ? (Game.birdRegions.filter(function(q){ return q.id === k; })[0] || null) : null; return r && r.name && r.id !== 'hina' ? r.name : '';
+      var r = (Game.birdRegions && k) ? (Game.birdRegions.filter(function(q){ return q.id === k; })[0] || null) : null; return r && r.name && r.id !== 'hina' ? r.name : Game.t('zk.map.other');   /* d635: 地域が ない・地図に ない 鳥さんは、地図・トロフィーと 同じく「まもりの島」 */
     }
     /* 会えていない鳥さん: 重い「黒くする効果」を 枠ごとに かけず、あらかじめ 作った 小さな シルエット画像（13_art_sil.js）を 出す（d481・実機で 枠が 欠けたため）。画像が ない id は これまでどおり */
     function silArt(id, lock){
@@ -18301,23 +18333,34 @@ Game.modes.free = function(ctx, shopVariant){
     try{ if(Game.records && S.free.dmg === 0) Game.records.bump('clearNd',1); }catch(eRc){}   /* d287: 称号は やめて、数字の 記録に（ノーダメージで 営業達成の 回数）。d552: ノーピンチ・大そうじなし・一撃の 記録は 消した（本人の決め） */
     try{ if(Game.diner.saveSoon) Game.diner.saveSoon(); }catch(e){}   /* 記録した印（rd）を、保存に書く */
   }
+  var finaleGg = false, ceEl = null;   /* d635: 最後の おえらいさんで ぐんぐんの実を もらったか（中央の 札に 出す） */
+  function ceHide(){ if(ceEl){ var e = ceEl; ceEl = null; try{ e.remove(); }catch(x){} } }
+  /* d635（本人の決め・A案）: 営業達成を 画面の 中央に しっかり 出す（前は 下の 小さな 帯）。ぐんぐんの実を もらったときだけ 緑の 帯で 伝える。ms＝出して おく 長さ（鳥の山に 移る 前に 消える）。「動きを へらす」では ふっと 出て ふっと 消える。読み上げは announce に まかせる（aria-hidden） */
+  function ceShow(tot, ms){
+    ceHide(); var o = mk('div','goalCe' + (ctx.calm ? ' calm' : '')); o.setAttribute('aria-hidden','true'); var c = mk('div','goalCeCard');
+    c.appendChild(mk('div','goalCeTop','おえらいさんが ごちそうさま')); c.appendChild(mk('div','goalCeBig','営業達成！'));
+    var n = mk('div','goalCeN'); n.appendChild(mk('b',null,String(tot))); n.appendChild(document.createTextNode('羽に 出せたよ！')); c.appendChild(n);
+    if(finaleGg){ var g = mk('div','goalCeGg'); g.appendChild(mk('i',null,'🌱')); g.appendChild(document.createTextNode('ぐんぐんの実を もらったよ！')); c.appendChild(g); c.appendChild(mk('div','goalCeHint','ずかんの 鳥さんカードで つかえるよ')); }
+    o.appendChild(c); document.body.appendChild(o); ceEl = o; var me = o;
+    ctx.later(function(){ if(ceEl === me){ me.classList.add('out'); ctx.later(function(){ if(ceEl === me) ceHide(); }, 260); } }, Math.max(1200, ms));
+  }
   var finaleBoss = false;   /* d526（本人の決め）: 最後の おえらいさんを 倒した あとだけ、ひとこと → 閉店（材料が 売上に）→ 花火 → 鳥の山 の 順番。ほかの 150羽の ときは いままでどおり */
   function goalCelebrate(FX){   /* 150羽の瞬間: 拍手・紙吹雪・ファンファーレ。そのあと、記念の一枚 */
     var S = ctx.state(), tot = Game.diner.goalTotal(S); cardPending = true; lastGoalSay = Date.now();
     if(finaleBoss){ finaleBoss = false;
       try{ if(Game.pile && Game.pile.preload && Game.zukan && Game.zukan.pileData) Game.pile.preload(Game.zukan.pileData().birds.map(function(q){ return q.id; })); }catch(ePl0){}
       var fin2 = 0; try{ fin2 = ctx.finale ? ctx.finale(200) : 0; }catch(eF2){ fin2 = 0; }   /* 閉店: 材料が はじけて 売上に */
-      FX.lockInput(fin2 + 3300);
+      FX.lockInput(fin2 + 5200);
       ctx.later(function(){   /* 花火: 拍手・紙吹雪・ファンファーレ */
-        sfx('sfxFanfare'); FX.vib([30,40,30,40,90]); FX.say('🎉 営業達成！ ' + tot + '羽に 出せたよ！ 🎉', 3000); ctx.announce('営業達成です。' + tot + '羽のお客さんに、料理を出せました');
+        sfx('sfxFanfare'); FX.vib([30,40,30,40,90]); ceShow(tot, 4600); ctx.announce('営業達成です。' + tot + '羽のお客さんに、料理を出せました' + (finaleGg ? '。ぐんぐんの実を、もらいました。ずかんの鳥さんカードで、つかえます' : ''));
         celebrate(true); ctx.later(function(){ celebrate(true); sfx('sfxCheer'); }, 700); ctx.later(function(){ celebrate(true); }, 1400);
         (S.cust || []).forEach(function(c,i){ ctx.later(function(){ FX.sayAt(c.x,c.y,'ぱちぱち！',{k:'yum',ms:1800}); FX.burst(c.x,c.y,10,4); }, 200 + i*180); });
       }, fin2 + 300);
-      ctx.later(function(){ var S2 = ctx.state(); if(S2 && S2.free && S2.free.gl && !ctx.isOver()) goalShow(S2); }, fin2 + 300 + 2800);   /* 花火の 余韻の あと 鳥の山 */
+      ctx.later(function(){ var S2 = ctx.state(); if(S2 && S2.free && S2.free.gl && !ctx.isOver()) goalShow(S2); }, fin2 + 300 + 4900);   /* 花火の 余韻の あと 鳥の山 */
       return;
     }
     var fin = 0; try{ fin = ctx.finale ? ctx.finale(900) : 0; }catch(eF){ fin = 0; }   /* 材料が 花火のように はじけて 売上に（d263） */
-    sfx('sfxFanfare'); FX.vib([30,40,30,40,90]); FX.lockInput(Math.max(3300, fin + 300)); FX.say('🎉 営業達成！ ' + tot + '羽に 出せたよ！ 🎉', 3200); ctx.announce('営業達成です。' + tot + '羽のお客さんに、料理を出せました');
+    sfx('sfxFanfare'); FX.vib([30,40,30,40,90]); FX.lockInput(Math.max(3300, fin + 300)); finaleGg = false; ceShow(tot, Math.max(3400, fin + 500) - 300); ctx.announce('営業達成です。' + tot + '羽のお客さんに、料理を出せました');
     celebrate(true); ctx.later(function(){ celebrate(true); sfx('sfxCheer'); }, 700); ctx.later(function(){ celebrate(true); }, 1400);
     S.cust.forEach(function(c,i){ ctx.later(function(){ FX.sayAt(c.x,c.y,'ぱちぱち！',{k:'yum',ms:1800}); FX.burst(c.x,c.y,10,4); }, 200 + i*180); });
     try{ if(Game.pile && Game.pile.preload && Game.zukan && Game.zukan.pileData) Game.pile.preload(Game.zukan.pileData().birds.map(function(b){ return b.id; })); }catch(ePl){}   /* d515: 山を 待たせない */
@@ -18390,6 +18433,7 @@ Game.modes.free = function(ctx, shopVariant){
   }
   /* d515（本人の決め）: フリーの 営業達成は、先に 鳥さんの 山が 降って、とじると 達成の 札。共有は 札の「結果を見せる」（道のりの 画像）。山の 画像は ずかんから */
   function goalShow(S){
+    ceHide();
     /* d566（㉓の1・本人の決め）: おみせの 営業達成でも、鳥さんの 山 → 達成の 札（いままでは 札だけ） */
     try{
       goalRecord(S); cardPending = true; ctx.setOver(true);
@@ -18453,7 +18497,7 @@ Game.modes.free = function(ctx, shopVariant){
     if(p.type === 'warn') return;   /* d615（本人の決め）: 予告は 出さない（急に 起こる ほうが 大集合らしい）。音・読み上げも なし */
     if(p.type === 'clear'){ ctx.announce(Game.t('mh.clear.ann')); sfx('sfxCheer'); FX.vib([10,30,10]); return; }
     if(p.type !== 'start') return;
-    if(p.cleared && p.cleared.length){ try{ p.cleared.forEach(function(q){ FX.burst(q.x,q.y,3,0); }); ctx.announce(Game.t('mh.room.ann', {n:p.cleared.length})); }catch(eMr){} }   /* d587: 場所を あけた 合図（消えた 料理の 場所に 火花） */
+    if(p.cleared && p.cleared.length){ try{ if(!ctx.goneFx) p.cleared.forEach(function(q){ FX.burst(q.x,q.y,3,0); });   /* d635: ぽんと ちぢんで 消える影は、手の 直後に 出す（下の gapThen の 前・goneFx） */ ctx.announce(Game.t('mh.room.ann', {n:p.cleared.length})); }catch(eMr){} }   /* d587: 場所を あけた 合図（消えた 料理の 場所に 火花） */
     var bb = ctx.board(), box = bb && bb.parentNode; if(!box) return; var br = box.getBoundingClientRect(), L = document.createElement('div'); L.className = 'mhLayer'; L.setAttribute('aria-hidden','true');
     var vg = document.createElement('div'); vg.className = 'mhVig'; var band = document.createElement('div'); band.className = 'mhBand'; var w = Math.min(318, (document.documentElement.clientWidth || 390) - 24);
     band.style.top = Math.min(br.top + br.height*0.78, (window.innerHeight || 800) - 90) + 'px'; band.style.width = w + 'px'; band.style.marginLeft = (-w/2) + 'px';
@@ -18742,8 +18786,7 @@ Game.modes.free = function(ctx, shopVariant){
           nxIn.textContent = ''; nxIn.className = 'nxIn';   /* d244: 左の 細い 帯でも 読めるよう、数字は「あと／3（大）／手」を たてに 積む・長い 文字は 縦書き */
           var bh = pk.hold && Game.diner.bossHud ? Game.diner.bossHud(S0) : null; paintBossHp(nextBox,bh);   /* d437: おえらいさんが いる間は、予告の 場所が 体力表示に なる */
           if(pk.hold){ nxIn.classList.add('nxTxt'); nxIn.textContent = 'おえらいさんがいる間は おやすみ'; }
-          else if(pk.inN > 0){ nxIn.appendChild(mk('i','nxA','あと')); nxIn.appendChild(mk('b','nxN',String(pk.inN))); nxIn.appendChild(mk('i','nxT','手')); }
-          else { nxIn.classList.add('nxTxt'); nxIn.textContent = 'まもなく'; }
+          else { nxIn.classList.add('nxTxt'); nxIn.textContent = 'つぎ'; }   /* d635（本人の決め）: 手数は 言わない（早まることが 多く 困惑するため）。まもなくも つぎに そろえる */
           var pi = Game.diner.bandInfo(S0); if(pi && pi.kind === 'grow' && !Game.entitlements.has('all')) pi = null; var bd0 = pi && BAND[pi.kind];   /* 増築の予告は、広げられる（ぜんぶひらいている）ときだけ */   /* 上の帯（d166 → d173）: 字と絵でも分かる（色だけに、頼らない） */
           nxPin.textContent = ''; nxPin.className = 'nxPin' + (pi ? ' nxK_' + pi.kind : '');
           nextBox.classList.toggle('nxHold', !!pk.hold);   /* d247: おえらいさんが いる間は、左の 細い帯に 長い 文字を 入れず、1行 お知らせ帯に 出す（せまい画面）。広い画面は 帯の 中に そのまま */
@@ -18751,7 +18794,7 @@ Game.modes.free = function(ctx, shopVariant){
           else if(pi){ normalPinT = bd0.ico + ' ' + bd0.txt(pi.left,pi.unit,pi.n); nxPin.appendChild(mk('span','nxPinT',(partyMsg && pi.kind === 'party') ? partyMsg : normalPinT)); if(bd0.pips && pi.total <= 8) nxPin.appendChild(countPips('nxPips', Math.max(pi.total, pi.left), Math.max(0, pi.total - pi.left))); else if(pi.kind !== 'truck'){ var bar0 = mk('span','nxBar'), fill0 = mk('i'); fill0.style.width = Math.max(0, Math.min(100, Math.round(100*pi.left/pi.total))) + '%'; bar0.appendChild(fill0); nxPin.appendChild(bar0); } }
           if(wasParty && !(pi && pi.kind === 'party') && !pk.hold && !S0.dayDone){ try{ ctx.announce('満員御礼タイムは、おしまいです'); }catch(eEnd){} } wasParty = !!(pi && pi.kind === 'party'); if(!wasParty){ partyMsg = ''; }
           nextBox.classList.toggle('nxHasPin', !!pi); nextBox.classList.toggle('nxTruck', !!pi && pi.kind === 'truck'); nextBox.classList.toggle('nxParty', !!pi && pi.kind === 'party');
-          nextBox.setAttribute('aria-label', (pi ? bd0.aria(pi.left,pi.unit,pi.n) : '') + 'つぎの お客さんの注文。' + (tagNm ? tagNm + 'さん。' : '') + (pk.hold ? (bh ? bossHpText(bh) : '') + 'おえらいさんがいる間は、ほかのお客さんは来ません' : (pk.inN > 0 ? 'あと' + pk.inN + '手で来ます' : 'まもなく来ます')));
+          nextBox.setAttribute('aria-label', (pi ? bd0.aria(pi.left,pi.unit,pi.n) : '') + 'つぎの お客さんの注文。' + (tagNm ? tagNm + 'さん。' : '') + (pk.hold ? (bh ? bossHpText(bh) : '') + 'おえらいさんがいる間は、ほかのお客さんは来ません' : 'つぎに来ます'));
         }
         if(bar){
           var ns0 = !!(S0.free.sb && S0.free.sb.noshop), cov = bar.querySelector('.sbCover');
@@ -18822,6 +18865,7 @@ Game.modes.free = function(ctx, shopVariant){
       if(growCheck(FX)) return;
       filmCheck(null);
       if(r.arrived && r.arrived.boss) gapThen(function(){ bossCome(FX); });
+      if(r.mh && r.mh.type === 'start' && r.mh.cleared && ctx.goneFx) ctx.goneFx(r.mh.cleared);   /* d635: 消えた 料理の 影を すぐ（お客さんの 下に 残って 見えないように） */
       if(r.mh && r.mh.type !== 'wait') gapThen(function(){ mhFx(r.mh,FX); });
       var pn = !!r.pinch; if(pn){ var pp = r.pinch; if(pp.type === 'truckWarn' || pp.type === 'partyStart') gapThen(function(){ pinchFx(pp,FX); }); else pinchFx(pp,FX); }   /* イベントの始まりの合図は、「◯羽に 出せた！」の、あと（d177） */
       if(r.freeMiss){ penaltyFx(FX,r); return; }
@@ -18832,6 +18876,7 @@ Game.modes.free = function(ctx, shopVariant){
       watch(FX,mile);
     },
     afterServe:function(out,FX){
+      if(out && out.mh && out.mh.type === 'start' && out.mh.cleared && ctx.goneFx) ctx.goneFx(out.mh.cleared);
       if(out && out.mh) gapThen(function(){ mhFx(out.mh,FX); });
       trialCheck(); var mile = takeMile();
       var srv = out.filter ? out.filter(function(o){ return o.left; })[0] : null; filmCheck(srv ? {x:srv.x, y:srv.y} : null);   /* おやつが増えたら、そのお客さんの席から、写真ボタンへ（d177） */
@@ -18843,7 +18888,7 @@ Game.modes.free = function(ctx, shopVariant){
         ctx.announce(pg.k === 'item' ? Game.t('pd.gift.itemSay', {name:pgi}) : Game.t('pd.gift.sweepSay'));
       }
       var gFinal = !!(out.bossClear && out.goalEv && out.goalEv.some(function(e){ return e.goal; }));   /* d526: 最後の おえらいさん */
-      if(out.bossClear && gFinal){ var bgF = out.bossClear; FX.lockInput(3200); if(srv){ FX.sayAt(srv.x,srv.y,Game.t('goal.fin.boss.say'),{k:'yum',ms:2700}); if(!ctx.calm){ FX.ring(srv.x,srv.y); FX.burst(srv.x,srv.y,8,3); } } ctx.announce(Game.t('goal.fin.boss.a11y')); }   /* ひとこと（案A 控えめ）。花火と ファンファーレは あとで（閉店の あと） */
+      if(out.bossClear && gFinal){ var bgF = out.bossClear; finaleGg = !!bgF.gungun; FX.lockInput(3200); if(srv){ FX.sayAt(srv.x,srv.y,Game.t('goal.fin.boss.say'),{k:'yum',ms:2700}); if(!ctx.calm){ FX.ring(srv.x,srv.y); FX.burst(srv.x,srv.y,8,3); } } ctx.announce(Game.t('goal.fin.boss.a11y')); }   /* ひとこと（案A 控えめ）。花火と ファンファーレは あとで（閉店の あと） */
       else if(out.bossClear){ var bg = out.bossClear; sfx('sfxFanfare'); FX.vib([20,40,20,40,60]); celebrate(true); ctx.announce('おえらいさんに、出せました。おさいふと、おやつと、前菜と、そうじゲージが、もらえました'); }
       if(out.arrived && out.arrived.boss) gapThen(function(){ bossCome(FX); });
       if(out.goalEv && out.goalEv.length){ var gv = out.goalEv; if(out.bossClear) ctx.later(function(){ finaleBoss = gFinal; goalEvFx(gv,FX); }, gFinal ? 3000 : 1800); else if(goalEvFx(gv,FX)) return; }

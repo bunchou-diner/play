@@ -1686,7 +1686,7 @@ body{background:radial-gradient(130% 55% at 50% 0%,var(--sheen),transparent 62%)
 .dnBossHp .bhFood .art,.dnBossHp .bhFood .art img,.dnBossHp .bhFood .art svg{width:100%;height:100%}
 /* d644: おえらいさんの 顔（王冠つき）。大攻撃が 近い（あと1手）ときは 怒り顔（まゆ＋赤み＋ぷるぷる） */
 .dnBossHp .bhFace{position:absolute;left:-4px;top:calc(50% - 25px);width:50px;height:50px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 50% 38%,#fffdf3,#f6e1b0);border:3px solid var(--bh-edge);box-shadow:0 1px 0 rgba(60,30,10,.25);z-index:2;font-size:34px}
-.dnBossHp .bhFaceArt{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:block}
+.dnBossHp .bhFaceArt{position:absolute;inset:0;border-radius:50%;overflow:visible;display:block}   /* d651: 冠羽が 丸で 切れないように */
 .dnBossHp .bhFaceArt .art,.dnBossHp .bhFaceArt .art img,.dnBossHp .bhFaceArt .art svg{display:block;width:100%;height:100%;object-fit:contain}
 .dnBossHp .bhCrown{position:absolute;right:-9px;top:-12px;width:22px;height:22px;font-size:20px;transform:rotate(18deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .dnBossHp .bhCrown img,.dnBossHp .bhCrown svg{width:100%;height:100%}
@@ -3933,7 +3933,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-20-d651',
+    version: '2026-12-20-d654',
     att: null
   };
 })();
@@ -4189,7 +4189,8 @@ Game.i18n.add('ja', {
   'pile.chip.star':'★5の 鳥さん {n}羽',
   'pile.chip.region':'集めた 地域 {n}',
   'pile.chip.prism':'プリズム {n}羽',
-  'pile.foot':'文鳥ダイナー　#文鳥ダイナー',
+  'pile.foot':'文鳥ダイナー',
+  'pile.tag':'#文鳥ダイナー',
   'pile.shareText':'鳥さん {n}羽の 山が できたよ #文鳥ダイナー',
   'pile.clear.sign':'営業達成！',
   'pile.clear.line':'今回 {n}羽の 鳥さんが 撮れたよ',
@@ -10699,10 +10700,10 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
     c.req[gi] = go*2; delete c.alt; c.mhUp = {i:gi, o:go, to:go*2}; return {from:go, to:go*2};
   }
   function mhUnlock(S){ var got = []; if(sbNoShop(S) || !Game.peddler || !S.free.shelf) return got; for(var i = 0; i < 6 && Game.peddler.lockedList(S).length; i++){ var it = Game.peddler.unlock(S,0); if(!it) break; got.push(it); } return got; }
-  function mhMakeRoom(S,k){   /* いちばん 小さい 数字の 料理から 1つずつ k個 消す（壁・幻の食材・万能食材は のこす）。同じ 数字は 盤面の 並びの 先から */
+  function mhMakeRoom(S,k,keep){   /* いちばん 小さい 数字の 料理から 1つずつ k個 消す（壁・幻の食材・万能食材は のこす）。同じ 数字は 盤面の 並びの 先から。d652: keep＝この手で 出せる 料理は 消さない */
     var gone = [];
     for(var i = 0; i < k; i++){
-      var best = null; S.grid.forEach(function(t){ if(t.wall || t.w || isRare(t.v)) return; if(!best || t.v < best.v) best = t; });
+      var best = null; S.grid.forEach(function(t){ if(t.wall || t.w || isRare(t.v) || (keep && keep[t.id])) return; if(!best || t.v < best.v) best = t; });
       if(!best) break; var id = best.id; S.grid = S.grid.filter(function(t){ return t.id !== id; }); gone.push({x:best.x, y:best.y, v:best.v});
     }
     return gone;
@@ -10715,10 +10716,11 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       if(h.warnNew){ delete h.warnNew; r.mh = {type:'warn', left:HOUSE.warn}; return; }
       if(m < h.at || ctrLive(S)){ r.mh = {type:'wait', left:Math.max(1, h.at - m)}; return; }   /* d595: カウンター席の 列が いる あいだは はじめずに 待つ */
       var hard = mhHard(S), room = hard ? HOUSE.roomHard : HOUSE.room, exist = S.cust.filter(function(c){ return !c.done && !c.boss; }).length, want = Math.max(HOUSE.extra[S.n === 4 ? 4 : 5], capOf(S) + 1 - exist), cleared = [];   /* d587（本人の決め）: ふだんの 上限（capOf）+1人まで 押しこむ（ハード系も 同じ） */
-      if(cellsFree(S).length < want + room) cleared = mhMakeRoom(S, want + room - cellsFree(S).length);   /* d587（本人の決め）: 空きが たりないときは いちばん 小さい 数字を 消して 場所を あけ、取りやめに せず 必ず はじめる */
+      var ready = {}, readyT = {}; try{ matches(S).forEach(function(mm){ ready[mm.cust] = 1; (mm.tiles || [mm.tile]).forEach(function(id){ readyT[id] = 1; }); }); }catch(eRd){}   /* d652（本人の指摘）: この手の スワイプで「出せる 形」に なった お客さんは 注文を 重くしない・その 料理も 消さない（このあとの 提供で 出せる。大集合は つぎの 手から 本番） */
+      if(cellsFree(S).length < want + room) cleared = mhMakeRoom(S, want + room - cellsFree(S).length, readyT);   /* d587（本人の決め）: 空きが たりないときは いちばん 小さい 数字を 消して 場所を あけ、取りやめに せず 必ず はじめる */
       var seats = Math.max(0, Math.min(want, cellsFree(S).length - room));
       if(seats <= 0){ h.st = 0; h.c = h.cBack | 0; h.cool = m + 6; r.mh = {type:'cancel'}; return; }
-      var up = [], ids = []; S.cust.forEach(function(c){ if(c.done || c.boss) return; ids.push(c.id); var u = mhToughen(S,c); if(u) up.push({id:c.id, x:c.x, y:c.y}); });
+      var up = [], ids = []; S.cust.forEach(function(c){ if(c.done || c.boss) return; ids.push(c.id); var u = ready[c.id] ? null : mhToughen(S,c); if(u) up.push({id:c.id, x:c.x, y:c.y}); });
       var added = []; MHF = true; MHF_EX = Math.max(seats, S.cust.length + seats - capOf(S));
       try{ for(var i = 0; i < seats; i++){ var nc = arrive0(S); if(!nc) break; mhToughen(S,nc); ids.push(nc.id); added.push(nc); } }finally{ MHF = false; MHF_EX = 0; }
       if(!added.length){ up.forEach(function(u){ var q = S.cust.filter(function(z){ return z.id === u.id; })[0]; if(q && q.mhUp){ q.req[q.mhUp.i] = q.mhUp.o; delete q.mhUp; } }); h.c = h.cBack | 0; h.st = 0; h.cool = m + 6; r.mh = {type:'cancel'}; return; }   /* 0人なら とりやめ（元に もどす・罰なし） */
@@ -10912,6 +10914,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       var oz = {a:A.id, b:B.id, x:B.x, y:B.y, v:A.v*2, id:nid, bn:0, pl:(A.pl ? 1 : 0) + (B.pl ? 1 : 0), z:1}; if(gz) oz.gd = 1; if(kz) oz.kg = 1; outM.push(oz);
     }
   }
+  function oneStepOn(){ try{ return !!store.get('devOneStep', 0); }catch(e){ return false; } }   /* d652: 一マスモード（設定の 開発用・つぎの スワイプから 効く）。合体は 前の 材料が 動けない ときだけ・先頭の 材料から 順に 1マス */
   function slide(S,dir){
     var vec = DIRS[dir]; if(!vec) return {moved:false};
     FRESH = {};   /* d579: 新しい 手の はじまり */
@@ -10920,11 +10923,11 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
     var xs = [], ys = []; for(var ii=0;ii<N;ii++){ xs.push(ii); ys.push(ii); } if(vec[0] === 1) xs.reverse(); if(vec[1] === 1) ys.reverse();
     var g = []; for(var y=0;y<N;y++){ var gr = []; for(var gx=0;gx<N;gx++) gr.push(null); g.push(gr); }
     S.grid.forEach(function(t){ g[t.y][t.x] = (frozenAt(S,t) && t.fk !== 's') ? {wall:true, v:-1} : t; }); S.cust.forEach(function(c){ g[c.y][c.x] = {wall:true, v:-1}; });   /* 凍った 材料は 動かない壁（おえらいさんの おじゃま・d232） */ (S.tables || []).concat(S.fix || [], S.rsv || []).forEach(function(t){ g[t[1]][t[0]] = {wall:true, v:-1}; });   /* 予約席の札は、お客さんが、来るまで、障害物（材料は、入れない） */
-    var moved = false, merges = [], gain = 0, usedMats = [], paths = [];
+    var moved = false, merges = [], gain = 0, usedMats = [], paths = [], one = oneStepOn();   /* d652（本人の依頼）: 一マスモード（開発用）＝各材料が 1マスずつしか 動かない */
     ys.forEach(function(y){ xs.forEach(function(x){
       var t = g[y][x]; if(!t || t.wall) return; var px = x, py = y, hit = null;
       for(;;){ var nx = px + vec[0], ny = py + vec[1]; if(nx < 0 || nx >= N || ny < 0 || ny >= N || wallBetween(S,px,py,nx,ny)) break; var o = g[ny][nx]; if(o && o.wall) break;   /* d300: 壁（お客さん・備品・凍った材料）は 合体の 相手に ならない（おまかせ一皿が 壁と 合体して -2 の 材料が できて 保存が こわれた） */
-      if(!o){ px = nx; py = ny; if(matAt(S,px,py) >= 0 || ematAt(S,px,py) >= 0){ usedMats.push([px,py]); break; } continue; } if(((o.v === t.v && o.v < TOP) || (!!o.w !== !!t.w && !isRare(o.w ? t.v : o.v) && (o.w ? t.v : o.v) < TOP)) && o.v !== ANY_V && t.v !== ANY_V && !o.joined && !frozenAt(S,o) && !frozenAt(S,t)){ hit = o; px = nx; py = ny; } break; }
+      if(!o){ px = nx; py = ny; if(matAt(S,px,py) >= 0 || ematAt(S,px,py) >= 0){ usedMats.push([px,py]); break; } if(one) break; continue; } if(((o.v === t.v && o.v < TOP) || (!!o.w !== !!t.w && !isRare(o.w ? t.v : o.v) && (o.w ? t.v : o.v) < TOP)) && o.v !== ANY_V && t.v !== ANY_V && !o.joined && !frozenAt(S,o) && !frozenAt(S,t)){ hit = o; px = nx; py = ny; } break; }
       g[y][x] = null; if(px !== x || py !== y) paths.push([x,y,px,py]);
       if(hit){ hit.joined = true; var mvv = (t.sg || hit.sg) ? wishValue(S,px,py) : t.v*2; merges.push({a:hit, b:t, x:px, y:py, v:mvv}); gain += mvv; t.x = px; t.y = py; moved = true; }
       else { g[py][px] = t; if(px !== x || py !== y) moved = true; t.x = px; t.y = py; }
@@ -14642,6 +14645,10 @@ announce(Game.t('boss.munch.ann', {n:r.gobble.tiles.length})); }
   Game.howto = {PAGES:PAGES, open:open, sample:sample};
 })();
 
+/*@file src/js/43_appicon.js*/
+/* d652: アプリの アイコン（96px・共有の 画像の サインに つかう）。タイトルの 絵と 同じ 見た目。 */
+Game.appIcon = 'data:image/webp;base64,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';
+
 /*@file src/js/43_login.js*/
 /* =====================================================================
    ログインボーナス（d167・本人の決め）。アプリを開いて、その日はじめてホームに来たとき、短い見せ場を出す。
@@ -15482,8 +15489,11 @@ Game.zukanShapes = {
       if(!drag || (e && e.pointerId !== drag.id)) return; var d = drag; drag = null; if(d.h.type === 'bird'){ throwBird(d, up); run1(); return; } if(d.h.type === 'pull'){ wd.swPull(null); if(!d.moved) wd.swPush(); } saveToys(); wd.wake(); run1(); }
     cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
     /* 共有の 画像: **押した 瞬間の 画面を そのまま**（同じ 位置・同じ 傾き）、大きい 寸法で 描き直す。ボタン・つかむ丸・名前の札は 入れない。羽数は、数えている 途中でも 本当の 数 */
+    var SIGN_H = 32, signImg = null;   /* d652: 共有画像の サインの 板の 高さ */
+    function signIcon(){ if(!signImg && Game.appIcon){ signImg = new Image(); signImg.src = Game.appIcon; } return (signImg && signImg.complete && signImg.naturalWidth) ? signImg : null; }
+    signIcon();   /* 先に 読みこんでおく */
     function shareCanvas(){
-      var k = Math.max(1, Math.min(3, 2200/Math.max(W, H), 1080/Math.min(W, H))), c = document.createElement('canvas'), Hs = L.pile.y + L.pile.h; c.width = Math.round(W*k); c.height = Math.round(Hs*k); var x = c.getContext('2d'); x.scale(k, k);
+      var k = Math.max(1, Math.min(3, 2200/Math.max(W, H), 1080/Math.min(W, H))), c = document.createElement('canvas'), Hs = L.pile.y + L.pile.h; c.width = Math.round(W*k); c.height = Math.round((Hs + SIGN_H)*k); var x = c.getContext('2d'); x.scale(k, k);
       var gr = x.createLinearGradient(0, 0, 0, Hs); gr.addColorStop(0, '#fffdf8'); gr.addColorStop(1, '#f7e6cb'); x.fillStyle = gr; x.fillRect(0, 0, W, Hs);
       upgradeCells(tierFor(dszOf(wd.r)*k)); birds.forEach(function(b){ if(b.prism) prismOf(b.id); });
       x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
@@ -15503,7 +15513,12 @@ Game.zukanShapes = {
         if(line){ var lb = box(line); font(line); halo(line.textContent, lb.x + lb.w/2, lb.y + lb.h/2); }
         if(root.classList.contains('signed')){ var sb0 = box(sign), rr0 = sb0.h/2; x.beginPath(); x.moveTo(sb0.x + rr0, sb0.y); x.arcTo(sb0.x + sb0.w, sb0.y, sb0.x + sb0.w, sb0.y + sb0.h, rr0); x.arcTo(sb0.x + sb0.w, sb0.y + sb0.h, sb0.x, sb0.y + sb0.h, rr0); x.arcTo(sb0.x, sb0.y + sb0.h, sb0.x, sb0.y, rr0); x.arcTo(sb0.x, sb0.y, sb0.x + sb0.w, sb0.y, rr0); x.closePath(); x.fillStyle = getComputedStyle(sign).backgroundColor; x.fill(); font(sign); x.fillText(sign.textContent, sb0.x + sb0.w/2, sb0.y + sb0.h/2); }
       }
-      x.font = '800 12px sans-serif'; x.fillStyle = '#6f564a'; halo(Game.t('pile.foot'), W/2, Hs - 25); halo(Game.t('sh.road.store'), W/2, Hs - 9);   /* d608: ゲーム名の 行の 下に App Store の 1行（URL なし） */
+      /* d652（本人の決め・最高責任者の指定）: サインは「床の板」。絵の 下に 木の板を 足し、左＝アイコン＋ゲーム名・右＝小さな #タグ。App Store の 文言と URL は 入れない（案内は プロフィールの リンク）。鳥さんに かぶらない */
+      var py = Hs, pgr = x.createLinearGradient(0, py, 0, py + SIGN_H); pgr.addColorStop(0, '#a98056'); pgr.addColorStop(.55, '#9a7049'); pgr.addColorStop(1, '#8a6140'); x.fillStyle = pgr; x.fillRect(0, py, W, SIGN_H);
+      x.fillStyle = '#bd966a'; x.fillRect(0, py, W, 2); x.textBaseline = 'middle';
+      var ix = 14, isz = 22, ic = signIcon(); if(ic){ var ir = 5; x.save(); x.beginPath(); x.moveTo(ix + ir, py + 5); x.arcTo(ix + isz, py + 5, ix + isz, py + 5 + isz, ir); x.arcTo(ix + isz, py + 5 + isz, ix, py + 5 + isz, ir); x.arcTo(ix, py + 5 + isz, ix, py + 5, ir); x.arcTo(ix, py + 5, ix + isz, py + 5, ir); x.closePath(); x.clip(); x.drawImage(ic, ix, py + 5, isz, isz); x.restore(); ix += isz + 8; }
+      x.textAlign = 'left'; x.font = '900 15px sans-serif'; x.fillStyle = '#fff0d2'; x.fillText(Game.t('pile.foot'), ix, py + SIGN_H/2 + 1);
+      x.textAlign = 'right'; x.font = '700 11.5px sans-serif'; x.fillStyle = '#f6e3c0'; x.fillText(Game.t('pile.tag'), W - 22, py + SIGN_H/2 + 1);
       return c;
     }
     function shareWindow(){
@@ -21378,6 +21393,10 @@ Game.update = (function(){
   (function(){   /* d586 開発用: スキルの「あと◯手」を おさいふで 買って 短くする（1手 ¥1,000・試し）。つぎの タップから 効く */
     var sw = document.getElementById('devSkBuy'); if(!sw) return; try{ sw.checked = !!store.get('devSkBuy', 1); }catch(e){}
     sw.addEventListener('change', function(){ try{ store.set('devSkBuy', sw.checked ? 1 : 0); }catch(e){} });
+  })();
+  (function(){   /* d652 開発用: 一マスモード（材料が 1マスずつしか 動かない）。つぎの スワイプから 効く */
+    var sw = document.getElementById('devOneStep'); if(!sw) return; try{ sw.checked = !!store.get('devOneStep', 0); }catch(e){}
+    sw.addEventListener('change', function(){ try{ store.set('devOneStep', sw.checked ? 1 : 0); }catch(e){} });
   })();
   (function(){   /* d590 開発用: おすそわけ（前菜チェーン）の 試し。つぎの 手から 効く */
     var sw = document.getElementById('devShare'); if(!sw) return; try{ sw.checked = !!store.get('devShare', 0); }catch(e){}

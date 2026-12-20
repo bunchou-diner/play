@@ -3949,7 +3949,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-20-d655',
+    version: '2026-12-21-d656',
     att: null
   };
 })();
@@ -18691,7 +18691,6 @@ Game.modes.free = function(ctx, shopVariant){
     if(nNew) hl.push({l:Game.t('sh.run.hl.new'), v:Game.t('sh.run.hl.new.v', {n:nNew})});
     if(nRare) hl.push({l:Game.t('sh.run.hl.rare'), v:Game.t('sh.run.hl.rare.v', {n:nRare})});
     if(nBoss) hl.push({l:Game.t('sh.run.hl.boss'), v:Game.t('sh.run.hl.boss.v', {n:nBoss})});
-    if(sumV) hl.push({l:Game.t('goal.sum.label'), v:fmt(sumV)});
     if(hl.length > 4 && nB) hl.shift();   /* 4つまで（いちばん ふつうの「出会えた 鳥さん」を はずす・d272） */
     var h0 = ids[0], hb = h0 && Game.birdById ? Game.birdById(h0) : null, hr0 = h0 && Game.rarity ? Game.rarity.of(h0) : 0;
     var heroO = hb ? {id:h0, name:hb.name || hb.species || '', stars:hr0 >= 3 ? Game.rarity.stars(hr0) : ''} : null;   /* 今回の ベストな 出会い（いちばん めずらしい 鳥さん・d284） */
@@ -18759,7 +18758,7 @@ Game.modes.free = function(ctx, shopVariant){
   }
   function goalShareText(S){
     var gl = S.free.gl, mc = gl.hc | 0;
-    return '🍽 文鳥ダイナー ' + (isShop ? 'お店モード' : 'フリーモード' + size + '×' + size + Game.shibari.names(sbSel()).map(function(q){ return ' ' + q; }).join('')) + '\n🎉 営業達成！' + (mc >= 2 ? '（' + mc + '連鎖）' : '') + '\n' + Game.t('goal.sum.label') + '：' + fmt(gl.sv | 0);
+    return '🍽 文鳥ダイナー ' + (isShop ? 'お店モード' : 'フリーモード' + size + '×' + size + Game.shibari.names(sbSel()).map(function(q){ return ' ' + q; }).join('')) + '\n🎉 営業達成！' + (mc >= 2 ? '（' + mc + '連鎖）' : '') ; /* d656: 共有文からも「出した合計」を消した */
   }
   /* d220: 評価のお願い（アプリ版だけ・OSの小さな窓）。「営業達成」の2回めに、1回だけ。楽しい気持ちの、いちばん高い所。急かさない・文章は出さない（OSの窓が 出るだけ。出るかは OS が決める） */
   function reviewMaybe(S){

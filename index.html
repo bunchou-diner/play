@@ -180,6 +180,7 @@ details summary{cursor:pointer;font-weight:700;font-size:calc(13px*var(--fs,1))}
   --rim-light:rgba(255,255,255,.78); --rim-soft:rgba(255,255,255,.4); --gloss:rgba(255,255,255,.62); --gloss-soft:rgba(255,255,255,.26);
   --rim-dark:rgba(120,70,30,.32); --depth:rgba(110,60,25,.30); --pocket:rgba(95,55,25,.22); --pocket-lite:rgba(255,255,255,.34);
   --wood-a:#c39561; --wood-b:#a77a4a; --wood-edge:#744e2b; --sign-ink:#fff8e8;
+  --bh-track-hi:#a78770; --bh-track:#8f705b; --bh-edge:#c9a77c;   /* d645: おえらいさんの 体力バーの 台（盤面より 目立たない くすんだ 茶） */
   --plate-a:#fff4bc; --plate-b:#ffd96e; --gold-edge:#c98a10;
   /* 空の窓（d62）: 上の枠の、小さな窓。朝・昼・夜の絵の色は、固定（明るい表示でも、暗い表示でも、同じ。テーマで変えない） */
   --sky-m-a:#ffe9d0; --sky-m-b:#ffbf94; --sky-m-sun:#ff9f5a; --sky-m-hill:#e9a07a;
@@ -579,7 +580,9 @@ body:has(.dnHintBox.on) .dnShotSay{visibility:hidden}
 .mgBox.b-day.rush{box-shadow:inset 0 0 0 2px #ff8a3d,0 0 14px rgba(255,138,61,.55);background:linear-gradient(135deg,var(--surface),#ffe3c8)}
 
 
-/* 指で、押しやすい大きさ（目安 44px 以上。docs/出荷基準.md）。マウスの端末は、ふつうの大きさ */
+/* 指で、押しやすい大きさ（目安 44px 以上。docs/出荷基準.md）。マウスの端末も 40px 以上（d649・26〜37px だった 小ボタンを そろえた） */
+.pbtn,.pbtn.sm{min-height:40px}
+
 @media (pointer:coarse){
   .pbtn{min-height:44px} .pbtn.sm{min-height:44px;padding-top:8px;padding-bottom:8px}
   .mgRow .pbtn{min-height:44px;padding-left:var(--sp-3);padding-right:var(--sp-3)}
@@ -1103,15 +1106,15 @@ body{background:radial-gradient(130% 55% at 50% 0%,var(--sheen),transparent 62%)
 @keyframes nxHit{0%,100%{translate:0;box-shadow:inset 0 0 0 2px var(--warn),0 0 0 0 color-mix(in srgb,var(--warn) 60%,transparent)}25%{translate:-5px 0}50%{box-shadow:inset 0 0 0 2px var(--warn),0 0 0 6px color-mix(in srgb,var(--warn) 55%,transparent)}75%{translate:5px 0}}
 @media (prefers-reduced-motion:reduce){.dnNext.nxHit{animation:none;box-shadow:inset 0 0 0 3px var(--warn),0 0 0 4px color-mix(in srgb,var(--warn) 55%,transparent)}}
 @media (max-width:559px){   /* d244（本人の決め）: つぎのお客さんは 盤面の 左の あきに もどした（上の段は 縦の場所を とって 盤面が 小さくなる）。読みやすさは 中身の 並べかたで 直す */
-  .dnNext{left:2px;right:auto;top:0;bottom:auto;width:calc((100cqw - min(calc(100cqw - 88px),100cqh,560px))/2 - 4px);box-sizing:border-box;flex-direction:column;align-items:center;gap:2px;padding:3px 1px;min-height:0;text-align:center}   /* 盤面の左の、あき（盤面は、高さで、きまり、左右に、あきが、できる）に、たてに */
+  .dnNext{left:2px;right:auto;top:0;bottom:auto;width:min(calc((100cqw - min(calc(100cqw - 88px),100cqh,560px))/2 - 4px),max(52px,calc(min(calc(100cqw - 88px),100cqh,560px)/5 + 8px)));container-type:inline-size;box-sizing:border-box;flex-direction:column;align-items:center;gap:2px;padding:3px 1px;min-height:0;text-align:center}   /* 盤面の左の、あき（盤面は、高さで、きまり、左右に、あきが、できる）に、たてに */
   .dnNext .nxLab{display:none}
   .dnNext .nxHead{white-space:normal;align-items:center}
   .dnNext .nxIn{display:flex;flex-direction:column;align-items:center;line-height:1.05}   /* d244: 「あと／3／手」を たてに 積む（細い帯でも 読める） */
-  .dnNext .nxA,.dnNext .nxT{font-style:normal;font-size:12px;color:var(--muted)}
-  .dnNext .nxN{font-size:24px;line-height:1.05;font-family:var(--font-num);font-weight:var(--w-black);color:var(--ink)}
-  .dnNext .nxIn.nxTxt{display:block;writing-mode:vertical-rl;text-orientation:upright;font-size:13px;line-height:1.25;letter-spacing:.06em;max-height:110px;overflow:hidden}   /* 長い文字は 縦書き（縦長の 箱に 横書きを つめると 読みにくい） */
+  .dnNext .nxA,.dnNext .nxT{font-style:normal;font-size:max(12px,17cqw);color:var(--muted)}
+  .dnNext .nxN{font-size:max(20px,36cqw);line-height:1.05;font-family:var(--font-num);font-weight:var(--w-black);color:var(--ink)}
+  .dnNext .nxIn.nxTxt{display:block;writing-mode:vertical-rl;text-orientation:upright;font-size:max(13px,18cqw);line-height:1.25;letter-spacing:.06em;max-height:110px;overflow:hidden}   /* 長い文字は 縦書き（縦長の 箱に 横書きを つめると 読みにくい） */
   .dnNext .fbFaces{flex-direction:column;width:100%}
-  .dnNext .fbFace{width:100%;height:auto;aspect-ratio:1}
+  .dnNext .fbFace{width:100%;height:auto;aspect-ratio:1;--w:100cqw}   /* d650: 絵・数字の 大きさの もと（--w）も パネルの 幅に そろえる（前は 34px のまま で、中身が 小さく 見えた） */
   .dnNext .nxTag{margin:0;padding:1px 2px;white-space:normal;line-height:1.1}
 }
 
@@ -1672,25 +1675,26 @@ body{background:radial-gradient(130% 55% at 50% 0%,var(--sheen),transparent 62%)
 @keyframes cheerRing{0%,100%{scale:1}50%{scale:1.14}}
 @media (prefers-reduced-motion:reduce){.dnCheerRing{animation:none}}
 /* ===== おえらいさんの 体力表示（d437・色は お店の 生成り＋金の ふち）。予告の 場所（.dnNext）に 出す ===== */
-.dnBossHp{display:flex;align-items:center;gap:4px;box-sizing:border-box;height:40px;padding:0 4px;border-radius:12px;border:2px solid #d3ac5c;background:linear-gradient(#fffdf6,#fbefd9);box-shadow:0 2px 5px rgba(90,55,20,.28);font-size:12px;font-weight:900;color:#4a2c14;white-space:nowrap}
-.dnBossHp.hot{box-shadow:0 0 9px 3px rgba(224,96,76,.65)}
+.dnBossHp{position:relative;display:flex;align-items:center;gap:4px;box-sizing:border-box;height:40px;padding:0 4px 0 50px;border-radius:14px;border:2px solid var(--bh-edge);background:linear-gradient(var(--bh-track-hi),var(--bh-track));box-shadow:0 1px 3px rgba(90,55,20,.22);font-size:12px;font-weight:900;color:var(--ink-fixed);white-space:nowrap}
 .dnBossHp .bhRow{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;gap:4px;padding:3px 1px}
-.dnBossHp .bhRow>span{box-sizing:border-box;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:1px}
-.dnBossHp .bhDone{flex:0 0 30px;background:#e9f3dc;color:#2f6a27}
-.dnBossHp .bhPlate{flex:1 0 auto;padding:0 3px;background:#fff;border:1.5px solid #ead7b4;font-size:13px}
-.dnBossHp .bhPlate.set{flex-grow:1.6}
-.dnBossHp .bhPlate.now{background:linear-gradient(#fff0b8,#ffd766);border:2px solid #d99a1c;box-shadow:0 0 6px rgba(255,190,60,.75)}
+.dnBossHp .bhRow>span{box-sizing:border-box;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:1px;min-width:0}
+.dnBossHp .bhGone{flex:none;width:calc(var(--bhk,1)*(100% + 4px)/var(--bhn,4) - 4px);border:1.5px dashed rgba(255,246,230,.45);background:rgba(0,0,0,.12)}
+.dnBossHp .bhPlate{flex:none;width:calc(var(--bhk,1)*(100% + 4px)/var(--bhn,4) - 4px);padding:0 2px;border:0;background:linear-gradient(#efb4a2,#e39c87);color:var(--ink-fixed);box-shadow:inset 0 -3px 0 rgba(120,50,30,.22),inset 0 2px 0 rgba(255,255,255,.35);font-size:12px}
+.dnBossHp .bhPlate.now{background:linear-gradient(var(--plate-a),var(--plate-b));box-shadow:0 0 0 2px var(--gold-edge)}
 .dnBossHp .bhPlate em{font-style:normal}
 .dnBossHp .bhFood{display:inline-flex;width:18px;height:18px;flex:0 0 18px;align-items:center;justify-content:center;font-size:14px}
 .dnBossHp .bhFood .art,.dnBossHp .bhFood .art img,.dnBossHp .bhFood .art svg{width:100%;height:100%}
-.dnBossHp .bhMore{flex:0 0 28px;border:1.5px dashed #b98c3a;color:#6e4512}
-.dnBossHp .bhPow{flex:0 0 76px;height:30px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1;background:#f8e2cc;color:#7a3410}
-.dnBossHp .bhPow.hot{background:#b9382a;color:#fff}
-.dnBossHp .bhPips{display:flex;gap:2px}
-.dnBossHp .bhPips i{width:10px;height:5px;border-radius:2px;background:rgba(140,80,30,.22)}
-.dnBossHp .bhPips i.on{background:#e2761b}
-.dnBossHp .bhPow.hot .bhPips i{background:rgba(255,255,255,.35)}
-.dnBossHp .bhPow.hot .bhPips i.on{background:#fff}
+/* d644: おえらいさんの 顔（王冠つき）。大攻撃が 近い（あと1手）ときは 怒り顔（まゆ＋赤み＋ぷるぷる） */
+.dnBossHp .bhFace{position:absolute;left:-4px;top:calc(50% - 25px);width:50px;height:50px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 50% 38%,#fffdf3,#f6e1b0);border:3px solid var(--bh-edge);box-shadow:0 1px 0 rgba(60,30,10,.25);z-index:2;font-size:34px}
+.dnBossHp .bhFaceArt{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:block}
+.dnBossHp .bhFaceArt .art,.dnBossHp .bhFaceArt .art img,.dnBossHp .bhFaceArt .art svg{display:block;width:100%;height:100%;object-fit:contain}
+.dnBossHp .bhCrown{position:absolute;right:-9px;top:-12px;width:22px;height:22px;font-size:20px;transform:rotate(18deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.dnBossHp .bhCrown img,.dnBossHp .bhCrown svg{width:100%;height:100%}
+.dnBossHp .bhFly{position:absolute;z-index:3;width:22px;height:22px;font-size:20px;pointer-events:none}
+.dnBossHp .bhFly .art,.dnBossHp .bhFly .art img,.dnBossHp .bhFly .art svg{width:100%;height:100%}
+.dnBossHp .bhShard{position:absolute;z-index:3;width:7px;height:7px;border-radius:2px;background:#e39c87;pointer-events:none}
+.dnBossHp .bhRing{position:absolute;z-index:3;width:50px;height:50px;border-radius:50%;box-sizing:border-box;border:3px solid var(--plate-b);pointer-events:none}
+.dnBossHp .bhShard.g{background:var(--plate-b)}
 .dnNext.nxBoss{left:var(--sp-2);right:var(--sp-2);width:auto;max-width:none;padding:0;background:none;box-shadow:none;min-height:0}
 @media (orientation:landscape) and (max-height:480px){ .dnNext.nxBoss{left:0;right:0} }
 /* d548: 左上の「かべなし」ボタンが おえらいさんの 皿の 帯の 下に もぐらない（d573: 丸は そうじも 入って 最大3つ → 96_sweep_ring.css で 数に あわせる） */
@@ -1698,13 +1702,13 @@ body{background:radial-gradient(130% 55% at 50% 0%,var(--sheen),transparent 62%)
 .dnNext.nxBoss>.nxHead,.dnNext.nxBoss>.fbFaces,.dnNext.nxBoss>.nxTag,.dnNext.nxBoss>.nxPin{display:none}
 .dnNext.nxBoss>.dnBossHp{flex:1;min-width:0}
 @media (max-width:559px){   /* せまい 画面: 盤面の すぐ上の 1段（高さ 30px）に */
-  .dnNext.nxBoss{left:2px;right:auto;width:0;overflow:visible}
+  .dnNext.nxBoss{left:2px;right:auto;width:0;overflow:visible;container-type:normal}   /* d651: 体力バーは 外側の 箱（100cqw）が もとに なる。つぎパネル用の container-type を 外す */
   .dnNext.nxBoss>.dnBossHp{position:absolute;top:-33px;left:4px;width:calc(100cqw - 12px);height:31px;z-index:7;gap:3px;padding:0 3px}
   .dnNext.nxBoss>.dnBossHp .bhRow{gap:3px}
   .dnNext.nxBoss>.dnBossHp .bhRow>span{height:23px;border-radius:6px}
-  .dnNext.nxBoss>.dnBossHp .bhPow{height:25px;flex-basis:72px;gap:1px}
-  .dnNext.nxBoss>.dnBossHp .bhDone{flex-basis:26px}
-  .dnNext.nxBoss>.dnBossHp .bhMore{flex-basis:24px}
+  .dnNext.nxBoss>.dnBossHp{padding-left:36px}
+  .dnNext.nxBoss>.dnBossHp .bhFace{left:-3px;top:calc(50% - 18px);width:36px;height:36px;border-width:2px;font-size:24px}
+  .dnNext.nxBoss>.dnBossHp .bhCrown{width:16px;height:16px;right:-7px;top:-9px}
   .mgBoardBox:has(.dnNext.nxBoss) .dnBan{top:2px}
 }
 
@@ -2696,6 +2700,17 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 .mgBoard.dnRpJump{animation:dnRpJump .46s ease-out}   /* 再生で 記録の盤面へ 瞬間移動したとき（ふわっと 光る） */
 @keyframes dnRpJump{0%{box-shadow:0 0 0 4px var(--muted),0 0 22px 4px var(--surface-3);opacity:.55}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){ .mgBoard.dnRpJump{animation:none} }
+
+/* d649（本人の決め）: リプレイの帯＝「リプレイ ③②① いま2手前」。丸い 数字は 何手前か。いま見ている 手は 金で 塗る。タップで その手前から やりなおす */
+.dnReplayBand{display:flex;align-items:center;gap:var(--sp-2);animation:none}
+.dnReplayBand .rpDots{display:flex;gap:6px;pointer-events:auto}
+.dnReplayBand .rpDots{gap:0}
+.dnReplayBand .rpDot{pointer-events:auto;width:44px;height:44px;margin:-8px -3px;padding:0;border:0;background:transparent;color:var(--ink-fixed);font:inherit;font-weight:var(--w-black);font-size:14px;line-height:1;cursor:pointer;position:relative;isolation:isolate}   /* 押せる 範囲は 44px。見える 丸は ::before（28px） */
+.dnReplayBand .rpDot::before{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2px solid var(--gold-deep);background:var(--surface);z-index:-1;box-sizing:border-box}
+.dnReplayBand .rpDot.cur::before{background:var(--gold-deep);box-shadow:0 0 0 3px var(--plate-a)}
+.dnReplayBand .rpDot.done::before{background:var(--plate-b)}
+.dnReplayBand .rpDot.out::before{border-style:dashed;opacity:.6}
+.dnReplayBand .rpNow{min-width:5.2em;text-align:left}
 /* ログインボーナス（d167）。src/js/43_login.js。窓（--surface）の上の文字はトークン。金のカードの上の文字だけ固定色 */
 .lgRoot{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3);text-align:center}
 .lgHead{margin:0;font-size:calc(20px*var(--fs,1));font-weight:900;color:var(--ink)}
@@ -2870,7 +2885,7 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 @keyframes ptHop{0%{transform:translateY(0) scale(1)}12%{transform:translateY(0) scale(1.05)}32%{transform:translateY(-22px) scale(1)}52%{transform:translateY(0) scale(1.04)}68%{transform:translateY(-12px) scale(1)}84%{transform:translateY(0) scale(1.02)}100%{transform:translateY(0) scale(1)}}   /* d332（本人の指摘）: よこに ふくらむ（横だけ 大きく 縦を つぶす）動きを やめた。たて・よこ 同じ 倍率だけ */
 .dnPartner.pop .dnPtFace{animation:ptBounce .5s ease-out}
 @keyframes ptBounce{0%{transform:scale(1)}30%{transform:scale(1.18)}60%{transform:scale(.94)}100%{transform:scale(1)}}
-.dnPartner.empty{background:var(--gold-soft);box-shadow:var(--sh-2);border:2px dashed var(--brass-lo)}   /* d491: まだ いない ときは 金色で 目立たせる */
+.dnPartner.empty{background:var(--gold-soft);box-shadow:var(--sh-2);border:2px dashed var(--surface-3)}   /* d491: まだ いない ときは 金色で 目立たせる。d647（本人の決め）: 点線だけ 輪の からの色（うすい ベージュ）に */
 .dnPartner.empty .dnPtFace{background:transparent;font-size:26px;font-weight:var(--w-black);color:var(--gold-ink)}
 .ptList{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-height:56vh;overflow:auto;padding:2px}
 .ptItem{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:6px 4px;border-radius:var(--r-md,12px);border:2px solid var(--line,#e5d5bd);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
@@ -3671,7 +3686,7 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 
 /* d639: たなで ホームに かざり中の しるし */
 .trItem{position:relative}
-.trShownTag{display:none;position:absolute;right:3px;top:3px;padding:1px 6px;border-radius:999px;background:var(--accent-fill);color:#fff;font-size:11px;font-weight:var(--w-black);line-height:1.3}
+.trShownTag{display:none;position:absolute;left:50%;top:-9px;transform:translateX(-50%);white-space:nowrap;z-index:2;padding:1px 7px;border-radius:999px;background:var(--accent-fill);color:#fff;font-size:12px;font-weight:var(--w-black);line-height:1.3}
 .trItem.shown{outline:3px solid var(--pin-gold-edge);outline-offset:-1px}
 .trItem.shown .trShownTag{display:block}
 /* しばりモード（d509・48_shibari.js）。色は トークンだけ */
@@ -3774,6 +3789,7 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 .dnPtRow{flex:0 0 auto;display:flex;align-items:center;gap:8px;margin-left:auto;padding-right:20px}
 .dnPtRow[hidden],.dnPtUnit[hidden]{display:none}
 .dnPtUnit{position:relative;flex:0 0 auto;width:var(--pt-d);height:var(--gr,64px)}
+.dnPartner.empty .dnPtFace{font-size:24px}
 .dnPtUnit>.dnPartner{position:absolute;left:0;top:50%;translate:0 -50%;width:var(--pt-d);height:var(--pt-d);min-width:var(--pt-d);padding:4px;overflow:visible}
 .dnPtUnit .dnPtFace{overflow:visible}
 .dnPtUnit .dnPtImg{max-width:none;width:calc(var(--pt-img)*100%);height:auto;flex:none;position:relative;top:-2px;transform-origin:50% 100%}
@@ -3782,7 +3798,6 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 .dnPtUnit .dnPtNm[hidden]{display:none}
 .dnPartner .dnPtN{left:auto;right:-10px;bottom:auto;top:-8px;translate:none;width:var(--pt-tag-w);min-width:var(--pt-tag-w);height:var(--pt-tag-h);line-height:var(--pt-tag-h);padding:0;border-radius:calc(var(--pt-tag-h)/2);font-size:var(--t-2,12px);white-space:nowrap;overflow:hidden;pointer-events:none;z-index:1}
 .dnPartner .dnPtN[data-k="ready"]{background:var(--gold-soft);color:var(--gold-ink);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--gold-edge)}
-.dnPartner.empty .dnPtFace{font-size:24px}
 .dnGRow{padding-bottom:16px}   /* スキル名（2行）が 下の 道具屋の 帯に 触れない ぶんの 余白 */
 @media (max-height:600px){ .dnGRow{padding-bottom:3px} .dnPtUnit .dnPtNm{top:calc(50% + var(--pt-d)/2 - 15px)} }   /* d576: 320×568 で スキル名（2行）が 道具屋の 帯に 触れていた */
 @media (min-aspect-ratio:11/10) and (min-width:560px){ .dnGRow>.dnPtRow{align-self:center;margin-left:0;padding-inline:0;gap:6px}   /* d576: 3つの 丸（66px×3）が 右の 列（210px）で 切れていた */ .dnGRow{padding-bottom:22px} .dnPtRow .dnPartner .dnPtN{right:0}   /* d580: 3つめの 丸の 札（15手）が 右の 列の 端で 欠けていた */ }
@@ -3918,7 +3933,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-20-d642',
+    version: '2026-12-20-d651',
     att: null
   };
 })();
@@ -4265,7 +4280,7 @@ Game.i18n.add('ja', {
   'sk.wish.r1':'盤面の 材料を ぜんぶ ★に 変える（凍った 材料・？の 材料は そのまま）。',
   'sk.wish.r2':'★は、★どうし、または ふつうの 材料と 合体すると、いま 席が 求めている 料理の どれかに なる。合体した 場所から いちばん 近い 席の 注文が 先（おえらいさん・どっちでもの 注文は 数えない）。',
   'sk.wish.r3':'★の ままでは 出せない。合体して 料理に なってから、となりの お客さんに 出る。新しく 出る 材料は ★に ならない。',
-  'sk.wish.r4':'手数は すすまない。',
+  'sk.wish.r4':'',
   'wish.say':'⭐ スターダスト！ 材料が ぜんぶ ★に なったよ',
   'wish.ann':'スターダスト。盤面の材料が、すべて星になりました。星は、合体すると、求められている料理になります。そのまま出すこともできます',
   'wish.inf.n':'星',
@@ -4282,7 +4297,7 @@ Game.i18n.add('ja', {
   'sk.sushi.r1':'盤面の 材料で ちょうど 64 ぶん（64 より 小さい 材料。小さい 材料を なるべく たくさん 使う）を 使って、おすし（128）を 1つ つくる。材料が あれば、64 ぶんごとに いくつでも つくる。',
   'sk.sushi.r2':'材料の 合計が 64 に たりないとき・あきマスが ないときは 使えない（チャージは 使わない）。',
   'sk.sushi.r3':'できた おすしは、ランダムな あきマスに 置かれる。ふだんの 注文より 大きい 料理なので、つぎに 来る お客さんが、それを 注文しに 来る（出せると 大きな 売上）。',
-  'sk.sushi.r4':'手数は すすまない。アジアの ★4 の 鳥さんが もっているよ。',
+  'sk.sushi.r4':'アジアの ★4 の 鳥さんが もっているよ。',
   /* d609: スキル整理（まっさら・マット・お茶・前菜・分類） */
   'pt.cat.clean':'そうじ',
   'pt.cat.grow':'育てる',
@@ -4292,11 +4307,11 @@ Game.i18n.add('ja', {
   'sk.masara.name':'まっさら',
   'sk.masara.short':'材料を ぜんぶ 入れかえて、仕切りなおし！',
   'sk.masara.p1':'材料が ぜんぶ 消えて、新しく 届く',
-  'sk.masara.p2':'手数は すすまない',
+  'sk.masara.p2':'',
   'sk.masara.p3':'おえらいさん戦でも 使える',
   'sk.masara.r1':'盤面の 材料を ぜんぶ 消して、新しい 材料が 届く（盤面が 空に なったときと 同じ 量。＋マークつき）。',
   'sk.masara.r2':'幻の食材・万能の 食材・こがねの 料理・凍った 材料・ぬれた 材料・？の 材料も、ぜんぶ 消える。',
-  'sk.masara.r3':'お客さん・注文・マット・売上は そのまま。手数は すすまず、お待たせも たまらない。',
+  'sk.masara.r3':'お客さん・注文・マット・売上は そのまま。お待たせは たまらない。',
   'sk.masara.r4':'おえらいさん戦でも 使える（おえらいさんの 注文の 料理も 消える）。チャージは 使ったときから 23手。',
   'sk.masara.pop':'まっさら〜！',
   'sk.masara.say':'✨ まっさら！ 材料を ぜんぶ 入れかえたよ',
@@ -4307,7 +4322,7 @@ Game.i18n.add('ja', {
   'sk.mat.short':'すべり止めマットを、好きな マスに 1枚！',
   'sk.mat.p1':'空いた マスを えらんで 置く',
   'sk.mat.p2':'材料が そこで 1回だけ 止まる',
-  'sk.mat.p3':'手数は すすまない',
+  'sk.mat.p3':'',
   'sk.mat.r1':'押してから 空いた マスを タップすると、すべり止めマットを 1枚 置く。置く前に もう一度 パートナーを 押すと やめられる（チャージは そのまま）。',
   'sk.mat.r2':'持っている マットは 減らない。置いた マットは、持ち物の マットと 同じ（タップすると はずれて 持ち物に なる）。',
   'sk.mat.r3':'マットは 持っている 分と 置いた 分を あわせて 3枚まで。',
@@ -4325,7 +4340,7 @@ Game.i18n.add('ja', {
   'sk.tea.short':'お茶で ひと息。お待たせを もどす！',
   'sk.tea.p1':'お待たせメーターが もどる',
   'sk.tea.p2':'おえらいさん戦では、次の 技が 1手 おくれる',
-  'sk.tea.p3':'手数は すすまない',
+  'sk.tea.p3':'',
   'sk.tea.r1':'持ち物の お茶と 同じ 効きめで、お待たせメーターが もどる。持っている お茶は 減らない。',
   'sk.tea.r2':'お待たせが 0の ときは 使えない（チャージは そのまま）。',
   'sk.tea.r3':'おえらいさん戦では、次の 技が 1手 おくれる。1回の 戦いで、持ち物の お茶と あわせて 1回まで。かまくらの あいだは 使えない。',
@@ -4337,7 +4352,7 @@ Game.i18n.add('ja', {
   'sk.app.short':'いまの 注文が ぜんぶ、1つ かるくなる！',
   'sk.app.p1':'注文の 数字が 半分に なる',
   'sk.app.p2':'4の 注文は そのまま',
-  'sk.app.p3':'手数は すすまない',
+  'sk.app.p3':'',
   'sk.app.r1':'持ち物の 前菜と 同じ 効きめで、いま 席に いる お客さんの 注文が ぜんぶ、1つ かるくなる（8 → 4 など）。持っている 前菜は 減らない。',
   'sk.app.r2':'4より 大きい 注文が ないときは 使えない（チャージは そのまま）。おえらいさんは いま 出している お皿だけ（同じ お皿には 1回まで）。',
   'sk.app.pop':'どうぞ〜！',
@@ -4351,7 +4366,7 @@ Game.i18n.add('ja', {
   'sk.kogane.r1':'盤面で いちばん大きい 料理（同じなら 左上）を 金色にする。同時に ひとつまで。凍った 材料・？の 材料・万能の 食材は 金色に ならない。',
   'sk.kogane.r2':'金色の 料理は、お客さんに 出すまで、爆発・もぐもぐ・つつき割り・氷・霜・？かくし・雨もり・スコールの ぬれなど、どんな 効果も 受けない。',
   'sk.kogane.r3':'金色の 料理は 合体しても 金色の まま。ほかの スキルで 形が かわると、金色が きえる ことも ある。',
-  'sk.kogane.r4':'金色の 料理を お客さんに 出せたら 売上4倍（圧縮とは かさならない）。手数は すすまない。チャージは 使ったときから 30手。',
+  'sk.kogane.r4':'金色の 料理を お客さんに 出せたら 売上4倍（圧縮とは かさならない）。チャージは 使ったときから 30手。',
   'sk.kogane.sale':'こがね ×4',
   'kogane.say':'✨ こがねの一皿！ いちばん大きい 料理を 守るよ',
   'kogane.ann':'こがねの一皿。いちばん大きい料理が金色になりました。出すまで、どんな効果も受けません。出せたら売上が4倍です',
@@ -4366,7 +4381,7 @@ Game.i18n.add('ja', {
   'sk.sweets.r1':'盤面の 材料で ちょうど 128 ぶん（128 より 小さい 材料。小さい 材料を なるべく たくさん 使う）を 使って、ケーキ（256）を 1つ つくる。材料が あれば、128 ぶんごとに いくつでも つくる。10回に 1回くらい、バースデーケーキ（512）に なる。',
   'sk.sweets.r2':'材料の 合計が 128 に たりないとき・あきマスが ないときは 使えない（チャージは 使わない）。',
   'sk.sweets.r3':'できた ケーキは、ランダムな あきマスに 置かれる。ふだんの 注文より 大きい 料理なので、つぎに 来る お客さんが、それを 注文しに 来る（出せると 大きな 売上）。',
-  'sk.sweets.r4':'手数は すすまない。ヨーロッパの ★4 の 鳥さんが もっているよ。',
+  'sk.sweets.r4':'ヨーロッパの ★4 の 鳥さんが もっているよ。',
   'sg.new':'あたらしい スキル',
   'sg.m24':'1024で おぼえた スキル',
   'hw.boss.title':'おえらいさんと 風船',
@@ -4473,11 +4488,11 @@ Game.i18n.add('ja', {
   'sk.stock.short':'お店の 品ぞろえを ふやす！',
   'sk.stock.p1':'お店で 買える アイテムが ひとつ ふえる',
   'sk.stock.p2':'ぜんぶ 買える ときは、アイテムが ひとつ もらえる',
-  'sk.stock.p3':'手数は すすまない',
+  'sk.stock.p3':'',
   'sk.stock.r1':'お店の たなの「？」の アイテム（前菜・お茶・スパイス）が、ランダムで ひとつ 買えるように なる。',
   'sk.stock.r2':'ぜんぶ 買える ときは、前菜・マット・スパイス・お茶の どれかが ひとつ もらえる（お茶は、その場で お待たせが もどる）。',
   'sk.stock.r3':'もう 持てない アイテムは もらえない。もらえる ものが ないときは 使えない（チャージは 使わない）。',
-  'sk.stock.r4':'手数は すすまない。道具屋の ツバメなどが もっているよ。',
+  'sk.stock.r4':'道具屋の ツバメなどが もっているよ。',
   'stock.pop':'しいれた〜！',
   'stock.open':'{item}が お店に ならんだよ！',
   'stock.get':'{item}を もらったよ！',
@@ -4579,11 +4594,16 @@ Game.i18n.add('ja', {
   'any.sk.p3':'空いた マスに ランダム',
   'any.sk.r1':'席に いる お客さんの 数だけ、万能料理を 空いている マスに 出す。となりに 運ぶと、その お客さんの いまの 注文を 出せる（セット注文は まとめて。×2 などは いまの 1皿）。',
   'any.sk.r2':'合体は しない。おえらいさんには 使えない（羽数にも 数えない）。空きが 足りなければ、置ける ぶんだけ。',
-  'any.sk.r3':'手数は すすまない。',
+  'any.sk.r3':'',
   'boss.scatter':'✨ 材料が まい込んだ！',
   'boss.scatter.a11y':'おえらいさんに出したので、材料が{n}こ、まい込みました',
   'band.party':'満員御礼中 あと{n}羽',
   'band.partyServe':'満員御礼中 出して あと{n}羽',
+  'stuck.item':'いっぱいに なりそう！ お茶や 前菜が つかえるよ',
+  'rp.title':'リプレイ',
+  'rp.now':'いま {n}手前',
+  'rp.end':'おわり',
+  'rp.dot.aria':'{n}手前から、見なおす',
   'band.grow':'増築まで あと{n}{u}',
   'bl.label':'風船',
   'bl.aria':'お店の 風船は のこり {n}こ（{t}こ中）。',
@@ -5179,7 +5199,7 @@ Game.i18n.add('ja', {
   'sk.cheer.p2':'すぐ 使える 鳥さんには 効かない',
   'sk.cheer.p3':'なかまが いないと 使えない',
   'sk.cheer.r1':'おうえんの 鳥さん以外の パーティの 鳥さん みんなの スキルの 溜まりを、10手ぶん 進める（待ちが 0 までで、溜まりすぎは 捨てる）。',
-  'sk.cheer.r2':'もう 使える 鳥さんと、効果が はたらいている 鳥さんには 効かない。効く 鳥さんが 1羽も いないときは 使えない（手数は すすまない）。',
+  'sk.cheer.r2':'もう 使える 鳥さんと、効果が はたらいている 鳥さんには 効かない。効く 鳥さんが 1羽も いないときは 使えない。',
   'sk.cheer.r3':'同じ 鳥さんが 使えるのは 1手に 1回（ほかの スキルと 同じ）。',
   'sk.cheer.pop':'がんばれ〜！',
   'sk.cheer.say':'📣 おうえん！ なかま {n}羽の 溜まりが 進んだよ',
@@ -5192,7 +5212,7 @@ Game.i18n.add('ja', {
   'sk.egg.short':'卵を ぜんぶ 目玉焼きに！',
   'sk.egg.p1':'盤面の 卵（2）が ぜんぶ 目玉焼き（4）に',
   'sk.egg.p2':'卵が 多いほど 強い。うまると 助かる',
-  'sk.egg.p3':'手数は すすまない',
+  'sk.egg.p3':'',
   'sk.egg.r1':'盤面の 卵（数字 2）を ぜんぶ 目玉焼き（数字 4）に する。ほかの 料理・幻の食材・万能食材・壁は そのまま。',
   'sk.egg.r2':'できた 目玉焼きが 注文と そろえば、そのまま 提供できる。',
   'sk.egg.pop':'じゅわ〜っ！',
@@ -5206,7 +5226,7 @@ Game.i18n.add('ja', {
   'sk.mamo.short':'お店の 風船を 1回 まもる！',
   'sk.mamo.p1':'おえらいさんが いる ときに 使える',
   'sk.mamo.p2':'つぎに 風船が 飛ぶ 1回を まもる',
-  'sk.mamo.p3':'手数は すすまない',
+  'sk.mamo.p3':'',
   'sk.mamo.r1':'おえらいさんが いる ときに 使える。使うと、お店の 風船に はねの まもりが つく。',
   'sk.mamo.r2':'つぎに 風船が 飛ぶ ことが 起きても、1回だけ まもる（技の ほかの 効きめは そのまま）。',
   'sk.mamo.r3':'まもりは つかわれる まで のこる。おえらいさんが 帰ると なくなる。',
@@ -5269,7 +5289,7 @@ Game.i18n.add('ja', {
   'sk.kama.short':'敵に かまくらを かぶせて、攻撃を とめる！',
   'sk.kama.p1':'盤面の 敵（おえらいさん・厄介な お客さん・おとも）ぜんぶ',
   'sk.kama.p2':'提供するまで 攻撃できない',
-  'sk.kama.p3':'手数は すすまない',
+  'sk.kama.p3':'',
   'sk.kama.r1':'盤面に いる 敵（おえらいさん・厄介な お客さん・おとも）ぜんぶに かまくらを かぶせる。かぶさった 敵は、提供されるまで 攻撃できない。',
   'sk.kama.r2':'料理を 出すと、かまくらは われる。ふつうの 敵（1皿）は そのまま 帰る。複数の 注文の 敵と おえらいさんは、われたあと 攻撃を 再開する。',
   'sk.kama.r3':'となりで 合体しても、かまくらは われない。すでに 出ている 予告は とり消し。おえらいさんの 大攻撃の 数えも とまる。',
@@ -5302,7 +5322,7 @@ Game.i18n.add('ja', {
   'sk.tidy.r2':'お客さんの 注文の 料理が あれば、お客さんの となりに ならべてくれる（そのまま 出せる 形）。',
   'sk.tidy.r3':'盤面が 混んでいるとき（あき 6マス 未満）は、いちばん 小さい 料理を 最大4皿 いただく（注文の 料理は いただかない）。',
   'sk.tidy.r4':'のこりは、大きい 順に、きれいに ならべる。マットや 予約席は、そのまま 動かない。',
-  'sk.tidy.r5':'手数は すすまない。文鳥の 鳥さんだけが もっているよ。',
+  'sk.tidy.r5':'文鳥の 鳥さんだけが もっているよ。',
   'rc.r.days':'遊んだ 日',
   'rc.r.launch':'アプリを ひらいた 回数',
   'rc.r.streak':'連続ログイン（いちばん長い）',
@@ -5461,7 +5481,7 @@ Game.i18n.add('ja', {
   'sk.phoenix.p2':'パートナーなら、閉店の ときに 1回だけ ふっかつ',
   'sk.phoenix.p3':'ひのとりは 2つの 力を もつ ただ 1羽の 鳥さん',
   'sk.phoenix.r1':'ボタン: 盤面の 凍り・霜・？かくし・おじゃまマットを ぜんぶ 焼きはらう。もぐもぐ・ねらい うちなどの ねらいも 消える。じぶんの すべり止めマットは のこる。',
-  'sk.phoenix.r2':'けす ものが ないときは 使えない（チャージは へらない）。手数は すすまない。',
+  'sk.phoenix.r2':'けす ものが ないときは 使えない（チャージは へらない）。',
   'sk.phoenix.r3':'ふっかつ: パートナーの とき、風船が 0に なっても 盤面が 詰まっても、1回の 営業に 1回だけ 自動で よみがえる。料理は ぜんぶ 半分の お値段で 売上に なり、風船は 3こ、お待たせは 0。お客さんは そのまま。',
   'phx.revive':'ひのとり、ふっかつ！',
   'phx.revive.ann':'ひのとりが、ふっかつしました。盤面の料理が、半分のお値段で売れて、{n}円です。続けて遊べます',
@@ -10233,7 +10253,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
   }
   function bossHud(S){   /* 画面の 体力表示 用 */
     var bo = S && S.free ? bossOne(S) : null; if(!bo) return null;
-    return {plates:bo.req.map(function(v,i){ var p = pairV(bo,i); return p ? [v, p] : [v]; }), got:bo.got | 0, every:(Game.balloon && Game.balloon.ON) ? 0 : BOSS_POWER.every /* balloon */, n:bo.pw | 0, next:bossNext(S)};
+    return {bird:bo.bird, sp:bo.sp, plates:bo.req.map(function(v,i){ var p = pairV(bo,i); return p ? [v, p] : [v]; }), got:bo.got | 0, every:(Game.balloon && Game.balloon.ON) ? 0 : BOSS_POWER.every /* balloon */, n:bo.pw | 0, next:bossNext(S)};
   }
   /* d428（本人の決め・数字は 仮）: munch の ある ボス（3体め・最終）は 毎手、となりの 大きい 料理（4以上）を munch こ ねらう（ぷるぷる）→ つぎの 手に、まだ となりに あれば 食べる（d430: 皿は ふえない。BOSS_EX は d428〜429 の 保存を 読むためだけに のこす）。出せる 料理は ねらわない・食べない（提供が 先）。d434: れんさで 2皿ぶん 食べる 決まりは 廃止（本人の決め） */
   var BOSS_EX = 3;   /* d344 → d397（本人の決め「弱すぎる」・ぜんぶ +1）: ボスごとの 食べる 皿数（HP・仮）。d399（本人の決め）: まず 半分の 料理を 2皿（ふえた 1皿は 小さいほう）→ のこりは 元の料理 */
@@ -12244,7 +12264,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       }
       /* d575（本人の決め）: 3羽を 同じ 大きさの カードで ならべる（えらんだ 1枚は 金の 縁）。カードを タップ＝その 鳥さんの 説明に きりかえ（交代ではない）。下に 説明・「この枠を かえる」（ひかえめ）。決定は 窓の 下の「とじる」だけ */
       var sel = first;
-      function ptsOf(sk0){ return sk0 && sk0.pts ? sk0.pts : []; }
+      function ptsOf(sk0){ return sk0 && sk0.pts ? sk0.pts.filter(Boolean) : []; }
       function detail(id){
         var d = el('div','ptDetail'), sk0 = skillRow(id), skU = Game.partner.skill(id), hd = el('div','ptInfoHd'), tx = el('div','ptInfoTx'); tx.appendChild(el('b',null,skU.name));
         var nmL = el('small','ptWho'); nmL.appendChild(el('span',null,nameOf(id))); if(isPrism(id)) nmL.appendChild(el('i','ptPrismTag',Game.t('pile.prismTag'))); tx.appendChild(nmL);
@@ -12700,7 +12720,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       return gone || !!fx.querySelector('.dnServeFly[data-from="' + x + ',' + y + '"]');
     }
     function paintLook(){
-      var pv = null; if(!over && !busy && !replaying && S && S.free && S.free.look && !S.dayDone){ try{ pv = lookPreview(S); }catch(eLk){ pv = null; } }
+      var pv = null; if(!over && !busy && S && S.free && S.free.look && !S.dayDone){ try{ pv = lookPreview(S); }catch(eLk){ pv = null; } }
       var hide = {tile:false, seat:false};
       if(pv){ if(pv.tile) hide.tile = cellLeaving(pv.tile.x, pv.tile.y); if(pv.seat) hide.seat = cellLeaving(pv.seat[0], pv.seat[1]); if((hide.tile || hide.seat) && !lookWait) lookWait = later(function(){ lookWait = null; paintLook(); }, 90); }
       var sig = pv ? JSON.stringify(pv) + (ghostReady ? 'g' : '') + (hide.tile ? 't' : '') + (hide.seat ? 's' : '') : ''; if(sig === lookSig) return; lookSig = sig;
@@ -13264,7 +13284,7 @@ Game.features = Game.features || {gourmet:false};   /* d445（本人の決め）
       });
       if(n){ try{ sfxPon(0); }catch(eP){} }
     }
-    function seatMadeFx(){ var sm = S && S.free && S.free.seatMade; if(!sm) return; delete S.free.seatMade; sm.forEach(function(g,i){ var e = tEls[g.id]; if(e){ if(calm){ dropTile(g.id); } else { e.style.transition = 'opacity .35s, scale .35s'; e.style.opacity = '0'; e.style.scale = '.6'; later(function(){ dropTile(g.id); }, 380); } } if(!calm && i === 0){ FX.burst(g.x,g.y,4,1); } }); announce(Game.t('boss.seat.made')); }   /* d567: おえらいさんの 席を 用意した */
+    function seatMadeFx(){ var sm = S && S.free && S.free.seatMade; if(!sm) return; delete S.free.seatMade; sm.forEach(function(g,i){ var e = tEls[g.id]; if(e){ if(calm){ dropTile(g.id); } else { e.style.transition = 'opacity .35s, scale .35s'; e.style.opacity = '0'; e.style.scale = '.6'; later(function(){ dropTile(g.id); }, 380); setTimeout(function(){ dropTile(g.id); }, 700); } } if(!calm && i === 0){ FX.burst(g.x,g.y,4,1); } }); announce(Game.t('boss.seat.made')); var sw = function(){ try{ if(!S) return; var live = {}; S.grid.forEach(function(t){ live[t.id] = 1; }); Object.keys(tEls).forEach(function(k){ if(!live[k]) dropTile(k); }); }catch(eSw){} }; later(sw, 700); setTimeout(sw, 1200); }   /* d567: おえらいさんの 席を 用意した。d649: 片づけた 料理が 透明のまま 残ることが ないよう、あとで 盤面に ない 料理を 掃除する */
     function showArrival(ar){ seatMadeFx();
       var LW = (calm || ar.boss) ? 0 : (function(){ var lw = byeLeft(ar.x,ar.y); return lw > 0 ? Math.round(lw) + LAND_GAP : 0; })();   /* d617（本人の指摘）: 同じ席に 帰りぎわの お客さんが いると 新しい 鳥さんは その分 待ってから 降りる → ひとこと・光・音・鳴き声も 同じだけ 待つ */ if(ar.crew){ ar.crew.forEach(function(cid,i){ later(function(){ if(over || dead || !S || cEls[cid]) return; var q = S.cust.filter(function(z){ return z.id === cid; })[0]; if(q) mkCust(q,'in'); }, 260 + i*220); }); }   /* 部下を 引きつれて 来た（d281） */
       if(ar.boss) bossEntrance(ar); if(ar.boss && ar.crew && ar.crew.length) later(function(){ if(!over && !dead && S) bossInvite(ar.id); }, 1900); if(ar.esc && !ar.bn) escortCue(ar); if(ar.bn) later(function(){ if(over || dead) return; FX.ring(ar.x,ar.y); announce(Game.t('bl.bonus.come')); try{ sfxCheer(); }catch(eBn){} }, 600 + LW); rareCue(ar,LW); if(ar.pdk) later(function(){ if(over) return; FX.ring(ar.x,ar.y); if(!calm) sfxCheer();   /* d614（本人の案）: 上のひとことはやめて、席の札バッジ（.dnPdMark）で見せる */ announce(Game.t(ar.pdk === 's' ? 'pd.cue.swSay' : 'pd.cue.pdSay')); }, 500 + LW); if(ar.daily) later(function(){ if(over) return; FX.ring(ar.x,ar.y); FX.say(Game.t(rareNew(ar) ? 'daily.say.rare' : 'daily.say.new'), 3000); if(!calm) sfxCheer(); announce('今日の特別なお客さんが来ました。まだずかんにのっていない鳥さんです'); }, 500 + LW); var gm = matesOf(S,ar), isNew = !!S.free && !ar.boss && zkOf(ar) === 'no'; mkCust(ar,'in'); if(ar.boss) bossCarpet(ar); if(!isNew){ if(LW) later(function(){ if(!over && !dead) sfxArrive(); }, LW); else sfxArrive(); } if(!replaying && ar.bird){ later(function(){ if(over || dead) return; try{ if(Game.voice) Game.voice.play(ar.bird); }catch(eV){} }, 120 + LW); }   /* d231（ためし）: 来たときの 鳥さんの 声 */ gm.forEach(function(m,i){ later(function(){ if(S.cust.some(function(q){ return q.id === m.id; }) && !cEls[m.id]) mkCust(m,'in'); }, 120 + i*140); }); if(isNew) shutterCue(ar,LW); else later(function(){ FX.ring(ar.x,ar.y); if(over || dead) return; if(ar.boss || ar.kind === 'vip'){ FX.sayAt(ar.x,ar.y,hiOf(ar),{k:'hi',ms:1600}); arHiAt = Date.now(); return; }   /* d625: おえらいさんは 今までどおり せりふ */ if(arHiRecent()) return;   /* d628（本人の指摘）: 撮れずに 再来店した 鳥さんの せりふは やめた（シャッターの 演出だけ） */ FX.floatText(ar.x + .32,ar.y - .3,'♪',{solo:true,scale:1.5}); }, (ar.boss && carpetOn()) ? CARPET.roll + CARPET.walk : 160 + LW + (ar.grp ? gm.length*140 : 0));   /* d623（本人の決め・試し）: 来店は 文字を 出さず「光の 輪＋小さな ♪」だけ（ずかんに いない 鳥さんは 特別な 演出）。♪ は 同時に 2つ以上 出さない（0.7秒 以内の 2つめは 省略）。戻すときは d621 の 吹き出し（hiOf） */ announce((KIND_SAY[ar.kind] || KIND_SAY.normal) + '。ほしい料理は ' + ar.req.map(function(v){ return NAME[v] || v; }).join('と')); }   /* お客さんが、来る演出（スワイプのあと・出したあと、どちらも、おなじ・d134） */
@@ -14163,15 +14183,14 @@ announce(Game.t('boss.munch.ann', {n:r.gobble.tiles.length})); }
     function paintReplayBtn(){
       var u = rpUsable().length, lbl = replaying ? '■ とめる' : '▶ リプレイ';
       if(undoBtn._lbl !== lbl){ undoBtn._lbl = lbl; undoBtn.textContent = lbl; }
-      undoBtn.setAttribute('aria-label', replaying ? 'リプレイを、とめる' : (u ? 'リプレイ。直前の ' + Math.min(rpToggle,u) + ' 手を、前の盤面から、ゆっくり見なおします（盤面は、変わりません）' : 'リプレイ。まだ、見なおせる動きが、ありません'));
+      undoBtn.setAttribute('aria-label', replaying ? 'リプレイを、とめる' : (u ? 'リプレイ。直前の 1 手を、前の盤面から、ゆっくり見なおします。再生中の 丸い 数字で、2手前・3手前に できます（盤面は、変わりません）' : 'リプレイ。まだ、見なおせる動きが、ありません'));
       undoBtn.disabled = !replaying && (!u || !!S.dayDone || (busy && !moving));   /* ゲームオーバーの あとも、直前の 動きを リプレイできる（d282） */ undoBtn.classList.toggle('on', replaying);
     }
     function replayPress(){
       if(replaying){ replayStop(); return; }
       if(!M.replay || dead || busy || S.dayDone || FX.isLocked()) return;
       var u = rpUsable(); if(!u.length) return;
-      var depth = Math.min(rpToggle, u.length); rpToggle = rpToggle === 1 ? 2 : 1;   /* 押すたびに、1手前 → 2手前 → 1手前… */
-      rpBegin(u.slice(-depth), depth);
+      rpBegin(u.slice(-1), 1);   /* d649（本人の決め）: 切りかえは やめた。まず 直前の 1手。2手前・3手前は 再生中の 丸い 数字を タップ */
     }
     function rpLoad(rec){ S = JSON.parse(rec.snap); rcPut(rec.rc); maxSeen = rec.mx; pending = null; busy = false; moving = false; rebuild(); }
     function rpBegin(recs,depth){
@@ -14181,9 +14200,25 @@ announce(Game.t('boss.munch.ann', {n:r.gobble.tiles.length})); }
       var wasOver = over; if(over) setOver(false);
       RP = {wasOver:wasOver, bk:{S:JSON.stringify(S), hist:hist.slice(), rc:rcSnap(), mx:maxSeen}, recs:recs, i:0, j:0, tm:0, stopping:false, depth:depth, t0:Date.now(), endAt:false, band:null};
       replaying = true; FX.dismissAll(); rpLoad(recs[0]);
-      wrap.classList.add('replaying'); RP.band = el('div','dnReplayBand',depth + '手前から　リプレイ中'); RP.band.setAttribute('aria-hidden','true'); boardBox.appendChild(RP.band); try{ Game.mgAbove(board, RP.band, 0); RP.band.style.translate = '-50% 0'; }catch(eAb){}   /* d478: 盤面の「上」へ */
-      announce('リプレイ。' + depth + '手前から、見なおします。盤面をさわると、止まります'); refresh();
+      wrap.classList.add('replaying'); RP.band = rpMakeBand(); boardBox.appendChild(RP.band); rpPaintBand(); try{ Game.mgAbove(board, RP.band, 0); RP.band.style.translate = '-50% 0'; }catch(eAb){}   /* d478: 盤面の「上」へ */
+      announce('リプレイ。' + depth + '手前から、見なおします。丸い 数字で、見る 手を かえられます。盤面をさわると、止まります'); refresh();
       RP.tm = setTimeout(rpStep, 600);
+    }
+    /* リプレイの 帯（d649・本人の決め: 丸い 数字の 札＋フィルムの 目盛り）: 丸い 数字＝「何手前」。いま 見ている 手は 金で 塗る・見おわった 手は うすい 金・これから は ふち だけ・今回の 範囲の 外は うすく。数字を タップすると、その手前から やりなおす */
+    function rpMakeBand(){
+      var b = el('div','dnReplayBand'), n = rpUsable().length; b.appendChild(el('span','rpTitle',Game.t('rp.title')));
+      var row = el('span','rpDots'); for(var k = n; k >= 1; k--){ (function(k){ var d = el('button','rpDot',String(k)); d.type = 'button'; d.setAttribute('data-n',k); d.setAttribute('aria-label',Game.t('rp.dot.aria',{n:k}));
+        d.addEventListener('click', function(e){ e.stopPropagation(); rpFrom(k); }); d.addEventListener('pointerdown', function(e){ e.stopPropagation(); }); row.appendChild(d); })(k); }
+      b.appendChild(row); b.appendChild(el('span','rpNow','')); return b;
+    }
+    function rpPaintBand(){
+      if(!RP || !RP.band) return; var cur = RP.depth - RP.i, fin = RP.i >= RP.recs.length;
+      [].forEach.call(RP.band.querySelectorAll('.rpDot'), function(d){ var k = +d.getAttribute('data-n'); d.className = 'rpDot' + (k > RP.depth ? ' out' : (fin || k > cur) ? ' done' : (k === cur ? ' cur' : '')); });
+      var nw = RP.band.querySelector('.rpNow'); if(nw) nw.textContent = fin ? Game.t('rp.end') : Game.t('rp.now',{n:cur});
+    }
+    function rpFrom(n){   /* 丸い 数字を タップ: その 手前から やりなおす */
+      var u = rpUsable(); if(!RP || RP.stopping || n < 1 || n > u.length) return;
+      if(busy){ RP.next = n; replayStop(); return; } RP.next = n; replayStop();
     }
     function replayStop(){ if(!RP || RP.stopping) return; RP.stopping = true; clearTimeout(RP.tm); RP.tm = setTimeout(rpStep, 0); }   /* すぐ止める: 動いている途中の1手だけ、終わるのを待って（すべるのは、一瞬）、もとの盤面に、もどす */
     function rpDo(a){
@@ -14213,19 +14248,21 @@ announce(Game.t('boss.munch.ann', {n:r.gobble.tiles.length})); }
       if(RP.stopping){ if(busy){ RP.tm = setTimeout(rpStep, 50); return; } rpRestore(false); return; }
       if(busy || FX.isLocked() || Game.ui.isOpen()){ if(Date.now() - RP.t0 > 90000){ replayStop(); return; } RP.tm = setTimeout(rpStep, 100); return; }
       var rec = RP.recs[RP.i];
-      if(!rec){ if(!RP.endAt){ RP.endAt = true; RP.tm = setTimeout(rpStep, 500); return; } rpRestore(false); return; }   /* さいごまで、見せたら、少しだけ、間をおいて、もどる */
+      if(!rec){ if(!RP.endAt){ RP.endAt = true; rpPaintBand(); RP.tm = setTimeout(rpStep, 500); return; } rpRestore(false); return; }   /* さいごまで、見せたら、少しだけ、間をおいて、もどる */
       if(RP.j === 0 && RP.i > 0 && JSON.stringify(S) !== rec.snap) rpLoad(rec);   /* 前の手の終わりと、つぎの手の始まりが、ずれたら（記録に、ない変化）、つぎの手の盤面から */
-      var a = rec.acts[RP.j++]; if(RP.j >= rec.acts.length){ RP.i++; RP.j = 0; }
+      var a = rec.acts[RP.j++]; if(RP.j >= rec.acts.length){ RP.i++; RP.j = 0; } rpPaintBand();
       if(!a){ RP.tm = setTimeout(rpStep, 0); return; }
       rpActing = true; try{ rpDo(a); }catch(err){ try{ if(window.console) console.warn('[diner] リプレイの、エラー。とめます', err); }catch(e0){} RP.stopping = true; } finally { rpActing = false; }
       RP.tm = setTimeout(rpStep, REPLAY_MS);
     }
     function rpRestore(hard){
-      if(!RP) return; var b = RP.bk, wo = RP.wasOver; clearTimeout(RP.tm); if(RP.band) RP.band.remove(); RP = null;
+      if(!RP) return; var b = RP.bk, wo = RP.wasOver, nx = RP.next | 0; clearTimeout(RP.tm); if(RP.band) RP.band.remove(); RP = null;
       replaying = false; rpActing = false; wrap.classList.remove('replaying');
       S = JSON.parse(b.S); hist = b.hist; rcPut(b.rc); maxSeen = b.mx; pending = null; busy = false; moving = false;
       if(hard){ if(wo) over = true; return; }   /* d506: 閉店後の 盤面は 保存し直さない。ホームへ もどるとき: 盤面を、つくりなおさず、すぐ保存へ */
-      rebuild(); if(wo) setOver(true); announce('リプレイ、おわり。もとの盤面に、もどりました'); if(!wo){ try{ autoServeKick(); }catch(eA){} }
+      rebuild(); if(wo) setOver(true);
+      if(nx){ var uu = rpUsable(); if(uu.length){ rpBegin(uu.slice(-Math.min(nx, uu.length)), Math.min(nx, uu.length)); return; } }
+      announce('リプレイ、おわり。もとの盤面に、もどりました'); if(!wo){ try{ autoServeKick(); }catch(eA){} }
     }
     function rpDrop(){ if(RP){ clearTimeout(RP.tm); if(RP.band) RP.band.remove(); RP = null; } replaying = false; rpActing = false; if(wrap) wrap.classList.remove('replaying'); }   /* 盤面を、入れかえるとき（はじめから）・画面をはなれるとき: もどさず、やめる */
     cleanups.push(function(){ rpDrop(); });
@@ -14452,10 +14489,16 @@ announce(Game.t('boss.munch.ann', {n:r.gobble.tiles.length})); }
     function key(e){ if(e.key === 'Tab') return; if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); close(); return; } if((e.key === 'Enter' || e.key === ' ') && root.contains(document.activeElement)){ e.stopPropagation(); return; } e.preventDefault(); e.stopPropagation(); }
     ['pointerdown','pointerup','touchstart','touchmove','touchend','mousedown','click'].forEach(function(n){ root.addEventListener(n, function(e){ e.stopPropagation(); }, {passive:true}); });
     hole.addEventListener('click', function(){ close(); target.click(); });
-    later_.addEventListener('click', function(){ close(); });
+    later_.addEventListener('click', function(){ close(); }); swipeClose(root, close);
     window.addEventListener('resize', place); window.addEventListener('keydown', key, true);
     place(); tm = setInterval(place, 300); try{ hole.focus({preventScroll:true}); }catch(eF){}
     return close;
+  }
+  function swipeClose(root, close){   /* d649（本人の決め）: 案内は スワイプでも 消える（消すだけ・盤面は 動かさない。案内の 外へは 通さない ので 盤面の スワイプには ならない） */
+    var px = null, py = null; root.style.touchAction = 'none';
+    root.addEventListener('pointerdown', function(e){ px = e.clientX; py = e.clientY; });
+    root.addEventListener('pointermove', function(e){ if(px === null) return; if(Math.hypot(e.clientX - px, e.clientY - py) >= 24){ px = null; close(); } });
+    root.addEventListener('pointerup', function(){ px = null; }); root.addEventListener('pointercancel', function(){ px = null; });
   }
   /* d618（本人の決め）: はじめての 案内を ぜんぶ「まわりを うす暗くして、見る所だけ 明るく」に そろえる。穴は どの 要素でも 角丸（複数可）。
      どこを タップしても 閉じる（閉じた タップは 盤面に 通さない）。スワイプ・キーも 受けとめる。getTargets は 呼ぶたびに 最新の 要素を 返す。返り値＝閉じる 関数 */
@@ -14484,7 +14527,7 @@ announce(Game.t('boss.munch.ann', {n:r.gobble.tiles.length})); }
     }
     function key(e){ if(e.key === 'Tab') return; e.preventDefault(); e.stopPropagation(); if(e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') close(); }
     ['pointerdown','pointerup','touchstart','touchmove','touchend','mousedown'].forEach(function(n){ root.addEventListener(n, function(e){ e.stopPropagation(); }, {passive:true}); });
-    root.addEventListener('click', function(e){ e.stopPropagation(); close(); });
+    root.addEventListener('click', function(e){ e.stopPropagation(); close(); }); swipeClose(root, close);
     window.addEventListener('resize', place); window.addEventListener('keydown', key, true);
     place(); tm = setInterval(place, 300); try{ root.setAttribute('tabindex','-1'); root.focus({preventScroll:true}); }catch(eF){}
     return close;
@@ -15943,7 +15986,7 @@ Game.profile = (function(){
       body.appendChild(P.chips(skSt, function(){ render('skill'); }, {found:fnd}));
       body.appendChild(el('p','skFound','見つけた スキル　' + fnN + ' / ' + SK.list.length + (fnN < SK.list.length ? Game.t('zk.sk.hint') : '')));
       if(skSt.sel !== 'all'){
-        var s = SK.get(skSt.sel), card = el('div','skCard'); card.appendChild(el('b',null,s.name + '　／　チャージ ' + SK.cdText(s.id))); card.appendChild(el('p',null,s.short)); var pu = el('ul','skPts'); (s.pts || []).forEach(function(t){ pu.appendChild(el('li',null,t)); }); card.appendChild(pu);   /* d217: ひとこと＋大事な点（長押しの窓と同じ書きかた） */
+        var s = SK.get(skSt.sel), card = el('div','skCard'); card.appendChild(el('b',null,s.name + '　／　チャージ ' + SK.cdText(s.id))); card.appendChild(el('p',null,s.short)); var pu = el('ul','skPts'); (s.pts || []).filter(Boolean).forEach(function(t){ pu.appendChild(el('li',null,t)); }); card.appendChild(pu);   /* d217: ひとこと＋大事な点（長押しの窓と同じ書きかた） */
         var ul = el('ul','skRules'); s.rules.forEach(function(t){ ul.appendChild(el('li',null,t)); }); ul.hidden = true;
         var fb = el('button','skFold','くわしく ▼'); fb.type = 'button'; fb.setAttribute('aria-expanded','false'); fb.addEventListener('click', function(){ ul.hidden = !ul.hidden; fb.textContent = ul.hidden ? 'くわしく ▼' : 'たたむ ▲'; fb.setAttribute('aria-expanded', ul.hidden ? 'false' : 'true'); });
         card.appendChild(fb); card.appendChild(ul); body.appendChild(card);
@@ -16694,11 +16737,11 @@ Game.skills = (function(){
     {id:'app', name:Game.t('sk.app.name'), short:Game.t('sk.app.short'), pts:[Game.t('sk.app.p1'), Game.t('sk.app.p2'), Game.t('sk.app.p3')],
      rules:[Game.t('sk.app.r1'), Game.t('sk.app.r2')],
      cd:20},
-    {id:'spice', name:'スパイス',       short:'材料が ぜんぶ ワンランクアップ！', pts:['盤面の 材料が ひとつ 上の 数字に（32まで）','注文と そろえば そのまま 提供','手数は すすまない'],
-     rules:['盤面の 材料が ぜんぶ、ひとつ 上の 数字になる（2 → 4 → 8 …）。','32 以上の 料理は、そのまま（育てられるのは 32 まで）。','お客さんの 注文と そろえば、そのまま 提供に なる。','手数は すすまない。','チャージは 使ったときから 数える。'],
+    {id:'spice', name:'スパイス',       short:'材料が ぜんぶ ワンランクアップ！', pts:['盤面の 材料が ひとつ 上の 数字に（32まで）','注文と そろえば そのまま 提供',],
+     rules:['盤面の 材料が ぜんぶ、ひとつ 上の 数字になる（2 → 4 → 8 …）。','32 以上の 料理は、そのまま（育てられるのは 32 まで）。','お客さんの 注文と そろえば、そのまま 提供に なる。','チャージは 使ったときから 数える。'],
      cd:20},
     {id:'chef',  name:'イタリアンシェフ', short:'ピザか パスタを、その場で つくる！', pts:['材料 32ぶんで、ピザ（32）か パスタ（64）','どちらに なるかは おまかせ','材料が たりないと 使えない'],
-     rules:['盤面の 材料 32ぶんを つかって、ピザ（32）か パスタ（64）を つくる。どちらに なるかは、半々（おまかせ）。','材料の 合計が 32 に たりないときは、使えない（チャージは 使わない）。','材料に 使えるのは、32 より 小さい 数字だけ。小さい 材料を なるべく たくさん 使う。ほかの 材料は そのまま。','できた 料理は、ランダムな あきマスに 置かれる。ゲージ・連鎖は 数えない。','手数は すすまない。'],
+     rules:['盤面の 材料 32ぶんを つかって、ピザ（32）か パスタ（64）を つくる。どちらに なるかは、半々（おまかせ）。','材料の 合計が 32 に たりないときは、使えない（チャージは 使わない）。','材料に 使えるのは、32 より 小さい 数字だけ。小さい 材料を なるべく たくさん 使う。ほかの 材料は そのまま。','できた 料理は、ランダムな あきマスに 置かれる。ゲージ・連鎖は 数えない。',''],
      cd:30},
     {id:'tidy',  name:Game.t('sk.tidy.name'), short:Game.t('sk.tidy.short'), pts:[Game.t('sk.tidy.p1'), Game.t('sk.tidy.p2'), Game.t('sk.tidy.p3')],   /* d223: 旧せいとんタイムの自動整理。文鳥の鳥さんだけ（45_partner.js の kind）。文は 辞書（02_i18n_ja.js の sk.tidy.◯◯）。ほかのスキルの文も、あとで 辞書へ */
      rules:[Game.t('sk.tidy.r1'), Game.t('sk.tidy.r2'), Game.t('sk.tidy.r3'), Game.t('sk.tidy.r4'), Game.t('sk.tidy.r5')],
@@ -16725,7 +16768,7 @@ Game.skills = (function(){
      rules:[Game.t('sk.stock.r1'), Game.t('sk.stock.r2'), Game.t('sk.stock.r3'), Game.t('sk.stock.r4')],
      cd:50},
     {id:'lure',  name:'まねきどり',     short:'まだ 会えていない 鳥さんを、まねく！', pts:['つぎに 来る お客さんが、ずかんに ない 鳥さんに','お金は かからない','★3 の 鳥さんが もっているよ'],
-     rules:['ボタンを おすと、つぎに 来る「ふつうの お客さん」が、ずかんに まだ ない 鳥さんに なる（段階〔★〕の 出やすさは そのまま）。','効くのは 1羽ぶん。つかったあとは、つぎの お客さんが 来るまで、もう つかえない。','ずかんの 鳥さんに ぜんぶ 会えたときは、つかえない。','手数は すすまない。チャージは 使ったときから 数える。★3 の 鳥さんが もっているよ。'],
+     rules:['ボタンを おすと、つぎに 来る「ふつうの お客さん」が、ずかんに まだ ない 鳥さんに なる（段階〔★〕の 出やすさは そのまま）。','効くのは 1羽ぶん。つかったあとは、つぎの お客さんが 来るまで、もう つかえない。','ずかんの 鳥さんに ぜんぶ 会えたときは、つかえない。','チャージは 使ったときから 数える。★3 の 鳥さんが もっているよ。'],
      cd:50},
     {id:'phoenix', name:Game.t('sk.phoenix.name'), short:Game.t('sk.phoenix.short'), pts:[Game.t('sk.phoenix.p1'), Game.t('sk.phoenix.p2'), Game.t('sk.phoenix.p3')],   /* d503（本人の決め）: ほうおうだけ。ボタンの スキル＋ふっかつ。待ち手数 15（仮） */
      rules:[Game.t('sk.phoenix.r1'), Game.t('sk.phoenix.r2'), Game.t('sk.phoenix.r3')],
@@ -16737,6 +16780,7 @@ Game.skills = (function(){
      rules:['5手のあいだ、お待たせメーターが 溜まらない（ふえも、へりも しない）。','気にせず、サクサク 動かせる。','チャージは、5手の 効果が 切れてから 数える。'],
      cd:10, len:5}
   ];
+  LIST.forEach(function(s){ if(s.pts) s.pts = s.pts.filter(Boolean); });   /* d649: 「手数は すすまない」を 消した ぶんの 空の 項目を 取りのぞく */
   /* d577（本人の決め）: 既存スキルの 待ち手数は ×1.5（切り上げ・1つの 倍率）。効果の 長さ len は 変えない。fixed の スキル（おうえん）は 対象外 */
   var CD_MUL = 1.5;
   function mulCd(c){ return Math.ceil(c*CD_MUL - 1e-9); }
@@ -17316,7 +17360,7 @@ Game.bingo = (function(){
    始める前に、チェックで 任意に えらぶ（チェックなし＝いつもの 1024）。モードの 一覧は 下の LIST（あとで ◯◯モードを 足せる）。
    ・席がえモード（swap）: 30〜40手に 1回（毎回 ランダム）、**4つの 角（左上・右上・左下・右下）ぜんぶ**の 中身が ランダムに 並べかわる（4つの 角の 中身の 並べかえ。
        毎回 かならず 少なくとも 1つの タイルが 動く＝並べかえ前と 同じには ならない。となりどうしの 入れ替えも 起こる。空の 角も 対象＝空と 数字が 入れ替わる。角以外の マスは そのまま）。
-       3手前から 予告（4つの 角ぜんぶが ゆっくり 光る＋「もうすぐ 角が かわるよ」・どの 角が どこへ 行くかは 見せない・動きを へらす 設定では 光るだけ）。手数は すすまない。
+       3手前から 予告（4つの 角ぜんぶが ゆっくり 光る＋「もうすぐ 角が かわるよ」・どの 角が どこへ 行くかは 見せない・動きを へらす 設定では 光るだけ）。
    ・倍速モード（dbl）: 1スワイプで 新しい 材料（2か4）が 2つ 出る（空きが 1マスなら 1つ）。動けなくなる 判定は 2つ 出した あとの 盤面で 見る。
    ・ちょうせん（d360・本人の決め）: 「ひとつ戻る無し」（noundo）。ゲーム中の「戻す」を ふさぐ（ボタンは グレーで のこす・キーも きかない）。追加ルール（席がえ・倍速）を 1つ以上 つけて 1024に とどいたら ひらく（CFG.chalAt／CFG.chalMods。0 なら それぞれ 条件なし）。ほかの 追加ルールと 組みあわせても よい。CHAL の 一覧に 足せば ほかの ちょうせんも 足せる。
    ・保存: S.mx＝{m:[えらんだ モード], sn:入れ替えた 回数, nx:つぎの 入れ替えが 起きる 手数（S.moves が これに なったら）, d:（使っていない・0 の まま。古い 保存との ひかえ）}（新しい 項目の 追加だけ）。
@@ -18303,7 +18347,7 @@ Game.modes.free = function(ctx, shopVariant){
   window.addEventListener('resize', function(){ fitNext(); });
   var partyMsg = '', partyMsgT = 0, wasParty = false, normalPinT = '';   /* d482（本人の指摘）: 満員御礼の「スタート」は、帯の中に 数秒だけ 出して、そのあと ふつうの「満員御礼中 あと◯人」に かわる（盤面の まんなかの 字と 帯が かぶらない）。終わりの 合図も、帯が 消えるとき（最後の お客さんが 帰ったとき）に */
   var shown = false, bar = null, nextBox = null, nextFace = null, nxIn = null, nxTag = null, nxPin = null, shopB = {}, lastSig = '', penT = 0;
-  var entered = false, isShop = !!shopVariant, shinMode = isShop, size = isShop ? 4 : 5, dbl = false, sb = null, sbSetId = '', quick = false, lastLv = 0, lastMile = 0, recShown = false, dangerSaid = false, lastFilm = -1, lastGoalSay = 0;
+  var entered = false, isShop = !!shopVariant, shinMode = isShop, size = isShop ? 4 : 5, dbl = false, sb = null, sbSetId = '', quick = false, lastLv = 0, lastMile = 0, recShown = false, dangerSaid = false, dangerHint = false, lastFilm = -1, lastGoalSay = 0;
   var KIND_NM = {big:'大食い', set:'セット', vip:'おえらいさん'};
   var cardPending = false, cardOpen = false;   /* ゴール（d174）: 150羽の祝いの最中・営業達成の画面が出ているあいだ、「行き止まり」の判定を、待たせる */
   var WAVE_NM = {truck:'どっさり入荷', party:'満員御礼', myth:'幻の食材', crunch:'山場', boss:'おえらいさん'};
@@ -18347,28 +18391,74 @@ Game.modes.free = function(ctx, shopVariant){
   function fmt(n){ return (n | 0).toLocaleString('ja-JP'); }
   function mk(tag,cls,tx){ var e = document.createElement(tag); if(cls) e.className = cls; if(tx != null) e.textContent = tx; return e; }
   var resChip = null, overCounted = false, overOld = null;   /* d503: 時の砂で 閉店を もどした とき、回数と 前の ベストを 2回 数えない */
-  function resetFlags(){ if(resChip){ try{ resChip.remove(); }catch(eC){} resChip = null; } overCounted = false; overOld = null; lastFilm = -1; lastGoalSay = 0; cardPending = false; cardOpen = false; gateShown = false; shown = false; lastLv = 0; lastMile = 0; recShown = false; dangerSaid = false; }
+  function resetFlags(){ if(resChip){ try{ resChip.remove(); }catch(eC){} resChip = null; } overCounted = false; overOld = null; lastFilm = -1; lastGoalSay = 0; cardPending = false; cardOpen = false; gateShown = false; shown = false; lastLv = 0; lastMile = 0; recShown = false; dangerSaid = false; dangerHint = false; }
   function bc0Now(){ try{ return Game.zukan && Game.zukan.birdCount ? (Game.zukan.birdCount() | 0) : 0; }catch(e){ return 0; } }   /* 始めたときに、ずかんにいた鳥さんの数（営業達成の「新しい鳥さん」の数え用） */
   /* d437（本人の決め・案1/色A）: おえらいさんの 体力表示。出し終えた 皿は「✓N」・いまの皿と つぎの皿・入りきらない分は「+N」・右に 大攻撃までの 手数 */
   function bossHpText(h){ var left = h.plates.length - h.got; return h.every ? Game.t('boss.hp.aria', {left:left, t:h.every - h.n}) : Game.t('boss.hp.ariaPlates', {left:left}); }
-  /* 残りの 目盛り（共通の 部品・d441）: total この うち、すすんだ on こを ぬる */
+  /* おえらいさんの 体力バー（d644・本人の決め 2026-12-20: 王冠の顔＋赤い バー＋皿ごとの 区画）。顔＝おえらいさん／赤い バー＝体力／区画＝皿（いまの皿は 金）。出し終えた 皿は ほそい 空の わく。登場で バーが 伸びる・皿を 出すと 料理が 顔へ 飛んで 区画が 割れる・「✓N」と「大攻撃 あと◯手」の札は やめた（数えは 正確でなく〔出すと戻る・サクサク中は止まる・合体が先で 起きない 等〕、本番の風船では 出ない）。怒り顔も なし */
+  function bhMotionOff(){ return !!(ctx.calm || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)); }
+  function bhIntro(root){
+    var row = root.querySelector('.bhRow'), face = root.querySelector('.bhFace'); if(!row || !face || !row.animate) return;
+    row.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}], {duration:650, easing:'cubic-bezier(.2,.8,.2,1)'});
+    face.animate([{transform:'translateY(-18px) scale(.5)',opacity:0},{transform:'translateY(0) scale(1.18)',opacity:1,offset:.6},{transform:'translateY(0) scale(1)',opacity:1}], {duration:520, easing:'ease-out'});
+    [].forEach.call(row.querySelectorAll('.bhPlate'), function(c, i){ c.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(.3)',opacity:0,offset:.45},{transform:'scale(1.18)',opacity:1,offset:.8},{transform:'scale(1)',opacity:1}], {duration:760 + i * 110}); });
+  }
+  function bhHit(face, k){   /* のけぞり（盤面の おえらいさんの bossHit と 同じ かたち: 左右に ゆれて つぶれる・のびる） */
+    var a = 7 * (k || 1); face.animate([{transform:'translateX(0) scale(1)'},{transform:'translateX(' + (-a) + 'px) scale(1.18,.82)',offset:.12},{transform:'translateX(' + (a * .8) + 'px) scale(.9,1.12)',offset:.28},{transform:'translateX(' + (-a * .55) + 'px) scale(1.08,.94)',offset:.46},{transform:'translateX(' + (a * .3) + 'px) scale(1)',offset:.68},{transform:'none'}], {duration:(k || 1) > 1 ? 800 : 600, easing:'cubic-bezier(.3,1.3,.5,1)'});
+  }
+  function bhFinale(box, root, plate){   /* 最後の 皿: 顔へ 飛ぶ → 大きく のけぞる → 金の 輪と 星が ひろがり、王冠が はねる → 帯が ふわっと 消える（何も 起きずに 消えない・d647） */
+    var face = root.querySelector('.bhFace'), crown = root.querySelector('.bhCrown'), rr = root.getBoundingClientRect(), pr = plate.getBoundingClientRect(), fr = face.getBoundingClientRect();
+    var sx = pr.left + pr.width / 2 - rr.left, sy = pr.top + pr.height / 2 - rr.top, fx = fr.left + fr.width / 2 - rr.left, fy = fr.top + fr.height / 2 - rr.top, v = root._first;
+    var fly = mk('span','bhFly'); fly.setAttribute('aria-hidden','true'); if(v) fly.appendChild(Game.art.food(v,'f')); fly.style.left = sx + 'px'; fly.style.top = sy + 'px'; root.appendChild(fly); plate.style.visibility = 'hidden';
+    var done = false, fin = function(){ if(done) return; done = true; try{ root.remove(); }catch(e){} paintBossHp(box, null); };
+    var an = fly.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate(calc(-50% + ' + ((fx - sx) / 2).toFixed(1) + 'px),calc(-50% - 14px)) scale(1.35)',offset:.5},{transform:'translate(calc(-50% + ' + (fx - sx).toFixed(1) + 'px),calc(-50% + ' + (fy - sy).toFixed(1) + 'px)) scale(.5)'}], {duration:380, easing:'ease-in'});
+    an.onfinish = function(){
+      fly.remove(); bhHit(face, 2);
+      var ring = mk('span','bhRing'); ring.style.left = fx + 'px'; ring.style.top = fy + 'px'; root.appendChild(ring);
+      ring.animate([{transform:'translate(-50%,-50%) scale(.6)',opacity:1},{transform:'translate(-50%,-50%) scale(2.8)',opacity:0}], {duration:650, easing:'ease-out'}).onfinish = function(){ ring.remove(); };
+      for(var i = 0; i < 12; i++){ var sd = mk('i','bhShard' + (i % 2 ? ' g' : '')), ag = i / 12 * Math.PI * 2, d = 30 + (i % 3) * 12; sd.style.left = fx + 'px'; sd.style.top = fy + 'px'; root.appendChild(sd);
+        sd.animate([{transform:'translate(-50%,-50%) scale(1.2)',opacity:1},{transform:'translate(calc(-50% + ' + (Math.cos(ag) * d).toFixed(1) + 'px),calc(-50% + ' + (Math.sin(ag) * d).toFixed(1) + 'px)) rotate(' + (i * 60) + 'deg) scale(.2)',opacity:0}], {duration:700, easing:'cubic-bezier(.1,.6,.3,1)'}).onfinish = (function(q){ return function(){ q.remove(); }; })(sd); }
+      if(crown && crown.animate) crown.animate([{translate:'0 0'},{translate:'0 -16px',offset:.4},{translate:'0 0'}], {duration:700, easing:'ease-out'});
+      setTimeout(function(){ if(done) return; var fo = root.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-6px)'}], {duration:420, easing:'ease-in', fill:'forwards'}); fo.onfinish = fin; }, 800);
+    };
+    setTimeout(fin, 2600);
+  }
+  function bhServe(root, oRect, v){   /* 皿を 出した: 区画の 料理が 顔へ 飛ぶ → 顔が のけぞる。区画が 割れた あとが（新しい 帯の）ほそい 空の わく */
+    var face = root.querySelector('.bhFace'), rr = root.getBoundingClientRect(); if(!face || !oRect || !face.animate || !rr.width) return;
+    var fr = face.getBoundingClientRect(), sx = oRect.left + oRect.width / 2 - rr.left, sy = oRect.top + oRect.height / 2 - rr.top, dx = fr.left + fr.width / 2 - rr.left - sx, dy = fr.top + fr.height / 2 - rr.top - sy;
+    var fly = mk('span','bhFly'); fly.setAttribute('aria-hidden','true'); if(v) fly.appendChild(Game.art.food(v,'f')); fly.style.left = sx + 'px'; fly.style.top = sy + 'px'; root.appendChild(fly);
+    for(var i = 0; i < 8; i++){ var sd = mk('i','bhShard' + (i % 2 ? ' g' : '')), ag = i / 8 * Math.PI * 2, d = 22 + (i % 3) * 9; sd.style.left = sx + 'px'; sd.style.top = sy + 'px'; root.appendChild(sd);
+      sd.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate(calc(-50% + ' + (Math.cos(ag) * d).toFixed(1) + 'px),calc(-50% + ' + (Math.sin(ag) * d + 14).toFixed(1) + 'px)) rotate(' + (i * 70) + 'deg) scale(.3)',opacity:0}], {duration:520, easing:'cubic-bezier(.1,.6,.3,1)'}).onfinish = (function(q){ return function(){ q.remove(); }; })(sd); }
+    var an = fly.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate(calc(-50% + ' + (dx / 2).toFixed(1) + 'px),calc(-50% - 14px)) scale(1.35)',offset:.5},{transform:'translate(calc(-50% + ' + dx.toFixed(1) + 'px),calc(-50% + ' + dy.toFixed(1) + 'px)) scale(.5)'}], {duration:380, easing:'ease-in'});
+    an.onfinish = function(){ fly.remove(); bhHit(face, 1); };
+    var sh = oRect.width + 4; [].forEach.call(root.querySelectorAll('.bhPlate'), function(c){ c.animate([{transform:'translateX(' + sh + 'px)'},{transform:'translateX(0)'}], {duration:360, delay:300, easing:'cubic-bezier(.2,.8,.2,1)', fill:'backwards'}); });
+  }
+  /* 残りの 目盛り（共通の 部品・d441）→ d644: 顔＋バー */
   function paintBossHp(box,h){
-    var old = box.querySelector('.dnBossHp'); box.classList.toggle('nxBoss', !!h); if(!h){ if(old) old.remove(); return; }
-    var host = box.parentNode, sig = JSON.stringify(h) + (host ? host.clientWidth : 0); if(old && old._sig === sig) return;
-    var root = mk('div','dnBossHp' + ((Game.pairHlUntil | 0) > Date.now() ? ' pairHl' : '')); root._sig = sig; root.setAttribute('aria-hidden','true');
-    var row = mk('span','bhRow'), rest = h.plates.slice(h.got); root.appendChild(row);
-    function fill(keep,done){
-      row.textContent = ''; if(done && h.got > 0) row.appendChild(mk('span','bhDone','✓' + h.got));
-      rest.slice(0,keep).forEach(function(p,i){ var c = mk('span','bhPlate' + (i === 0 ? ' now' : '') + (p.length > 1 ? ' set' : '')); p.forEach(function(v,j){ if(j) c.appendChild(mk('em','','＋')); var a = Game.art.food(v,'f'), w = mk('span','bhFood'); w.appendChild(a); c.appendChild(w); c.appendChild(mk('b','',String(v))); }); row.appendChild(c); });
-      if(rest.length > keep) row.appendChild(mk('span','bhMore','+' + (rest.length - keep)));
+    var old = box.querySelector('.dnBossHp');
+    if(!h && old){   /* さいごの 1皿を 出した: すぐ 消さずに、倒した 演出を 見せる（のこり 1皿 ＋ 手数が すすんでいる ときだけ） */
+      if(old._fin) return; var lp = old.querySelectorAll('.bhPlate'), S0 = ctx.state && ctx.state();
+      if(lp.length === 1 && !bhMotionOff() && old.animate && S0 && (S0.moves | 0) > 0 && old.isConnected){ old._fin = 1; box.classList.add('nxBoss'); bhFinale(box, old, lp[0]); return; }
     }
-    if(h.every){ var t = h.every - h.n, hot = t <= 1, ch = mk('span','bhPow' + (hot ? ' hot' : '')); ch.appendChild(mk('span','bhPowT', Game.t(hot ? 'boss.power.next' : 'boss.power.left', {n:t}))); ch.appendChild(countPips('bhPips',h.every,h.n)); root.appendChild(ch); root.classList.toggle('hot', hot); }
-    if(old) old.replaceWith(root); else box.appendChild(root);
-    /* 入りきる 数だけ ならべる（あふれる 分は「+N」）。それでも 入らなければ「✓N」も はぶく */
-    var keep = Math.min(3, rest.length); fill(keep,true);
-    while(row.clientWidth && row.scrollWidth > row.clientWidth + 1 && keep > 1){ keep--; fill(keep,true); }
-    if(row.clientWidth && row.scrollWidth > row.clientWidth + 1) fill(keep,false);
-    if(!row.clientWidth && !paintBossHp.again){ paintBossHp.again = 1; setTimeout(function(){ paintBossHp.again = 0; if(box.isConnected && root.isConnected){ root._sig = ''; paintBossHp(box,h); } }, 60); }
+    if(old && old._fin && h){ old.remove(); old = null; }
+    box.classList.toggle('nxBoss', !!h); if(!h){ if(old) old.remove(); return; }
+    var host = box.parentNode, sig = JSON.stringify(h) + (host ? host.clientWidth : 0); if(old && old._sig === sig) return;
+    var root = mk('div','dnBossHp' + ((Game.pairHlUntil | 0) > Date.now() ? ' pairHl' : '')); root._sig = sig; root._got = h.got | 0; root.setAttribute('aria-hidden','true');
+    var rest = h.plates.slice(h.got), row = mk('span','bhRow'); root._first = rest.length ? rest[0][0] : 0;
+    var face = mk('span','bhFace'), fa = mk('span','bhFaceArt'), aid = h.bird || '🐦';
+    try{ if(h.sp && Game.art.packHas(Game.art.pack(),'char',h.sp)) aid = h.sp; }catch(eA){}
+    fa.appendChild(Game.art.char(aid)); face.appendChild(fa); face.appendChild(Game.art.deco('crown','bhCrown')); root.appendChild(face); root.appendChild(row);
+    var units = 0; h.plates.forEach(function(p){ units += p.length > 1 ? 1.6 : 1; }); row.style.setProperty('--bhn', String(Math.max(4, units)));   /* 幅は 皿の 数だけで きまる（出しても 変わらない）。出し終えた 皿は おなじ 幅の 空の わく */
+    h.plates.forEach(function(p,i){
+      var set = p.length > 1, c;
+      if(i < h.got) return;   /* d647: 出した 皿は 消えて、のこりが 左へ つまる（右の あいた ぶんが 減った 体力） */
+      else { c = mk('span','bhPlate' + (i === h.got ? ' now' : '')); p.forEach(function(v,j){ if(j) c.appendChild(mk('em','','＋')); var a = Game.art.food(v,'f'), w = mk('span','bhFood'); w.appendChild(a); c.appendChild(w); c.appendChild(mk('b','',String(v))); }); }
+      c.style.setProperty('--bhk', set ? '1.6' : '1'); row.appendChild(c);
+    });
+    var oRect = null, oVal = 0; if(old && (old._got | 0) < h.got){ var onow = old.querySelector('.bhPlate.now'); if(onow){ oRect = onow.getBoundingClientRect(); oVal = old._first; } }
+    var intro = !old || !!old._needIntro; if(old) old.replaceWith(root); else box.appendChild(root);
+    if(!row.clientWidth && !paintBossHp.again){ root._needIntro = intro; paintBossHp.again = 1; setTimeout(function(){ paintBossHp.again = 0; if(box.isConnected && root.isConnected){ root._sig = ''; paintBossHp(box,h); } }, 60); }
+    else if(!bhMotionOff()){ if(intro) bhIntro(root); else if(oRect) bhServe(root, oRect, oVal); }
   }
   var blank = false;   /* d433: ホームから 入った 直後の 仮の盤面（広さを えらぶ前の 背景）。保存しない・ごほうびを 渡さない。前は ここも fresh() で 作っていて、5×5 の つづきを 上書きしていた（パートナーが いると 開くだけで・いなくても ×で 閉じると 消えた） */
   function blankBoard(){ blank = true; try{ store.set('rollLedger', null); }catch(eRl){}
@@ -18962,7 +19052,7 @@ Game.modes.free = function(ctx, shopVariant){
           var bh = pk.hold && Game.diner.bossHud ? Game.diner.bossHud(S0) : null; paintBossHp(nextBox,bh);   /* d437: おえらいさんが いる間は、予告の 場所が 体力表示に なる */
           if(pk.hold){ nxIn.classList.add('nxTxt'); nxIn.textContent = 'おえらいさんがいる間は おやすみ'; }
           else { nxIn.classList.add('nxTxt'); nxIn.textContent = 'つぎ'; }   /* d635（本人の決め）: 手数は 言わない（早まることが 多く 困惑するため）。まもなくも つぎに そろえる */
-          var pi = Game.diner.bandInfo(S0); if(pi && pi.kind === 'grow' && !Game.entitlements.has('all')) pi = null; var bd0 = pi && BAND[pi.kind];   /* 増築の予告は、広げられる（ぜんぶひらいている）ときだけ */   /* 上の帯（d166 → d173）: 字と絵でも分かる（色だけに、頼らない） */
+          var pi = Game.diner.bandInfo(S0); if(pi && pi.kind === 'grow') pi = null;   /* d649（本人の決め）: 「増築まで あと◯羽」の 1行帯は 出さない（右上に 書いてある） */ var bd0 = pi && BAND[pi.kind];   /* 増築の予告は、広げられる（ぜんぶひらいている）ときだけ */   /* 上の帯（d166 → d173）: 字と絵でも分かる（色だけに、頼らない） */
           nxPin.textContent = ''; nxPin.className = 'nxPin' + (pi ? ' nxK_' + pi.kind : '');
           nextBox.classList.toggle('nxHold', !!pk.hold);   /* d247: おえらいさんが いる間は、左の 細い帯に 長い 文字を 入れず、1行 お知らせ帯に 出す（せまい画面）。広い画面は 帯の 中に そのまま */
           if(pk.hold){ nxPin.className = 'nxPin nxK_hold'; nxPin.appendChild(mk('span','nxPinT','おえらいさんがいる間は おやすみ')); }
@@ -19020,6 +19110,7 @@ Game.modes.free = function(ctx, shopVariant){
         var bd = ctx.board(), fr = S0.n*S0.n - S0.grid.length - (S0.tables || []).length;   /* 危険のサイン: あいている、マスが、あと2つ以下 */
         if(bd){ bd.classList.toggle('freeDanger', fr <= 2); bd.classList.toggle('freeDanger2', fr <= 1); }
         if(fr <= 2 && !dangerSaid){ dangerSaid = true; ctx.announce('盤面が、いっぱいです。あいているのは、あと ' + fr + 'マス'); } else if(fr > 3) dangerSaid = false;
+        if(fr <= 1 && !dangerHint && ((S0.free.tea | 0) > 0 || (S0.app | 0) > 0 || (S0.free.app | 0) > 0)){ dangerHint = true; ctx.hint(Game.t('stuck.item')); } else if(fr > 3) dangerHint = false;   /* d649: つまりそうな とき、つかえる アイテムが あるのを 1回だけ 知らせる */
       }
       var S = S0; if(!S || !S.free) return; var F = F0, q = S.free.quiet | 0, bx = dayLab.parentNode;
       dayLab.textContent = 'お待たせ'; var t = dayEl.lastChild, mt = Game.t(isShop ? 'mode.tag.shop' : (S.free && S.free.sb) ? 'mode.tag.freeSb' : (S.free && S.free.dbl) ? 'mode.tag.freeDbl' : 'mode.tag.free', {n:S.n | 0}); if(t && t.textContent !== mt) t.textContent = mt; try{ var sk0 = dayEl.querySelector('.dnSky'); if(sk0) sk0.style.display = 'none'; }catch(eSk){}   /* d375: ここに いまのモード（おみせ／フリー 5×5）。空の丸の 大きさが 残っていた ところ */   /* d346: 「Lv N」は、出さない（むずかしさは、提供した羽数で、裏で上がる）。箱の高さを保つため、空白を、1つだけ */   /* 朝・昼・夜の窓は、お待たせメーターに（d142） */

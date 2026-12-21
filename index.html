@@ -3959,7 +3959,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-21-d660',
+    version: '2026-12-21-d666',
     att: null
   };
 })();
@@ -8818,18 +8818,39 @@ Game.share = (function(){
     hiPending = new Promise(function(res){
       try{
         if(typeof fetch !== 'function' || location.protocol === 'file:') return res(null);
-        var done = false, t = setTimeout(function(){ if(!done){ done = true; res(null); } }, 4000);
+        var done = false, t = setTimeout(function(){ if(!done){ done = true; res(null); } }, 12000);   /* d664: 4秒→12秒（起動で 重い 間に 時間切れに なって、その回の あいだ ずっと 大きい絵が 使えなく なる ことが あった） */
         fetch(BASE + 'index.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if(done) return; done = true; clearTimeout(t); res(j && j.files ? j : null); }, function(){ if(done) return; done = true; clearTimeout(t); res(null); });
       }catch(e){ res(null); }
-    }).then(function(j){ hiIndex = j; hiPending = null; return j; });
+    }).then(function(j){ if(j) hiIndex = j; hiPending = null; return j; });   /* d664: 失敗（null）は 覚えない。つぎの 呼び出しで もう1回 読みにいく */
     return hiPending;
   }
-  function loadHiRes(id){   /* → Promise<{img, s}|null>。s＝体の大きさを、そろえる倍率（ゲームの絵と、同じ） */
-    if(Game.share.hiResHook) return Promise.resolve(Game.share.hiResHook(id));   /* 試験用 */
-    return loadIndex().then(function(j){
-      var e = j && j.files && j.files[id]; if(!e) return null;
-      return new Promise(function(res){ var im = new Image(), t = setTimeout(function(){ res(null); }, 6000); im.onload = function(){ clearTimeout(t); res({img:im, s:e.s || 1}); }; im.onerror = function(){ clearTimeout(t); res(null); }; im.src = BASE + e.f; });
-    });
+  function loadHiRes(id){   /* → Promise<{img, s}|null>。s＝体の大きさを、そろえる倍率（ゲームの絵と、同じ）。d664: 表も 絵も、失敗したら 1回だけ やりなおす */
+    if(Game.share.hiResHook) return Promise.resolve(Game.share.hiResHook(id));
+    function once(tag){
+      return loadIndex().then(function(j){
+        var e = j && j.files && j.files[id]; if(!e) return null;
+        return new Promise(function(res){ var im = new Image(), t = setTimeout(function(){ res(null); }, 15000); im.onload = function(){ clearTimeout(t); res({img:im, s:e.s || 1}); }; im.onerror = function(){ clearTimeout(t); res(null); }; im.src = BASE + e.f + (tag ? '?r=' + tag : ''); });
+      });
+    }
+    return once('').then(function(r){ return r || once(Date.now()); });
+  }
+  /* d665: カードの 絵は 画面の <img> と 分けて、原寸で 読む（fetch→Blob→ImageBitmap）。iPhone（WebKit）は 同じ URL の 画像を 1つの 解読ずみ データとして 共有し、画面に 小さく 出した ときの 縮小版を カードの canvas にも 使うため、輪郭が 階段（モザイク）に なっていた。読めない ときは 前の loadHiRes。 */
+  function loadCardArt(id){
+    if(Game.share.hiResHook) return Promise.resolve(Game.share.hiResHook(id));
+    function fromBlob(bl,sc){
+      if(typeof createImageBitmap === 'function') return createImageBitmap(bl).then(function(bm){ return {img:bm, s:sc}; });
+      return Promise.reject(new Error('nobitmap'));
+    }
+    function viaUrl(bl,sc){
+      return new Promise(function(res,rej){ var u = URL.createObjectURL(bl), im = new Image(); im.onload = function(){ res({img:im, s:sc}); }; im.onerror = function(){ rej(new Error('img')); }; im.src = u; }).then(function(r){ return (r.img.decode ? r.img.decode().catch(function(){}) : Promise.resolve()).then(function(){ return r; }); });
+    }
+    function once(){
+      return loadIndex().then(function(j){
+        var e = j && j.files && j.files[id]; if(!e || typeof fetch !== 'function') return null;
+        return fetch(BASE + e.f).then(function(r){ if(!r.ok) throw new Error('http'); return r.blob(); }).then(function(bl){ return fromBlob(bl,e.s || 1).catch(function(){ return viaUrl(bl,e.s || 1); }); });
+      });
+    }
+    return once().catch(function(){ return null; }).then(function(r){ return r || once().catch(function(){ return null; }); }).then(function(r){ return r || loadHiRes(id); });
   }
   /* 地域の印（d632・本人の決め 2026-12-18）: ずかんの 世界地図（Game.zukanShapes・43_zukan_map.js・viewBox 360×205）の 陸の 形を つかう。まわりの 陸は うすく、その 鳥さんの 地域だけ 色を つけて ふちどる。
      まもりの島（絶滅が 心配な 鳥さん）・まぼろしの島（まぼろしの 鳥さん）も 同じ（id 'other'・'maboroshi'）。b＝その 地域の 範囲（x,y,w,h・世界地図の 座標）。id でも 名前でも 渡せる（ひなは、なし） */
@@ -8902,6 +8923,49 @@ Game.share = (function(){
   /* d632: 背景の 画像（38_share_bg.js の データ）。読みこみが 済んだら 使う（済んで いなければ これまでの 線画） */
   var BG = {wood:null, photo:null};
   (function(){ var d = Game.shareBg; if(!d) return; ['wood','photo'].forEach(function(k){ try{ var im = new Image(); im.onload = function(){ BG[k] = im; }; im.src = d[k]; }catch(e){} }); })();
+  /* d662（本人の決め）: ポラロイド（鳥さんカード・写真の窓）だけ、鳥さんの絵に 光と影を かさねる（盤面・鳥の山・ずかんは そのまま）。パーツは 変えず、体の 上の 光・下の 影・ごく 細かい 質感・足もとの 影だけ（d663: ふちの 光の 層は やめた。輪郭線が 二色に 見える・ぎざぎざに なるため）。 */
+  /* d664（本人の決め）: 輪郭線の きれいに そろえる。元の 絵の 輪郭は 黒い 線の 外に 体の 色の 帯が 重なって 何色にも 見える・ふちも ぎざぎざ。ふちを なめらかに ならし、外がわ 約5px の 帯を こげ茶の 一色に ぬりかえる（目・ほっぺ・羽の 線には ふれない）。そのあとに 光と影を かける */
+  function cleanOutline(im){
+    var W = im.naturalWidth || im.width, H = im.naturalHeight || im.height;
+    function cv(){ var c = document.createElement('canvas'); c.width = W; c.height = H; return c; }
+    function ss(v,lo,hi){ var t = Math.min(1,Math.max(0,(v - lo)/(hi - lo))); return t*t*(3 - 2*t); }
+    var a = cv(), ax = a.getContext('2d'); ax.drawImage(im,0,0);
+    var src = ax.getImageData(0,0,W,H).data, al = new Float32Array(W*H), tmp = new Float32Array(W*H), q, k;
+    for(q = 0; q < W*H; q++) al[q] = src[q*4 + 3]/255;
+    function box(inp,out,horiz,rad){   /* 箱形ぼかし 1回（Safari でも 同じ 結果に する ため 自前） */
+      var n = horiz ? W : H, m = horiz ? H : W, win = 2*rad + 1;
+      for(var l = 0; l < m; l++){
+        var sum = 0, base = horiz ? l*W : l, step = horiz ? 1 : W, i;
+        for(i = -rad; i <= rad; i++){ var ii = Math.min(n - 1,Math.max(0,i)); sum += inp[base + ii*step]; }
+        for(i = 0; i < n; i++){ out[base + i*step] = sum/win; var add = Math.min(n - 1,i + rad + 1), rem = Math.max(0,i - rad); sum += inp[base + add*step] - inp[base + rem*step]; }
+      }
+    }
+    for(k = 0; k < 3; k++){ box(al,tmp,true,2); box(tmp,al,false,2); }   /* 3回 かさねて ガウスぼかしに 近づける（半径 約3px） */
+    var d = new Uint8ClampedArray(W*H*4); for(q = 0; q < W*H; q++) d[q*4 + 3] = al[q]*255;
+    var M = cv(), mx = M.getContext('2d'), md = mx.createImageData(W,H), Rg = cv(), rx = Rg.getContext('2d'), rd = rx.createImageData(W,H);
+    for(var j = 0; j < W*H; j++){ var b = d[j*4 + 3]/255, m1 = 255*ss(b,.42,.58), m2 = 255*ss(b,.955,.985), ring = Math.max(0,m1 - m2); md.data[j*4 + 3] = m1; rd.data[j*4] = 58; rd.data[j*4 + 1] = 40; rd.data[j*4 + 2] = 30; rd.data[j*4 + 3] = ring*.95; }
+    mx.putImageData(md,0,0); rx.putImageData(rd,0,0);
+    var o = cv(), x = o.getContext('2d'); x.drawImage(im,0,0); x.globalCompositeOperation = 'destination-in'; x.drawImage(M,0,0); x.globalCompositeOperation = 'source-over'; x.drawImage(Rg,0,0); return o;
+  }
+  var shadeCache = (typeof WeakMap === 'function') ? new WeakMap() : null;
+  function lightShade(im){
+    try{
+      if(shadeCache && shadeCache.has(im)) return shadeCache.get(im);
+      var src0 = im; try{ im = cleanOutline(im); }catch(eC){ im = src0; }
+      var W = im.naturalWidth || im.width, H = im.naturalHeight || im.height; if(!W || !H) return src0;
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d'), g; x.drawImage(im,0,0);
+      x.globalCompositeOperation = 'source-atop';
+      g = x.createRadialGradient(W*.36,H*.30,0,W*.36,H*.30,W*.62); g.addColorStop(0,'rgba(255,248,230,.24)'); g.addColorStop(1,'rgba(255,248,230,0)'); x.fillStyle = g; x.fillRect(0,0,W,H);
+      g = x.createLinearGradient(0,H*.52,0,H*.92); g.addColorStop(0,'rgba(70,40,20,0)'); g.addColorStop(1,'rgba(70,40,20,.30)'); x.fillStyle = g; x.fillRect(0,0,W,H);
+      g = x.createLinearGradient(W*.55,0,W*.95,0); g.addColorStop(0,'rgba(70,40,20,0)'); g.addColorStop(1,'rgba(70,40,20,.15)'); x.fillStyle = g; x.fillRect(0,0,W,H);
+      var n = document.createElement('canvas'); n.width = n.height = 256; var nx = n.getContext('2d'), d = nx.createImageData(256,256), sd = 7;
+      for(var i = 0; i < d.data.length; i += 4){ sd = (sd*1103515245 + 12345) & 0x7fffffff; var v = (sd >> 8) & 255; d.data[i] = d.data[i+1] = d.data[i+2] = v; d.data[i+3] = (sd & 1) ? 7 : 0; }
+      nx.putImageData(d,0,0); x.fillStyle = x.createPattern(n,'repeat'); x.fillRect(0,0,W,H);
+      x.globalCompositeOperation = 'source-over';
+      x.globalCompositeOperation = 'destination-over'; x.fillStyle = 'rgba(60,35,15,.30)'; x.beginPath(); x.ellipse(W*.5,H*.935,W*.27,H*.032,0,0,Math.PI*2); x.fill();
+      if(shadeCache) shadeCache.set(src0,cv); return cv;
+    }catch(e){ return im; }
+  }
   function photoArea(c,x,y,w,h,art,par){
     c.save(); rrect(c,x,y,w,h,6); c.clip();
     var g = c.createLinearGradient(0,y,0,y + h); g.addColorStop(0,'#bfe0f2'); g.addColorStop(.62,'#e9f3e4'); g.addColorStop(1,'#cfe3b0'); c.fillStyle = g; c.fillRect(x,y,w,h);
@@ -8911,7 +8975,7 @@ Game.share = (function(){
     var by = BG.photo ? y + h - w + w*.84 - 8 : y + h*.84, wg = c.createLinearGradient(0,by - 4,0,by + 30); wg.addColorStop(0,'#b98a5e'); wg.addColorStop(1,'#7d5534'); c.fillStyle = wg; if(!BG.photo){ rrect(c,x - 30,by,w + 60,28,14); c.fill(); }   /* 止まり木 */
     c.strokeStyle = '#6b4628'; c.lineWidth = 2; c.globalAlpha = .35; if(!BG.photo) [[.1,.35],[.45,.78],[.82,.97]].forEach(function(q){ c.beginPath(); c.moveTo(x + q[0]*w, by + 12); c.lineTo(x + q[1]*w, by + 16); c.stroke(); }); c.globalAlpha = 1;
     if(art && art.img){ var box = Math.min(w,h)*.76, mx = x + w/2; c.shadowColor = 'rgba(60,40,20,.22)'; c.shadowBlur = 18; c.shadowOffsetY = 8;
-      if(art.hi){ var sz = box*(art.s || 1); c.drawImage(art.img, mx - sz/2, by + 8 - sz*.93, sz, sz); }   /* 512px の 絵: 足を 止まり木に */
+      if(art.hi){ var sz = box*(art.s || 1); c.drawImage(lightShade(art.img), mx - sz/2, by + 8 - sz*.93, sz, sz); }   /* 512px の 絵: 足を 止まり木に */
       else { var k = box/100, top = by + 8 - box*.93; c.drawImage(art.img, mx - box/2 - 12*k, top - 22*k, 124*k, 130*k); } }   /* SVG（枠 -12 -22 124 130） */
     c.restore();
     c.save(); c.strokeStyle = par ? 'rgba(255,255,255,.95)' : 'rgba(80,60,40,.18)'; c.lineWidth = par ? 3 : 2; rrect(c,x,y,w,h,6); c.stroke(); c.restore();
@@ -8943,7 +9007,7 @@ Game.share = (function(){
     /* d657（本人の決め 2026-12-21）: 日づけの 印字（カメラの 日づけ写し）・星は ぜんぶ 金・図鑑No.は 右下 */
     var dd = o.when ? new Date(o.when) : new Date(); if(isNaN(dd.getTime())) dd = new Date();
     c.save(); c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetX = 0; c.shadowOffsetY = 0; c.textAlign = 'right'; c.font = '900 24px ' + FONT; c.lineJoin = 'round'; var dst = Game.t('sh.stamp', {y:String(dd.getFullYear()).slice(2), m:dd.getMonth() + 1, d:dd.getDate()}); c.strokeStyle = 'rgba(120,62,20,.6)'; c.lineWidth = 2.4; c.shadowColor = 'rgba(80,40,10,.35)'; c.shadowBlur = 4; c.shadowOffsetY = 1; c.strokeText(dst,242,168); c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0; c.fillStyle = '#ffd58a'; c.fillText(dst,242,168); c.restore();   /* 一重・ふちどり（背景が 明るくても 読める） */
-    for(var si = 0; si < 5; si++){ if(si < (o.rarity || 0)) goldStar(c,(si - 2)*28,208,12,0); else emptyStar(c,(si - 2)*28,208,12,par); }
+    for(var si = 0; si < 5; si++){ if(si < (o.rarity > 0 ? o.rarity : 1)) goldStar(c,(si - 2)*28,208,12,0); else emptyStar(c,(si - 2)*28,208,12,par); }
     var rgi = regionInfo(regionOfBird(o)); if(rgi) drawRegionStamp(c,rgi,196,-250);
     c.textAlign = 'center'; var name = o.name || '', tg = par ? Game.t('par.tag') : '', fs = 46, tw = 0;
     if(tg){ c.font = '900 24px ' + FONT; tw = c.measureText(tg).width + 28; }
@@ -8988,7 +9052,7 @@ Game.share = (function(){
     try{ if(o && !o.profile){ var bi = Game.birdById ? Game.birdById(o.id) : null; if(bi && bi.profile) o.profile = bi.profile; } }catch(e){} return o;
   }
   function build(o){
-    fillProfile(o); return loadHiRes(o.id).then(function(hr){
+    fillProfile(o); return loadCardArt(o.id).then(function(hr){
       if(hr && hr.img) return {canvas:drawCard(o,{img:hr.img, hi:true, s:hr.s}), hi:true};
       return svgImage(Game.art.char(o.id)).then(function(img){ return {canvas:drawCard(o,{img:img, hi:false}), hi:false}; });
     }).catch(function(){ return svgImage(Game.art.char(o.id)).then(function(img){ return {canvas:drawCard(o,{img:img, hi:false}), hi:false}; }); });
@@ -9046,7 +9110,7 @@ Game.share = (function(){
   }
   /* ポラロイド（写真が、撮れた瞬間）: 現像される動き → 名前・★・地域・No.・日づけ。「見せる」で、カードを、そのまま、共有 */
   function polaroid(o){
-    o = o || {}; var rr = o.rarity != null ? o.rarity : ((Game.rarity && Game.rarity.of && Game.rarity.of(o.id)) || 0);
+    o = o || {}; var rr = o.rarity != null ? o.rarity : ((Game.rarity && Game.rarity.of && Game.rarity.of(o.id)) || 0); if(!(rr > 0)) rr = 1;   /* d661（本人の決め）: レア度0（文鳥の5色・ひな）も ★1 として 見せる */
     var rgi = regionInfo(regionOfBird(o)), regName = rgi ? rgi.name : '';
     var root = el('div','pdRoot'), frame = el('div','pdFrame'), photo = el('div','pdPhoto'), art = el('div','pdArt'), veil = el('i','pdVeil'), cap = el('div','pdCap');
     try{ art.appendChild(Game.art.charBig(o.id,'pdBird')); }catch(e){}
@@ -9237,7 +9301,7 @@ Game.share = (function(){
   function shareUrl(){ try{ return Game.platform.shareUrl() || ''; }catch(e){ return ''; } }
   /* ===== 営業の 結果カード（d458・本人の決め）: 札（モード・倍速・売上・ノーダメージ）＋ 選んだ 写真 1枚（ポラロイド・プリズムは 虹色）＋ ほかの 写真。羽数と 盤面は のせない。写真が ない 回は 影と ひとこと ===== */
   var PRISM = ['#ffd3ea','#fff0bd','#cff3e2','#cde9ff','#e2d6ff','#ffd3ea'], SKY = ['#ffe3f1','#fff6d6','#e0f8ec','#def1ff','#ece3ff'];
-  function mainArt(id){ return loadHiRes(id).catch(function(){ return null; }).then(function(hr){ if(hr && hr.img) return {img:hr.img, hi:true, s:hr.s || 1}; return artImage(Game.art.char(id)).then(function(img){ return {img:img, hi:false}; }); }); }
+  function mainArt(id){ return loadCardArt(id).catch(function(){ return null; }).then(function(hr){ if(hr && hr.img) return {img:hr.img, hi:true, s:hr.s || 1}; return artImage(Game.art.char(id)).then(function(img){ return {img:img, hi:false}; }); }); }
   function drawPhotos(o, idx, main, thumbs){
     var list = o.photos || [], q = list[idx] || null, others = list.filter(function(p,i){ return i !== idx; }), show = others.slice(0,5), more = others.length - show.length;
     var W = 720, K = 2, FONT = '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif', cv = document.createElement('canvas'), x = cv.getContext('2d');
@@ -9258,10 +9322,12 @@ Game.share = (function(){
     x.fillStyle = grad(fx,fy,fx + FW,fy + FH, par ? SKY : ['#f6ecdc','#eadcc4']); x.fillRect(fx,fy,FW,FH);
     x.save(); x.beginPath(); x.rect(fx,fy,FW,FH); x.clip();
     if(main && main.img){
-      var bottom = fy + FH - 6; if(!q) x.filter = 'brightness(0) opacity(.2)';
-      if(main.hi){ var B = 400, k = main.s || 1; x.drawImage(main.img, W/2 - B*k/2, bottom - B*k, B*k, B*k); }
-      else { var sw = 440, sh = sw*main.img.height/main.img.width; x.drawImage(main.img, W/2 - sw/2, bottom - sh*0.94, sw, sh); }
-      x.filter = 'none';
+      var bottom = fy + FH - 6, mw = main.img.naturalWidth || main.img.width, mh = main.img.naturalHeight || main.img.height, dx, dy, dw, dh;
+      if(main.hi){ var B = 400, k = main.s || 1; dw = B*k; dh = B*k; dx = W/2 - dw/2; dy = bottom - dh; } else { dw = 440; dh = dw*mh/mw; dx = W/2 - dw/2; dy = bottom - dh*0.94; }
+      if(!q){   /* 影絵: 黒く ぬった 絵を うすく（d665: ctx.filter は Safari で 効かないので、自前で 黒く ぬる） */
+        var sl = document.createElement('canvas'); sl.width = Math.ceil(dw); sl.height = Math.ceil(dh); var sx = sl.getContext('2d'); sx.drawImage(main.img,0,0,sl.width,sl.height); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = '#000'; sx.fillRect(0,0,sl.width,sl.height);
+        x.globalAlpha = .2; x.drawImage(sl,dx,dy,dw,dh); x.globalAlpha = 1;
+      } else x.drawImage(main.img,dx,dy,dw,dh);
     }
     if(par){ var band = x.createLinearGradient(fx,fy + FH,fx + FW,fy); band.addColorStop(.34,'rgba(255,255,255,0)'); band.addColorStop(.47,'rgba(255,255,255,.55)'); band.addColorStop(.6,'rgba(255,255,255,0)'); x.fillStyle = band; x.fillRect(fx,fy,FW,FH);
       x.fillStyle = '#ffffff'; [[90,90,20],[400,70,14],[420,300,24],[70,330,12],[340,190,10]].forEach(function(s){ var X = fx + s[0], Y = fy + s[1]; x.beginPath(); for(var i = 0; i < 8; i++){ var t = i*Math.PI/4, r = i % 2 ? s[2]*.3 : s[2]; x.lineTo(X + r*Math.sin(t), Y - r*Math.cos(t)); } x.fill(); }); }
@@ -9350,6 +9416,7 @@ Game.share = (function(){
     var e = Game.art.char(id,cls); if(!e || !e.querySelector || !e.querySelector('svg')) return e;   /* 絵文字（文字）の ときは そのまま */
     var pr = hiLoad[id] || (hiLoad[id] = loadHiRes(id).catch(function(){ return null; }));
     pr.then(function(hr){
+      if(!hr) delete hiLoad[id];   /* d664: 失敗は 覚えない（つぎに 開いた ときに もう1回） */
       if(!hr || !hr.img || !hr.img.src || e._hi) return; e._hi = 1;
       var im = document.createElement('img'), k = hr.s || 1; im.src = hr.img.src; im.alt = ''; im.draggable = false; im.className = 'artHi'; im.decoding = 'async';
       im.style.left = (50 - 50*k) + '%'; im.style.top = (100 - 100*k) + '%'; im.style.width = (100*k) + '%'; im.style.height = (100*k) + '%';

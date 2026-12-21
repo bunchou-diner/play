@@ -126,7 +126,7 @@ details summary{cursor:pointer;font-weight:700;font-size:calc(13px*var(--fs,1))}
   --star-a:#fffdf0; --star-b:#ffeaa0; --star-rim:#e2a92a; --star-line:#8a5516;   /* d615: 新しい鳥さんの ★メダル */
   --sky:#4a8fc7; --sky-soft:#e6f1fb; --mint:#2f9e6b; --ok-text:#1f6f49; --mint-soft:#dff5ea;
   --btn:#4a342a; --btn-edge:#2a1a12; --btnink:#fff4e2;
-  --scrim:rgba(59,42,34,.5);
+  --scrim:rgba(59,42,34,.5); --scrim-blur:6px;   /* d674: 窓の うしろは 半透明＋ぼかしで 盤面が ぼけて 透ける（メニューも ずかんも カードも 共通） */
   --warn:#b0124d; --sea:#1f9fb8; --ok:#2f9e6b;
   --pin-gold-bg:#fff3d4; --pin-gold-ink:#5a3a06; --pin-gold-edge:#d3a640; --pin-gold-on:#c4820e; --pin-gold-off:rgba(140,90,20,.22);   /* d441: うれしい 出来事の 金の 札 */
   --pol-paper:#ffffff; --pol-edge:#e6d6bf; --pol-sky-a:#f6ecdc; --pol-sky-b:#eadcc4; --pol-tape:rgba(240,200,110,.75);   /* d456: 札の ポラロイド */
@@ -426,7 +426,7 @@ body{background:var(--backdrop);color:var(--ink);font-family:var(--font-ui);font
 
 /* ---- せいとんタイム（入れ替え）の案内・1日おしまいのカード ---- */
 
-.mgResult.dnDayEnd{position:fixed;inset:0;z-index:var(--z-sheet);box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:var(--sp-3);background:var(--scrim);overflow:auto;border-radius:inherit}
+.mgResult.dnDayEnd{position:fixed;inset:0;z-index:var(--z-sheet);box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:var(--sp-3);background:var(--scrim);-webkit-backdrop-filter:blur(var(--scrim-blur));backdrop-filter:blur(var(--scrim-blur));overflow:auto;border-radius:inherit}
 .mgResult.dnStuck{position:absolute;left:3%;right:3%;bottom:3%;z-index:20;display:flex;justify-content:center;max-height:94%}
 .dnStuckCard{width:100%;padding:var(--sp-2) var(--sp-3);overflow:auto}
 .dnStuckCard .mgOverT{font-size:var(--t-4)} .dnStuckCard .note{margin:0} .dnStuckCard .prow{gap:var(--sp-2)} .dnStuckCard .prow .pbtn{padding:var(--sp-2) var(--sp-3);font-size:var(--t-2)}
@@ -553,7 +553,7 @@ body:has(.dnHintBox.on) .dnShotSay{visibility:hidden}
 .dnBub > :not(.mgSayBg){position:relative}   /* 中身は、背景の線の、上に */
 
 /* ---- ダイアログ（設定・確認・あそびかた）: Game.ui（src/js/06_ui.js） ---- */
-.uiWrap{position:fixed;inset:0;z-index:var(--z-sheet);display:flex;align-items:center;justify-content:center;padding:var(--sp-3);padding-left:calc(env(safe-area-inset-left,0px) + var(--sp-3));padding-right:calc(env(safe-area-inset-right,0px) + var(--sp-3));padding-top:calc(env(safe-area-inset-top,0px) + var(--sp-3));padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--sp-3));background:var(--scrim);animation:uiFade var(--dur-2) var(--ease-out) both}
+.uiWrap{position:fixed;inset:0;z-index:var(--z-sheet);display:flex;align-items:center;justify-content:center;padding:var(--sp-3);padding-left:calc(env(safe-area-inset-left,0px) + var(--sp-3));padding-right:calc(env(safe-area-inset-right,0px) + var(--sp-3));padding-top:calc(env(safe-area-inset-top,0px) + var(--sp-3));padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--sp-3));background:var(--scrim);-webkit-backdrop-filter:blur(var(--scrim-blur));backdrop-filter:blur(var(--scrim-blur));animation:uiFade var(--dur-2) var(--ease-out) both}
 .uiCard{box-sizing:border-box;width:min(100%,420px);max-height:100%;overflow:auto;overscroll-behavior:contain;padding:var(--sp-5) var(--sp-4) var(--sp-4);border-radius:var(--r-4);background:var(--surface);color:var(--ink);box-shadow:var(--sh-3);animation:dnDayIn var(--dur-3) var(--ease-pop) both}
 .uiTitle{margin:0 0 var(--sp-3);font-size:var(--t-5);font-weight:var(--w-black);text-align:center;color:var(--ink)}
 .uiBody{font-size:var(--t-3);line-height:1.7}
@@ -1892,8 +1892,10 @@ body{background:radial-gradient(130% 55% at 50% 0%,var(--sheen),transparent 62%)
    ===================================================================== */
 body.mapCafe #hostPanel{position:relative;isolation:isolate}
 body.mapCafe #hostPanel>.scn-cafe{display:block}
-.scn-cafe>.cafeWin{opacity:.35}
-.scn-cafe>.cafeLamp{opacity:.55}
+/* d672: 壁の質感（うっすらしたたてじまとあたたかい光）。要素は増やさず、元の壁に表情だけ足す */
+.scn-cafe::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 55% at 78% 0%,rgba(255,237,176,.28),rgba(255,237,176,0) 60%),repeating-linear-gradient(90deg,rgba(201,154,108,.055) 0 26px,rgba(255,255,255,.05) 26px 52px),linear-gradient(180deg,rgba(255,244,226,.25),rgba(236,213,179,.12) 55%,rgba(201,154,108,.10))}
+.scn-cafe>.cafeWin{opacity:.55;filter:drop-shadow(0 3px 5px rgba(138,98,63,.22))}
+.scn-cafe>.cafeLamp{opacity:.72}
 .scn-cafe>.cafeBird>.art{display:block;width:100%;height:100%} .scn-cafe>.cafeBird>.art img,.scn-cafe>.cafeBird>.art svg{width:100%;height:100%;display:block}
 .scn-cafe>.cafeShelf{opacity:.8}
 /* =====================================================================
@@ -1983,7 +1985,7 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 /* 木の 立て札（d517）: 屋根から つるした 縦書きの 札。背景の 層の 中（押せない） */
 .jwSign{position:absolute}
 .jwSign .jwRope{margin:0 5px;border-left:3px solid #8a6538;border-right:3px solid #8a6538}
-.jwSign .jwPlank{writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;width:100%;padding:8px 0;box-sizing:border-box;border:3px solid #98703f;border-radius:8px;background:linear-gradient(90deg,#f3dcae,#e6c58c);color:#4a2f16;font-size:15px;font-weight:var(--w-black);line-height:22px;letter-spacing:2px;box-shadow:var(--sh-1)}
+.jwSign .jwPlank{writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;width:100%;padding:8px 0;box-sizing:border-box;border:3px solid #98703f;border-radius:8px;background:repeating-linear-gradient(0deg,rgba(185,140,98,.14) 0 2px,rgba(255,255,255,0) 2px 14px),linear-gradient(90deg,#f3dcae,#e6c58c 55%,#d9b478);box-shadow:inset 0 0 0 2px rgba(255,248,232,.55),var(--sh-1);color:#4a2f16;font-size:15px;font-weight:var(--w-black);line-height:22px;letter-spacing:2px;box-shadow:var(--sh-1)}
 .jwSign.wide .jwPlank{font-size:21px;line-height:38px;padding:12px 0}
 /* 到着の 帯（d588）: 盤面の すぐ 上に 1行。下の 位置と 左右の まんなかは 50_jawa.js が 盤面に 合わせる。クリックは 通す */
 .jwArrive{position:fixed;transform:translateX(-50%);z-index:var(--z-flag);width:max-content;max-width:92vw;box-sizing:border-box;padding:6px 18px 7px;border-radius:24px;border:3px solid #98703f;background:#fff8e8;color:#4a2f16;font-size:16px;font-weight:var(--w-black);line-height:1.4;text-align:center;white-space:nowrap;box-shadow:0 6px 18px rgba(60,40,20,.28);pointer-events:none;transition:opacity .5s;animation:jwArriveIn .35s ease-out}
@@ -2289,7 +2291,7 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 .m24Bingo.on{background:#ffd76a;color:var(--ink-fixed);border-color:#d99a1c}
 .m24Info.hasBingo>.m24Msg{padding-right:calc(var(--sp-3) + 96px);box-sizing:border-box}
 /* 数える 演出の 札 */
-.bgCover{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--scrim);padding:var(--sp-3);z-index:calc(var(--z-sheet) - 1)}
+.bgCover{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--scrim);-webkit-backdrop-filter:blur(var(--scrim-blur));backdrop-filter:blur(var(--scrim-blur));padding:var(--sp-3);z-index:calc(var(--z-sheet) - 1)}
 .bgCard{background:#fffdf8;color:var(--ink-fixed);display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);max-width:min(92vw,380px);box-sizing:border-box}
 .bgCard .bgSheet{width:min(100%,240px)}
 .bgCard>*{flex:0 0 auto} .bgCard h3{margin:0;font-size:var(--t-5)}
@@ -2320,7 +2322,7 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 .m24Wrap .b-day b{display:flex;align-items:center;justify-content:flex-end;height:1.5em} .m24Wrap .b-day b .art{display:inline-block;width:1.5em;height:1.5em;font-size:1em} .m24Wrap .b-today small::before{content:none;display:none}   /* 本編の、上の枠と、同じ作り。ちがうのは、中身の文字だけ */
 .m24Wrap .mgFace .e{font-size:calc(var(--w)*.58)}
 .m24Msg{text-align:center;font-size:var(--t-4);font-weight:var(--w-bold);line-height:1.5;color:var(--ink);padding:0 var(--sp-3)}
-.m24Cover{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--scrim);padding:var(--sp-3);z-index:calc(var(--z-sheet) - 1)}   /* d230: 画面ぜんたいの 札（窓 .uiWrap の すぐ下の 重なり） */
+.m24Cover{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--scrim);-webkit-backdrop-filter:blur(var(--scrim-blur));backdrop-filter:blur(var(--scrim-blur));padding:var(--sp-3);z-index:calc(var(--z-sheet) - 1)}   /* d230: 画面ぜんたいの 札（窓 .uiWrap の すぐ下の 重なり） */
 .m24Cover[hidden]{display:none}
 .m24CoverCard{background:#fffdf8;color:var(--ink-fixed)}   /* 大きさ・ならびは 共通の .rcCard（60_ui.css）。面は 固定の明るい色・文字も 固定色 */
 .m24CoverCard h3{margin:0 0 var(--sp-2);font-size:var(--t-5)} .m24CoverCard p{margin:0 0 var(--sp-3);font-size:var(--t-3);line-height:1.6}
@@ -3651,9 +3653,8 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 @keyframes opAwning{from{transform:translateY(-110%)}to{transform:none}}
 /* 窓・ひとこと・ボタンは、出番まで隠す（92_opening.js の動きが上書きする） */
 #intro.opPlay .introCounter,#intro.opPlay #introCard .sub,#intro.opPlay .introSave,#intro.opPlay #introMemory,#intro.opPlay #introFoot > *{opacity:0}
-/* 店長の「ぴっ」 */
-.opPip{position:absolute;padding:5px 14px;border-radius:999px;background:var(--home-btn-hi);border:2px solid var(--home-red);color:var(--home-btn-ink);font-weight:var(--w-black,900);font-size:15px;line-height:1.2;opacity:0;pointer-events:none}
-.opPip::after{content:"";position:absolute;left:16px;bottom:-7px;width:10px;height:10px;background:var(--home-btn-hi);border-right:2px solid var(--home-red);border-bottom:2px solid var(--home-red);transform:rotate(45deg)}
+/* 店長の「ぴっ」（d671 手描き風。少しゆがんだ輪郭としっぽを1枚のSVGで。クリーム＋ココアの細い縁） */
+.opPip{position:absolute;padding:8px 17px 13px 22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 58' preserveAspectRatio='none'%3E%3Cpath d='M15 5.5C31 2.2 63 2.8 82.5 6.8C93.5 9.2 97.2 18.5 94.6 29.5C92.2 40.5 79 45.2 58 46.2L35 46.4L26.5 55.5L28.6 45.8C16.5 45 6.2 40.2 4.8 28.5C3.6 17.5 7.5 7.8 15 5.5Z' fill='%23fffaf1' stroke='%238a5a33' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M17 9.5C32 6.8 60 7.2 78 10.4' fill='none' stroke='%23e6d5bb' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;color:var(--home-btn-ink);font-family:var(--font-ui);font-weight:var(--w-black,900);font-size:16px;line-height:1.2;letter-spacing:.04em;opacity:0;pointer-events:none;transform-origin:27% 96%;filter:drop-shadow(0 3px 3px rgba(120,80,40,.28))}
 /* じゅんびちゅう（絵の準備が遅いときだけ。店長が跳ねる） */
 .opLoad{position:absolute;left:0;right:0;top:38%;display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .opLoadBird{width:120px;height:120px;object-fit:contain;transform-origin:50% 100%;animation:opHop .46s ease-in-out infinite}
@@ -3981,7 +3982,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-21-d670',
+    version: '2026-12-21-d674',
     att: null
   };
 })();
@@ -19530,22 +19531,26 @@ Game.jawa = (function(){
     return null;
   }
   /* 背景（d472・色は d473 の やさしい色・本人の決め 2026-12-01）: 青空の 絵（雲・山・丘）＋かやぶきの 屋根＋シンプルな カウンター（ココナッツ・パイナップル・鉢うえ）。絵は ぜんぶ この ファイルの SVG。置き場所の きまりは 39_scene.js */
-  var COCO = '<g transform="translate(-50 0)"><path d="M54 24L65 1L76 4" fill="none" stroke="#ee6f62" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 24Q30 46 50 46Q70 46 70 24Z" fill="#8dbb5a" stroke="#6d8f3f" stroke-width="2.5"/><ellipse cx="50" cy="24" rx="20" ry="6" fill="#fbf5e0" stroke="#6d8f3f" stroke-width="2.5"/></g>';
-  var PINE = '<g transform="translate(-195 0)"><path d="M195 18Q183 10 181 0Q192 5 195 18ZM195 18Q192 4 197 -5Q204 6 195 18ZM195 18Q205 6 213 3Q208 15 195 18Z" fill="#7fb06f"/><ellipse cx="195" cy="31" rx="15" ry="15" fill="#f6c453" stroke="#b98c3a" stroke-width="2.5"/><path d="M185 22L206 41M182 30L196 44M193 18L209 32M205 22L184 41M208 30L194 44M197 18L181 32" stroke="#d59f35" stroke-width="1.5"/></g>';
-  var POT = '<g transform="translate(-336 0)"><path d="M318 46L314 26H358L354 46Z" fill="#d9906a"/><path d="M336 26Q316 20 306 4Q326 6 336 26ZM336 26Q356 16 370 6Q348 2 336 26ZM336 26Q328 6 338 -6Q348 10 336 26Z" fill="#6fae63"/></g>';
-  function cloud(x,y,k){ return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')" fill="#fff"><circle cx="0" cy="6" r="13"/><circle cx="17" cy="0" r="18"/><circle cx="37" cy="7" r="13"/><rect x="-10" y="6" width="56" height="13" rx="6.5"/></g>'; }
+  var COCO = '<g transform="translate(-50 0)"><ellipse cx="50" cy="47" rx="23" ry="3.4" fill="#6d8f3f" opacity=".22"/><path d="M54 24L65 1L76 4" fill="none" stroke="#ee6f62" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 24Q30 46 50 46Q70 46 70 24Z" fill="#8dbb5a"/><path d="M34 27Q36 42 46 45Q38 34 40 26Z" fill="#a8d17c"/><path d="M62 26Q66 36 58 44Q64 34 62 26Z" fill="#6d9c46" opacity=".55"/><path d="M30 24Q30 46 50 46Q70 46 70 24Z" fill="none" stroke="#6d8f3f" stroke-width="2.5"/><ellipse cx="50" cy="24" rx="20" ry="6" fill="#fbf5e0" stroke="#6d8f3f" stroke-width="2.5"/></g>';
+  var PINE = '<g transform="translate(-195 0)"><ellipse cx="195" cy="47" rx="19" ry="3.2" fill="#6d8f3f" opacity=".22"/><path d="M195 18Q183 10 181 0Q192 5 195 18ZM195 18Q192 4 197 -5Q204 6 195 18ZM195 18Q205 6 213 3Q208 15 195 18Z" fill="#7fb06f"/><ellipse cx="195" cy="31" rx="15" ry="15" fill="#f6c453"/><ellipse cx="189" cy="25" rx="6" ry="9" fill="#ffd98a" opacity=".8"/><ellipse cx="195" cy="31" rx="15" ry="15" fill="none" stroke="#b98c3a" stroke-width="2.5"/><path d="M185 22L206 41M182 30L196 44M193 18L209 32M205 22L184 41M208 30L194 44M197 18L181 32" stroke="#d59f35" stroke-width="1.5"/></g>';
+  var POT = '<g transform="translate(-336 0)"><ellipse cx="336" cy="47" rx="24" ry="3.4" fill="#6d8f3f" opacity=".22"/><path d="M318 46L314 26H358L354 46Z" fill="#d9906a"/><path d="M322 46L319 26H330L330 46Z" fill="#e8a87e"/><rect x="312" y="23" width="48" height="6" rx="3" fill="#c47a52"/><path d="M336 26Q316 20 306 4Q326 6 336 26ZM336 26Q356 16 370 6Q348 2 336 26ZM336 26Q328 6 338 -6Q348 10 336 26Z" fill="#6fae63"/><path d="M336 24Q324 15 311 6M336 24Q350 14 365 8M336 24Q332 9 337 -4" fill="none" stroke="#4f8a45" stroke-width="1.6"/></g>';
+  function cloud(x,y,k){ return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><g fill="#fff"><circle cx="0" cy="6" r="13"/><circle cx="17" cy="0" r="18"/><circle cx="37" cy="7" r="13"/><rect x="-10" y="6" width="56" height="13" rx="6.5"/></g><ellipse cx="18" cy="16" rx="24" ry="5" fill="#cfe6f2" opacity=".75"/><ellipse cx="10" cy="2" rx="9" ry="5" fill="#fff"/></g>'; }
+  function tree(x,y,k,c){ return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><path d="M-1 0L0 -7L1 0Z" fill="#8a623f"/><g fill="' + c + '"><ellipse cx="-5" cy="-8" rx="6" ry="4.6"/><ellipse cx="5" cy="-8" rx="6" ry="4.6"/><ellipse cx="0" cy="-13" rx="7" ry="5.4"/></g><ellipse cx="-2" cy="-14" rx="3.4" ry="2.2" fill="#e6f2d2" opacity=".55"/></g>'; }   /* d673: 丸い緑が水玉に見えるため、みき付きの木立に */
   var scene = Game.scene.make({id:'jawa', cls:'jwStage', draw:function(layer, m, h){
     var W = m.W, HH = m.HH, H = m.H, top = H ? H - Math.min(84, H - 46) : 0, g = HH - m.bottom - (H ? H - top : 0);   /* g＝地面の 高さ（カウンターの 天板） */
     function X(f){ return W*f; }
     var sky = m.tall ? ['#c4e6f6','#e3f2f8','#fff4e2'] : ['#cdeafa','#e4f4fc','#f4fbfd'];   /* 横に 広い 画面は 文字（キーの 説明）が 空の 上に のるので うすく */
-    h.box(layer, 'inset:0', '<svg ' + h.NS + ' width="' + W + '" height="' + HH + '"><defs><linearGradient id="jwSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky[0] + '"/><stop offset=".55" stop-color="' + sky[1] + '"/><stop offset="1" stop-color="' + sky[2] + '"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#jwSky)"/>' +
+    /* d672: 元の構図のまま質感を上げる（たいようの光、山・丘のグラデーションと木立の質感） */
+    h.box(layer, 'inset:0', '<svg ' + h.NS + ' width="' + W + '" height="' + HH + '"><defs><linearGradient id="jwSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky[0] + '"/><stop offset=".55" stop-color="' + sky[1] + '"/><stop offset="1" stop-color="' + sky[2] + '"/></linearGradient><radialGradient id="jwSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient><linearGradient id="jwMtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8dde6"/><stop offset="1" stop-color="#9dbfca"/></linearGradient><linearGradient id="jwHill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9eec4"/><stop offset="1" stop-color="#b5d69a"/></linearGradient><linearGradient id="jwHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8e4ae"/><stop offset="1" stop-color="#9cc97f"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#jwSky)"/>' +
+      '<circle cx="' + X(.84) + '" cy="' + (m.headH + 44) + '" r="72" fill="url(#jwSun)"/><circle cx="' + X(.84) + '" cy="' + (m.headH + 44) + '" r="17" fill="#ffedb0" opacity=".85"/>' +
       cloud(24, m.headH + 62, .9) + cloud(W - 70, m.headH + 170, .8) + (m.tall ?
-      '<path d="M' + X(.44) + ' ' + g + 'L' + X(.67) + ' ' + (g - 46) + 'Q' + X(.70) + ' ' + (g - 50) + ' ' + X(.74) + ' ' + (g - 46) + 'L' + X(1) + ' ' + g + 'Z" fill="#b9d3dc"/><path d="M' + X(.62) + ' ' + (g - 36) + 'L' + X(.67) + ' ' + (g - 46) + 'Q' + X(.70) + ' ' + (g - 50) + ' ' + X(.74) + ' ' + (g - 46) + 'L' + X(.80) + ' ' + (g - 35) + 'L' + X(.75) + ' ' + (g - 39) + 'L' + X(.71) + ' ' + (g - 33) + 'L' + X(.67) + ' ' + (g - 40) + 'Z" fill="#fbfdfd"/>' +
-      '<path d="M0 ' + (g - 22) + 'Q' + X(.25) + ' ' + (g - 40) + ' ' + X(.5) + ' ' + (g - 16) + 'T' + W + ' ' + (g - 20) + 'V' + HH + 'H0Z" fill="#cfe6b8"/><path d="M0 ' + (g - 6) + 'Q' + X(.3) + ' ' + (g - 20) + ' ' + X(.6) + ' ' + (g - 4) + 'T' + W + ' ' + (g - 10) + 'V' + HH + 'H0Z" fill="#bcdaa4"/>' : '') + '</svg>', 'jwSky');
+      '<path d="M' + X(.44) + ' ' + g + 'L' + X(.67) + ' ' + (g - 46) + 'Q' + X(.70) + ' ' + (g - 50) + ' ' + X(.74) + ' ' + (g - 46) + 'L' + X(1) + ' ' + g + 'Z" fill="url(#jwMtn)"/><path d="M' + X(.70) + ' ' + (g - 50) + 'L' + X(.74) + ' ' + (g - 46) + 'L' + X(1) + ' ' + g + 'L' + X(.72) + ' ' + g + 'Z" fill="#8fb4c0" opacity=".45"/><path d="M' + X(.62) + ' ' + (g - 36) + 'L' + X(.67) + ' ' + (g - 46) + 'Q' + X(.70) + ' ' + (g - 50) + ' ' + X(.74) + ' ' + (g - 46) + 'L' + X(.80) + ' ' + (g - 35) + 'L' + X(.75) + ' ' + (g - 39) + 'L' + X(.71) + ' ' + (g - 33) + 'L' + X(.67) + ' ' + (g - 40) + 'Z" fill="#fbfdfd"/><path d="M' + X(.67) + ' ' + (g - 40) + 'L' + X(.71) + ' ' + (g - 33) + 'L' + X(.75) + ' ' + (g - 39) + 'L' + X(.80) + ' ' + (g - 35) + 'L' + X(.76) + ' ' + (g - 30) + 'L' + X(.70) + ' ' + (g - 29) + 'Z" fill="#dceef5"/>' +
+      '<path d="M0 ' + (g - 22) + 'Q' + X(.25) + ' ' + (g - 40) + ' ' + X(.5) + ' ' + (g - 16) + 'T' + W + ' ' + (g - 20) + 'V' + HH + 'H0Z" fill="url(#jwHill1)"/><path d="M0 ' + (g - 6) + 'Q' + X(.3) + ' ' + (g - 20) + ' ' + X(.6) + ' ' + (g - 4) + 'T' + W + ' ' + (g - 10) + 'V' + HH + 'H0Z" fill="url(#jwHill2)"/>' +
+      '<g opacity=".8">' + tree(X(.08), g - 18, .9, '#7fb06f') + tree(X(.16), g - 22, .75, '#8fba7d') + tree(X(.34), g - 16, .95, '#7fb06f') + tree(X(.55), g - 10, .7, '#8fba7d') + tree(X(.9), g - 13, .9, '#7fb06f') + tree(X(.22), g - 7, .8, '#5f9c52') + tree(X(.46), g - 4, .7, '#6fae63') + tree(X(.78), g - 6, .8, '#5f9c52') + '</g>' : '') + '</svg>', 'jwSky');
     if(m.tall){   /* かやぶきの 屋根 */
-      var roof = '<rect width="' + W + '" height="14" fill="#b58a52"/><rect y="14" width="' + W + '" height="13" fill="#c39962"/>';
-      for(var row = 0; row < 2; row++) for(var x = -4; x < W; x += 5){ var len = 20 + ((x*7 + row*13) % 14 + 14) % 14, y = 8 + row*5; roof += '<path d="M' + (x + row*3) + ' ' + y + 'l7 0l' + (-2 - (((x % 3) + 3) % 3)) + ' ' + len + 'Z" fill="' + (row ? '#deb676' : '#c99e62') + '"/>'; }
-      h.box(layer, 'left:0;top:' + m.headH + 'px;width:100%;height:48px', '<svg ' + h.NS + ' width="' + W + '" height="48">' + roof + '<rect y="11" width="' + W + '" height="4" fill="#98703f"/></svg>', 'jwRoof');
+      var roof = '<defs><linearGradient id="jwRoofG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a67c48"/><stop offset=".5" stop-color="#c39962"/><stop offset="1" stop-color="#deb676"/></linearGradient></defs><rect width="' + W + '" height="27" fill="url(#jwRoofG)"/>';
+      for(var row = 0; row < 2; row++) for(var x = -4; x < W; x += 5){ var len = 20 + ((x*7 + row*13) % 14 + 14) % 14, y = 8 + row*5; roof += '<path d="M' + (x + row*3) + ' ' + y + 'l7 0l' + (-2 - (((x % 3) + 3) % 3)) + ' ' + len + 'Z" fill="' + (row ? '#deb676' : '#c99e62') + '"/><path d="M' + (x + row*3 + 3) + ' ' + (y + 2) + 'l' + (-1 - (((x % 3) + 3) % 3)) + ' ' + (len - 4) + '" stroke="' + (row ? '#c39962' : '#a67c48') + '" stroke-width="1" opacity=".6"/>'; }
+      h.box(layer, 'left:0;top:' + m.headH + 'px;width:100%;height:48px', '<svg ' + h.NS + ' width="' + W + '" height="48">' + roof + '<rect y="11" width="' + W + '" height="4" fill="#98703f"/><rect y="13" width="' + W + '" height="1.6" fill="#e8c9a0" opacity=".7"/><rect y="38" width="' + W + '" height="10" fill="#8a623f" opacity=".10"/></svg>', 'jwRoof');
     }
     var bl = m.bl | 0;   /* 木の 立て札「ジャワ島」（盤の 左の 空きに つるす。空きが せまい ときは 出さない） */
     if(bl >= 34){
@@ -19555,10 +19560,17 @@ Game.jawa = (function(){
       h.box(sign, 'height:' + rope + 'px', '', 'jwRope'); h.box(sign, '', '', 'jwPlank').textContent = Game.t('jw.sign');
     }
     if(!H) return;
-    var band = Math.min(W, 520), x0 = (W - band)/2, planks = '';
-    for(var px = 0; px <= W; px += 65) planks += '<path d="M' + px + ' ' + (top + 14) + 'V' + H + '" stroke="#cda674" stroke-width="2"/>';
+    var band = Math.min(W, 520), x0 = (W - band)/2, planks = '', grain = '', pi = 0;
+    for(var px = 0; px <= W; px += 65, pi++){
+      if(pi % 2) planks += '<rect x="' + px + '" y="' + (top + 12) + '" width="65" height="' + (H - top - 12) + '" fill="#c99a6c" opacity=".15"/>';
+      planks += '<path d="M' + px + ' ' + (top + 14) + 'V' + H + '" stroke="#b98c62" stroke-width="2"/><path d="M' + (px + 2) + ' ' + (top + 14) + 'V' + H + '" stroke="#f7e6cb" stroke-width="1" opacity=".7"/>';
+      var gx = px + 14 + (pi*17 % 30);
+      grain += '<path d="M' + gx + ' ' + (top + 20) + 'q3 ' + Math.max(8,(H-top)/3) + ' 0 ' + Math.max(16,(H-top-26)) + '" fill="none" stroke="#b98c62" stroke-width="1.2" opacity=".35"/>';
+      if(pi % 3 === 1) grain += '<ellipse cx="' + (px + 42) + '" cy="' + (top + 34 + (pi*11 % 22)) + '" rx="3.4" ry="5" fill="none" stroke="#b98c62" stroke-width="1.2" opacity=".4"/>';
+    }
+    var woodTop = '<defs><linearGradient id="jwTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3a06e"/><stop offset=".45" stop-color="#b98258"/><stop offset="1" stop-color="#9c6b42"/></linearGradient><linearGradient id="jwFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eccfa0"/><stop offset="1" stop-color="#d3ab76"/></linearGradient></defs>';
     function at(f, art){ return '<g transform="translate(' + (x0 + band*f) + ' ' + (top - 46) + ')">' + art + '</g>'; }
-    h.box(layer, 'left:0;bottom:' + m.bottom + 'px;width:100%;height:' + H + 'px', '<svg ' + h.NS + ' width="' + W + '" height="' + H + '" overflow="visible">' + at(.13, COCO) + at(.5, PINE) + at(.86, POT) + '<rect x="-4" y="' + top + '" width="' + (W + 8) + '" height="14" rx="6" fill="#b98258"/><rect x="0" y="' + (top + 12) + '" width="' + W + '" height="' + (H - top - 12) + '" fill="#e2c18e"/>' + planks + '</svg>', 'scnCounter');
+    h.box(layer, 'left:0;bottom:' + m.bottom + 'px;width:100%;height:' + H + 'px', '<svg ' + h.NS + ' width="' + W + '" height="' + H + '" overflow="visible">' + woodTop + at(.13, COCO) + at(.5, PINE) + at(.86, POT) + '<rect x="0" y="' + (top + 12) + '" width="' + W + '" height="' + (H - top - 12) + '" fill="url(#jwFront)"/>' + planks + grain + '<rect x="0" y="' + (top + 12) + '" width="' + W + '" height="7" fill="#8a623f" opacity=".20"/><rect x="-4" y="' + top + '" width="' + (W + 8) + '" height="14" rx="6" fill="url(#jwTop)"/><path d="M0 ' + (top + 3) + 'H' + W + '" stroke="#f0d9b8" stroke-width="2" opacity=".75"/><path d="M0 ' + (top + 8) + 'q' + (W/4) + ' 3 ' + (W/2) + ' 0t' + (W/2) + ' 0" fill="none" stroke="#8a623f" stroke-width="1.2" opacity=".35"/></svg>', 'scnCounter');
   }});
   /* 盤面の 見た目（本体の refresh から）: 背景・雨ぐもの 印 */
   function paint(boardEl,S,onArg){
@@ -19651,12 +19663,20 @@ Game.jawa = (function(){
   /* d548（本人の決め）: 下の 空きが 広い 端末では、ホームと 同じ 3羽を カウンターに。空きの 高さを 測って 決める（端末ごとの 決めうちは しない）。
      外すときは on を 0 に。bird＝まん中の 鳥の いちばん 大きい 高さ・min＝これより 小さく なるなら 出さない・shelf＝棚に 要る 高さ */
   var BIRDS = {on:1, bird:96, min:70, shelf:58, deck:84};
-  var WIN = '<path d="M10 160V62Q10 12 60 12Q110 12 110 62V160Z" fill="#cfeaf7"/><path d="M10 160V128Q35 104 62 122Q88 100 110 118V160Z" fill="#bfe0a8"/><circle cx="36" cy="52" r="9" fill="#fff"/><circle cx="47" cy="50" r="12" fill="#fff"/><circle cx="59" cy="54" r="8" fill="#fff"/><path d="M10 160V62Q10 12 60 12Q110 12 110 62V160ZM60 12V160M10 92H110" fill="none" stroke="#b98c62" stroke-width="5"/><path d="M2 164H118" stroke="#a87a52" stroke-width="8" stroke-linecap="round"/>';
-  function lamp(x, len, c){ return '<path d="M' + x + ' 0V' + len + '" stroke="#8a6a4f" stroke-width="2"/><path d="M' + (x - 22) + ' ' + (len + 26) + 'Q' + (x - 22) + ' ' + len + ' ' + x + ' ' + (len - 2) + 'Q' + (x + 22) + ' ' + len + ' ' + (x + 22) + ' ' + (len + 26) + 'Z" fill="' + c + '"/><ellipse cx="' + x + '" cy="' + (len + 29) + '" rx="8" ry="5" fill="#ffe79a"/>'; }
+  /* d672: 元の構図のまま質感を上げる（空・丘のグラデーション、窓ガラスの光、木枠のかげ） */
+  var WIN = '<defs><linearGradient id="cfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f7"/><stop offset="1" stop-color="#eaf7fd"/></linearGradient><linearGradient id="cfHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdeabb"/><stop offset="1" stop-color="#a9d18e"/></linearGradient><radialGradient id="cfSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6cf" stop-opacity=".95"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient><linearGradient id="cfFrame" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c99a6c"/><stop offset=".5" stop-color="#a87a52"/><stop offset="1" stop-color="#c99a6c"/></linearGradient><clipPath id="cfClip"><path d="M10 160V62Q10 12 60 12Q110 12 110 62V160Z"/></clipPath></defs>' +
+    '<path d="M10 160V62Q10 12 60 12Q110 12 110 62V160Z" fill="url(#cfSky)"/><circle cx="86" cy="40" r="26" fill="url(#cfSun)"/><circle cx="86" cy="40" r="9" fill="#ffedb0"/>' +
+    '<g clip-path="url(#cfClip)"><path d="M10 160V128Q35 104 62 122Q88 100 110 118V160Z" fill="url(#cfHill)"/><path d="M10 160V142Q40 126 72 140Q96 130 110 138V160Z" fill="#9cc97f" opacity=".65"/>' +
+    '<g fill="#7fb06f" opacity=".8"><circle cx="30" cy="130" r="4"/><circle cx="48" cy="124" r="3"/><circle cx="82" cy="120" r="4"/><circle cx="96" cy="128" r="3"/></g>' +
+    '<circle cx="36" cy="52" r="9" fill="#fff"/><circle cx="47" cy="50" r="12" fill="#fff"/><circle cx="59" cy="54" r="8" fill="#fff"/><ellipse cx="47" cy="58" rx="17" ry="4" fill="#dceef7"/>' +
+    '<path d="M24 160L62 20L76 20L44 160Z" fill="#fff" opacity=".16"/><path d="M84 160L108 66L114 66L96 160Z" fill="#fff" opacity=".12"/></g>' +
+    '<path d="M10 160V62Q10 12 60 12Q110 12 110 62V160ZM60 12V160M10 92H110" fill="none" stroke="url(#cfFrame)" stroke-width="5"/><path d="M14 156V64Q14 18 60 16" fill="none" stroke="#e8c9a0" stroke-width="1.6" opacity=".8"/>' +
+    '<path d="M2 166H118" stroke="#8a623f" stroke-width="3" stroke-linecap="round" opacity=".35"/><path d="M2 163H118" stroke="#b98258" stroke-width="7" stroke-linecap="round"/><path d="M6 161H114" stroke="#dcb287" stroke-width="2" stroke-linecap="round"/>';
+  function lamp(x, len, c){ return '<ellipse cx="' + x + '" cy="' + (len + 34) + '" rx="30" ry="20" fill="#ffedb0" opacity=".28"/><path d="M' + x + ' 0V' + len + '" stroke="#8a6a4f" stroke-width="2"/><circle cx="' + x + '" cy="' + (len - 2) + '" r="3" fill="#8a6a4f"/><path d="M' + (x - 22) + ' ' + (len + 26) + 'Q' + (x - 22) + ' ' + len + ' ' + x + ' ' + (len - 2) + 'Q' + (x + 22) + ' ' + len + ' ' + (x + 22) + ' ' + (len + 26) + 'Z" fill="' + c + '"/><path d="M' + (x - 22) + ' ' + (len + 26) + 'Q' + (x - 22) + ' ' + len + ' ' + x + ' ' + (len - 2) + 'Q' + (x - 8) + ' ' + (len + 10) + ' ' + (x - 9) + ' ' + (len + 26) + 'Z" fill="#fff" opacity=".28"/><path d="M' + (x - 22) + ' ' + (len + 26) + 'H' + (x + 22) + '" stroke="#00000022" stroke-width="3"/><ellipse cx="' + x + '" cy="' + (len + 29) + '" rx="8" ry="5" fill="#ffe79a"/><ellipse cx="' + x + '" cy="' + (len + 28) + '" rx="4" ry="2.4" fill="#fff6cf"/>'; }
   /* カウンターの 上の 小物（どれも 下の はしが y=46） */
-  var CUP = '<g transform="translate(-50 0)"><path d="M30 20H70V34Q70 46 50 46Q30 46 30 34Z" fill="#fff" stroke="#b98c62" stroke-width="2.5"/><path d="M70 24Q84 24 82 32Q80 40 68 38" fill="none" stroke="#b98c62" stroke-width="2.5"/><path d="M42 14Q36 8 43 2M55 14Q49 8 56 2" fill="none" stroke="#d3b595" stroke-width="2.5" stroke-linecap="round"/></g>';
-  var CAKE = '<g transform="translate(-195 0)"><path d="M160 46Q160 14 195 14Q230 14 230 46Z" fill="#eef7fb" fill-opacity=".9" stroke="#b98c62" stroke-width="2.5"/><path d="M174 46V32H216V46Z" fill="#ffe3b0"/><path d="M174 32Q184 42 195 32Q206 42 216 32Z" fill="#f2a7b5"/><circle cx="195" cy="27" r="5" fill="#d9536f"/><circle cx="195" cy="11" r="4" fill="#b98c62"/></g>';
-  var POT = '<g transform="translate(-336 0)"><path d="M318 46L314 26H358L354 46Z" fill="#d9906a"/><path d="M336 26Q318 14 314 0Q332 6 336 26ZM336 26Q354 12 362 2Q344 4 336 26ZM336 26Q334 8 342 -2Q348 14 336 26Z" fill="#8dbb7c"/></g>';
+  var CUP = '<g transform="translate(-50 0)"><ellipse cx="50" cy="47" rx="24" ry="3.4" fill="#8a623f" opacity=".18"/><path d="M30 20H70V34Q70 46 50 46Q30 46 30 34Z" fill="#fffdf6"/><ellipse cx="50" cy="21" rx="19" ry="3" fill="#a9744f"/><ellipse cx="45" cy="20.4" rx="7" ry="1.4" fill="#c99a6c"/><path d="M35 24V36Q35 43 42 45" fill="none" stroke="#f0e2cc" stroke-width="3" stroke-linecap="round"/><path d="M30 20H70V34Q70 46 50 46Q30 46 30 34Z" fill="none" stroke="#b98c62" stroke-width="2.5"/><path d="M70 24Q84 24 82 32Q80 40 68 38" fill="none" stroke="#b98c62" stroke-width="2.5"/><path d="M42 14Q36 8 43 2M55 14Q49 8 56 2" fill="none" stroke="#d3b595" stroke-width="2.5" stroke-linecap="round"/></g>';
+  var CAKE = '<g transform="translate(-195 0)"><ellipse cx="195" cy="47" rx="38" ry="3.6" fill="#8a623f" opacity=".18"/><ellipse cx="195" cy="46" rx="34" ry="3" fill="#e8dcc4"/><path d="M174 46V32H216V46Z" fill="#ffe3b0"/><path d="M174 39H216" stroke="#f6c98a" stroke-width="3"/><path d="M160 46Q160 14 195 14Q230 14 230 46Z" fill="#eef7fb" fill-opacity=".45"/><path d="M172 42Q170 24 184 17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M160 46Q160 14 195 14Q230 14 230 46Z" fill="none" stroke="#b98c62" stroke-width="2.5"/><path d="M174 32Q184 42 195 32Q206 42 216 32Z" fill="#f2a7b5"/><circle cx="195" cy="27" r="5" fill="#d9536f"/><circle cx="195" cy="11" r="4" fill="#b98c62"/></g>';
+  var POT = '<g transform="translate(-336 0)"><ellipse cx="336" cy="47" rx="24" ry="3.4" fill="#8a623f" opacity=".18"/><path d="M318 46L314 26H358L354 46Z" fill="#d9906a"/><path d="M322 46L319 26H330L330 46Z" fill="#e8a87e"/><rect x="312" y="23" width="48" height="6" rx="3" fill="#c47a52"/><path d="M336 26Q318 14 314 0Q332 6 336 26ZM336 26Q354 12 362 2Q344 4 336 26ZM336 26Q334 8 342 -2Q348 14 336 26Z" fill="#8dbb7c"/><path d="M336 24Q326 14 318 4M336 24Q348 13 358 5M336 24Q335 10 341 0" fill="none" stroke="#6fae63" stroke-width="1.6"/></g>';
   var CFGH = 96;
   var scene = Game.scene.make({id:'cafe', cls:'mapCafe', draw:function(layer, m, h){
     var W = m.W;
@@ -19667,12 +19687,19 @@ Game.jawa = (function(){
       var ww = Math.min(150, m.side - 20); h.box(layer, 'left:' + Math.round((m.side - ww)/2) + 'px;top:30%;width:' + ww + 'px;height:' + Math.round(ww*1.42) + 'px', h.svg('0 0 120 170', WIN), 'cafeWin');
     }
     if(!m.H) return;
-    var H = m.H, top = H - Math.min(84, H - 46), band = Math.min(W, 520), x0 = (W - band)/2, planks = '';
-    for(var x = 0; x <= W; x += 65) planks += '<path d="M' + x + ' ' + (top + 14) + 'V' + H + '" stroke="#c99a6c" stroke-width="2"/>';
+    var H = m.H, top = H - Math.min(84, H - 46), band = Math.min(W, 520), x0 = (W - band)/2, planks = '', grain = '', pi = 0;
+    for(var x = 0; x <= W; x += 65, pi++){
+      if(pi % 2) planks += '<rect x="' + x + '" y="' + (top + 12) + '" width="65" height="' + (H - top - 12) + '" fill="#c99a6c" opacity=".16"/>';
+      planks += '<path d="M' + x + ' ' + (top + 14) + 'V' + H + '" stroke="#b98c62" stroke-width="2"/><path d="M' + (x + 2) + ' ' + (top + 14) + 'V' + H + '" stroke="#f0d9b8" stroke-width="1" opacity=".7"/>';
+      var gx = x + 14 + (pi*17 % 30);
+      grain += '<path d="M' + gx + ' ' + (top + 20) + 'q3 ' + Math.max(8,(H-top)/3) + ' 0 ' + Math.max(16,(H-top-26)) + '" fill="none" stroke="#b98c62" stroke-width="1.2" opacity=".35"/>';
+      if(pi % 3 === 1) grain += '<ellipse cx="' + (x + 42) + '" cy="' + (top + 34 + (pi*11 % 22)) + '" rx="3.4" ry="5" fill="none" stroke="#b98c62" stroke-width="1.2" opacity=".4"/>';
+    }
+    var woodTop = '<defs><linearGradient id="cfTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3a06e"/><stop offset=".45" stop-color="#b98258"/><stop offset="1" stop-color="#9c6b42"/></linearGradient><linearGradient id="cfFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c294"/><stop offset="1" stop-color="#cda06e"/></linearGradient></defs>';
     function at(f, art){ return '<g transform="translate(' + (x0 + band*f) + ' ' + (top - 46) + ')">' + art + '</g>'; }
     var spare = (m.gap | 0) - BIRDS.deck - 8, size = Math.floor(Math.min(BIRDS.bird, spare, band*.25)), birds = BIRDS.on && m.tall && H >= CFGH && size >= BIRDS.min, shelf = birds && spare >= size + BIRDS.shelf;
     var onDeck = !birds ? at(.13, CUP) + at(.5, CAKE) + at(.86, POT) : (shelf ? '' : at(.1, CUP) + at(.9, POT));
-    h.box(layer, 'left:0;bottom:' + m.bottom + 'px;width:100%;height:' + H + 'px', '<svg ' + h.NS + ' width="' + W + '" height="' + H + '" overflow="visible">' + onDeck + '<rect x="-4" y="' + top + '" width="' + (W + 8) + '" height="14" rx="6" fill="#b98258"/><rect x="0" y="' + (top + 12) + '" width="' + W + '" height="' + (H - top - 12) + '" fill="#dcb287"/>' + planks + '</svg>', 'scnCounter');
+    h.box(layer, 'left:0;bottom:' + m.bottom + 'px;width:100%;height:' + H + 'px', '<svg ' + h.NS + ' width="' + W + '" height="' + H + '" overflow="visible">' + woodTop + onDeck + '<rect x="0" y="' + (top + 12) + '" width="' + W + '" height="' + (H - top - 12) + '" fill="url(#cfFront)"/>' + planks + grain + '<rect x="0" y="' + (top + 12) + '" width="' + W + '" height="7" fill="#8a623f" opacity=".22"/><rect x="-4" y="' + top + '" width="' + (W + 8) + '" height="14" rx="6" fill="url(#cfTop)"/><path d="M0 ' + (top + 3) + 'H' + W + '" stroke="#f0d9b8" stroke-width="2" opacity=".75"/><path d="M0 ' + (top + 8) + 'q' + (W/4) + ' 3 ' + (W/2) + ' 0t' + (W/2) + ' 0" fill="none" stroke="#8a623f" stroke-width="1.2" opacity=".35"/></svg>', 'scnCounter');
     if(!birds) return;
     var deckY = m.bottom + (H - top);   /* カウンターの 天板の 高さ（下の ボタン列から） */
     [[shelf ? .22 : .29, .86, '🦜'], [.5, 1, 'logo'], [shelf ? .78 : .71, .86, 'sp_w_jushimatsu1']].forEach(function(b){
@@ -21763,11 +21790,12 @@ Game.opening = (function(){
     /* 店長の「ぴっ」 */
     var pip = mk('div','opPip',Game.t('op.pip'));
     if(logoR){   /* 中央の文鳥の頭上・少し右。しっぽ（左16px）が頭を指す */
-      pip.style.left = Math.max(8, Math.min(window.innerWidth - 84, logoR.left + logoR.width * .68 - 21)) + 'px';
-      pip.style.top = Math.max(8, logoR.top - 42) + 'px';
+      pip.style.left = Math.max(8, Math.min(window.innerWidth - 92, logoR.left + logoR.width * .68 - 21)) + 'px';
+      pip.style.top = Math.max(8, logoR.top - 54) + 'px';
     }
     c.el.appendChild(pip);
-    tl(c,pip,[[0,{o:0,s:.4,r:-8}],[at + 560*u,{o:0,s:.4,r:-8},'cubic-bezier(.2,1.8,.4,1)'],[at + 1060*u,{o:1,s:1,r:0}],[at + 1960*u,{o:1}],[at + 2360*u,{o:0,y:-8,s:.9}]],total);
+    /* 窓が着地するころに、しっぽを軸にぽんと弾んで出る（少し傾いたまま収まる）。消えるときはふわりと上へ */
+    tl(c,pip,[[0,{o:0,s:.3,r:-10,y:6}],[at + 560*u,{o:0,s:.3,r:-10,y:6},'cubic-bezier(.2,1.9,.35,1)'],[at + 860*u,{o:1,s:1.13,r:2,y:0},'cubic-bezier(.3,1.4,.4,1)'],[at + 1060*u,{o:1,s:1,r:-3,y:0}],[at + 1960*u,{o:1,s:1,r:-3,y:0},OUT],[at + 2360*u,{o:0,y:-7,s:.92,r:-5}]],total);
     var btns = [].filter.call(document.querySelectorAll('#introMemory, #introFoot > *'), function(e){ return !e.hidden; });
     btns.forEach(function(e,i){
       var t = at + (820 + i*130)*u;

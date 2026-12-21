@@ -2530,6 +2530,14 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 
 /* ホームは 文字を えらべない・長押しの メニューを 出さない */
 #intro{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* d667（本人の決め・C案）: 鳥さんカード／結果カードの窓は、カードを 大きく 見せる。見出しは 見えなく（読み上げ用に のこす）・余白を つめる・下は「送る」「コピー」「×」の 1段 */
+.bdWin.uiWrap{padding:6px;padding-left:calc(env(safe-area-inset-left,0px) + 6px);padding-right:calc(env(safe-area-inset-right,0px) + 6px)}
+.bdWin .uiTitle{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bdWin .uiCard{padding:var(--sp-2) var(--sp-2) 0}
+.bdWin .bdCard.bdBird img{max-height:max(260px,calc(100dvh - 150px))}
+.bdWin .uiCard>.uiFoot{flex-wrap:nowrap;gap:var(--sp-2);bottom:0;margin:var(--sp-1) calc(var(--sp-2)*-1) 0;padding:var(--sp-2)}
+.bdWin .uiFoot .pbtn{min-width:0;flex:1 1 0;min-height:44px}
+.bdWin .uiFoot .pbtn.bdX{flex:0 0 52px;font-size:26px;font-weight:var(--w-black);line-height:1;padding:0}
 /* きろく（d287 で 作りなおし）: 全部の 記録を シンプルに 並べる。1件ごとに「ホームに 出す」の チェック。ホームの 背景（.recWall）には、出すことに した 記録と ポラロイドが ゆっくり ながれる。色は トークンだけ。 */
 .recWin .recBody{display:flex;flex-direction:column;gap:var(--sp-1);padding-bottom:var(--sp-3)}
 .recWin .recLead{margin:0 0 var(--sp-1);color:var(--muted);font-size:var(--t-2);line-height:1.5}
@@ -3959,7 +3967,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-21-d666',
+    version: '2026-12-21-d668',
     att: null
   };
 })();
@@ -8947,6 +8955,27 @@ Game.share = (function(){
     mx.putImageData(md,0,0); rx.putImageData(rd,0,0);
     var o = cv(), x = o.getContext('2d'); x.drawImage(im,0,0); x.globalCompositeOperation = 'destination-in'; x.drawImage(M,0,0); x.globalCompositeOperation = 'source-over'; x.drawImage(Rg,0,0); return o;
   }
+  /* d668（本人の決め）: 鳥さんの 顔に 小さな 工夫。①目: 右下に 2つめの ハイライト（光は 左上）②くちばし: 左上に ふわっと つや（くちばしの 色の 所だけ）③ほっぺ: ほんのり あたたかい 色 ④空の 映りこみ: 右と 上の ふちに うすい 水色。ポラロイド・カードの 絵だけ。ctx.filter は 使わない（Safari で 効かない） */
+  function faceFx(x,cv,W,H){
+    var S = W/512, id = x.getImageData(0,0,W,H).data;
+    function px(X,Y){ var p = ((Y*S|0)*W + (X*S|0))*4; return [id[p],id[p+1],id[p+2],id[p+3]]; }
+    [[150,220],[290,370]].forEach(function(r){
+      var sx = 0, sy = 0, n = 0; for(var yy = 90; yy < 160; yy++) for(var xx = r[0]; xx < r[1]; xx++){ var q = px(xx,yy); if(q[3] > 200 && q[0] + q[1] + q[2] < 150){ sx += xx; sy += yy; n++; } }
+      if(n < 200) return; var cx = sx/n, cy = sy/n;
+      x.fillStyle = 'rgba(255,255,255,.62)'; x.beginPath(); x.arc((cx + 7)*S,(cy + 9)*S,3.3*S,0,Math.PI*2); x.fill();
+    });
+    var ref = px(256,145), bx0 = 215, bx1 = 300, by0 = 98, by1 = 190, tot = 0, hit = 0, mc = document.createElement('canvas'); mc.width = W; mc.height = H; var mx = mc.getContext('2d'), md = mx.createImageData(W,H);
+    if(ref[3] > 200){ for(var by = by0; by < by1; by++) for(var bxx = bx0; bxx < bx1; bxx++){ var c0 = px(bxx,by); tot++; if(c0[3] > 200 && Math.abs(c0[0] - ref[0]) + Math.abs(c0[1] - ref[1]) + Math.abs(c0[2] - ref[2]) < 60){ hit++; for(var j = 0; j < Math.ceil(S); j++) for(var i2 = 0; i2 < Math.ceil(S); i2++){ var o = (((by*S|0) + j)*W + (bxx*S|0) + i2)*4 + 3; md.data[o] = 255; } } } }
+    if(hit > 300 && hit < tot*.55){
+      mx.putImageData(md,0,0);
+      var gl = document.createElement('canvas'); gl.width = W; gl.height = H; var gx = gl.getContext('2d'), bg = gx.createRadialGradient(246*S,121*S,0,246*S,121*S,19*S); bg.addColorStop(0,'rgba(255,255,255,.42)'); bg.addColorStop(1,'rgba(255,255,255,0)');
+      gx.fillStyle = bg; gx.save(); gx.translate(246*S,121*S); gx.rotate(-.35); gx.scale(1,.42); gx.translate(-246*S,-121*S); gx.fillRect(215*S,90*S,60*S,60*S); gx.restore();
+      gx.globalCompositeOperation = 'destination-in'; gx.drawImage(mc,0,0); x.drawImage(gl,0,0);
+    }
+    [[158,162],[356,162]].forEach(function(c){ var g2 = x.createRadialGradient(c[0]*S,c[1]*S,0,c[0]*S,c[1]*S,34*S); g2.addColorStop(0,'rgba(255,150,140,.16)'); g2.addColorStop(1,'rgba(255,150,140,0)'); x.fillStyle = g2; x.fillRect((c[0] - 40)*S,(c[1] - 40)*S,80*S,80*S); });
+    var sg = x.createLinearGradient(458*S,0,384*S,0); sg.addColorStop(0,'rgba(150,205,255,.30)'); sg.addColorStop(1,'rgba(150,205,255,0)'); x.fillStyle = sg; x.fillRect(0,0,W,H);
+    var tg = x.createLinearGradient(0,2*S,0,70*S); tg.addColorStop(0,'rgba(160,210,255,.22)'); tg.addColorStop(1,'rgba(160,210,255,0)'); x.fillStyle = tg; x.fillRect(0,0,W,H);
+  }
   var shadeCache = (typeof WeakMap === 'function') ? new WeakMap() : null;
   function lightShade(im){
     try{
@@ -8961,6 +8990,8 @@ Game.share = (function(){
       var n = document.createElement('canvas'); n.width = n.height = 256; var nx = n.getContext('2d'), d = nx.createImageData(256,256), sd = 7;
       for(var i = 0; i < d.data.length; i += 4){ sd = (sd*1103515245 + 12345) & 0x7fffffff; var v = (sd >> 8) & 255; d.data[i] = d.data[i+1] = d.data[i+2] = v; d.data[i+3] = (sd & 1) ? 7 : 0; }
       nx.putImageData(d,0,0); x.fillStyle = x.createPattern(n,'repeat'); x.fillRect(0,0,W,H);
+      x.globalCompositeOperation = 'source-atop';
+      try{ faceFx(x,cv,W,H); }catch(eF){}   /* d668: 目・くちばし・ほっぺ・空の映りこみ（本人の決め・中段の案） */
       x.globalCompositeOperation = 'source-over';
       x.globalCompositeOperation = 'destination-over'; x.fillStyle = 'rgba(60,35,15,.30)'; x.beginPath(); x.ellipse(W*.5,H*.935,W*.27,H*.032,0,0,Math.PI*2); x.fill();
       if(shadeCache) shadeCache.set(src0,cv); return cv;
@@ -9081,12 +9112,15 @@ Game.share = (function(){
     set(.5,.5);
     return w;
   }
+  /* d667: 窓の「とじる」は 右はしの「×」に（カードを 大きく 見せる ため。読み上げは「とじる」） */
+  function xClose(d){ try{ var b = d._foot && d._foot.lastChild; if(b){ b.classList.add('bdX'); b.setAttribute('aria-label',Game.t('ui.close')); } }catch(e){} }
   /* d466: ボタンは 下の 帯に「送る」「文章を コピー」。アプリは platform.shareImage、ブラウザは 画像の 共有、送れない ときは 文章だけ */
   function birdCard(o){
     var root = el('div','bdCard bdBird'), msg = el('p',null,Game.t('sh.making')), said = el('p','bdSaid'); said.setAttribute('role','status'); root.appendChild(msg); root.appendChild(said);
-    var text = birdText(o), done = sayShare(root,said,text), cur = null;
+    var text = birdText(o), done0 = sayShare(root,said,text), cur = null, textOnly = false;
+    function done(r){ done0(r); if(textOnly && (r === 'shared' || r === 'copied')) said.textContent += ' ' + Game.t('sh.saveHint'); }   /* d667: 保存の 案内は、画像を 送れない ときの「送る・コピー」の あとだけ（ふだんは 出さない） */
     var probe = null; try{ probe = new File([new Blob(['x'])],'a.png',{type:'image/png'}); }catch(e){}
-    var withImage = !!Game.platform.shareImage || canShareFile(probe), canSend = withImage || Game.platform.kind !== 'web' || typeof navigator.share === 'function';
+    var withImage = !!Game.platform.shareImage || canShareFile(probe), canSend = withImage || Game.platform.kind !== 'web' || typeof navigator.share === 'function'; textOnly = !withImage;
     function send(){
       if(!cur) return;
       if(Game.platform.shareImage) Game.platform.shareImage(cur.blob,text).then(done, function(){ done('fail'); });
@@ -9096,14 +9130,14 @@ Game.share = (function(){
     var acts = [];
     if(canSend) acts.push({label:Game.t(withImage ? 'sh.send' : 'sh.sendText'), kind:'primary', run:function(){ send(); return false; }});
     acts.push({label:Game.t('sh.copy'), kind:canSend ? 'ghost' : 'primary', run:function(){ copyText(text,done); return false; }});
-    acts.push({label:Game.t('ui.close'), kind:'ghost'});
-    var d = Game.ui.open({title:Game.t('sh.cardTitle'), content:root, cls:'bdWin', actions:acts});
+    acts.push({label:'×', kind:'ghost'});
+    var d = Game.ui.open({title:Game.t('sh.cardTitle'), content:root, cls:'bdWin', actions:acts}); xClose(d);
     build(o).then(function(r){
       toFile(r.canvas,function(blob,file){
         if(!blob){ msg.textContent = Game.t('sh.imgFail'); return; }
         cur = {blob:blob, file:file};
         var url = URL.createObjectURL(blob), im = el('img'); im.src = url; im.alt = Game.t('sh.cardAlt', {name:o.name || Game.t('sh.bird')}); root.insertBefore(tiltWrap(im, r.canvas, !!o.par), msg);   /* d659: 傾けると 光る（本人の決め）。保存・共有する 画像には 入らない */   /* プリズムの カードは、画像の 上に キラッと 光る 層（見る だけ。保存・共有する 画像には 入らない・d226） */
-        msg.textContent = (Game.platform.shareImage || canShareFile(file)) ? '' : Game.t('sh.saveHint'); msg.hidden = !msg.textContent;
+        msg.textContent = ''; msg.hidden = true;
       });
     }).catch(function(){ msg.textContent = Game.t('sh.imgFail'); });   /* 画像が つくれなかったとき（d226）: ずっと「つくっているよ」のままに しない */
     return d;
@@ -9353,23 +9387,24 @@ Game.share = (function(){
   function runText(o){ var base = o.text || (Game.t('sh.run.brand') + ' ' + (o.title || '') + '　' + (o.n | 0) + (o.unit != null ? o.unit : Game.t('sh.run.unit'))), url = shareUrl(), tag = Game.t('sh.run.tag'); if(base.indexOf(tag) < 0) base += '\n' + tag; return base + (url ? '\n' + url : ''); }   /* d608: ハッシュタグを 文の うしろ・URL の まえに 1つ */
   function runCard(o){
     var root = el('div','bdCard'), msg = el('p',null,Game.t('sh.making')); root.appendChild(msg);
-    var d = Game.ui.open({title:o.win || Game.t('sh.run.window'), content:root, cls:'bdWin', actions:[{label:Game.t('ui.close'), kind:'primary'}]});
-    var text = runText(o), said = el('p','bdSaid'); said.setAttribute('role','status');
+    var d = Game.ui.open({title:o.win || Game.t('sh.run.window'), content:root, cls:'bdWin', actions:[{label:'×', kind:'ghost'}]}); xClose(d);
+    var text = runText(o), textOnly = false, said = el('p','bdSaid'); said.setAttribute('role','status');
     function showText(){ var ta = root.querySelector('textarea'); if(!ta){ ta = el('textarea','dnShareTa'); ta.readOnly = true; ta.rows = 5; ta.setAttribute('aria-label',Game.t('sh.textAria')); root.appendChild(ta); } ta.value = text; try{ ta.focus(); ta.select(); ta.scrollIntoView({block:'nearest'}); }catch(e){} }
-    function done(r){ if(r === 'shared') said.textContent = Game.t('sh.sent'); else if(r === 'copied') said.textContent = Game.t('sh.copied'); else if(r === 'fail'){ said.textContent = Game.t('sh.copyFail'); showText(); } }
+    function done(r){ if(r === 'shared') said.textContent = Game.t('sh.sent'); else if(r === 'copied') said.textContent = Game.t('sh.copied'); else if(r === 'fail'){ said.textContent = Game.t('sh.copyFail'); showText(); } if(textOnly && (r === 'shared' || r === 'copied')) said.textContent += ' ' + Game.t('sh.saveHint'); }
     function copy(){ try{ navigator.clipboard.writeText(text).then(function(){ done('copied'); }, function(){ done('fail'); }); }catch(e){ done('fail'); } }
     function buttons(get){   /* get() → いま 出ている 画像 {blob, file}（まだ なければ null） */
       var row = el('div','bdActs'), send = null, label = Game.t('sh.send'), g = get() || {};
       if(Game.platform.shareImage && g.blob) send = function(){ var r = get(); if(r) Game.platform.shareImage(r.blob,text).then(done, function(){ done('fail'); }); };
       else if(canShareFile(g.file)) send = function(){ var r = get(); if(r) navigator.share({files:[r.file], title:Game.t('sh.run.brand'), text:text}).then(function(){ done('shared'); }, function(){}); };
       else if(Game.platform.kind !== 'web' || typeof navigator.share === 'function'){ label = Game.t('sh.sendText'); send = function(){ Game.platform.shareText(text).then(done); }; }   /* 画像を 直接 送れない: 文章だけ 送る */
+      textOnly = !(label === Game.t('sh.send') && send);
       if(send) row.appendChild(btn(label,'pbtn primary bdSend',send));
       row.appendChild(btn(Game.t('sh.copy'),'pbtn ghost bdCopy',copy));
       root.appendChild(row); root.appendChild(said);
     }
     if(o.road){   /* d515: 道のりの 画像（フリーモード） */
       var fail = function(){ msg.textContent = Game.t('sh.imgFail'); buttons(function(){ return null; }); };
-      roadArt(o).then(function(A){ toFile(drawRoad(o, A), function(blob,file){ if(!blob){ fail(); return; } var imR = el('img'); imR.src = URL.createObjectURL(blob); imR.alt = Game.t('sh.road.alt', {title:o.title || '', n:o.road.n, total:o.road.total, why:o.road.goal ? o.road.why : ''}); root.insertBefore(imR, msg); msg.textContent = Game.t('sh.saveHint'); buttons(function(){ return {blob:blob, file:file}; }); }); }).catch(fail);
+      roadArt(o).then(function(A){ toFile(drawRoad(o, A), function(blob,file){ if(!blob){ fail(); return; } var imR = el('img'); imR.src = URL.createObjectURL(blob); imR.alt = Game.t('sh.road.alt', {title:o.title || '', n:o.road.n, total:o.road.total, why:o.road.goal ? o.road.why : ''}); root.insertBefore(imR, msg); msg.textContent = ''; msg.hidden = true; buttons(function(){ return {blob:blob, file:file}; }); }); }).catch(fail);
       return d;
     }
     if(o.photos){ photoView(); return d; }
@@ -9387,7 +9422,7 @@ Game.share = (function(){
         root.addEventListener('keydown', function(e){ if(e.key === 'ArrowLeft'){ e.preventDefault(); go(at - 1); } else if(e.key === 'ArrowRight'){ e.preventDefault(); go(at + 1); } });
       }
       var acts = null;
-      function show(r, i){ cur = r; imE.src = r.url; imE.hidden = false; var q = list[i], bd = q ? Game.birdById(q.id) : null; imE.alt = Game.t('sh.run.alt') + (bd ? '　' + bd.name : ''); msg.textContent = Game.t('sh.saveHint'); if(!acts){ acts = 1; buttons(function(){ return cur; }); } }
+      function show(r, i){ cur = r; imE.src = r.url; imE.hidden = false; var q = list[i], bd = q ? Game.birdById(q.id) : null; imE.alt = Game.t('sh.run.alt') + (bd ? '　' + bd.name : ''); msg.textContent = ''; msg.hidden = true; if(!acts){ acts = 1; buttons(function(){ return cur; }); } }
       function paint(){
         var i = at, my = ++seq; if(dots){ dots.textContent = list.map(function(q,k){ return k === i ? '●' : '○'; }).join(''); if(n > 12) dots.textContent = (i + 1) + ' / ' + n; var b2 = Game.birdById(list[i].id); dots.setAttribute('aria-label', Game.t('sh.run.pos', {i:i + 1, n:n, name:b2 ? b2.name : ''})); }
         if(cache[i]){ show(cache[i], i); return; } cur = null;
@@ -9405,7 +9440,7 @@ Game.share = (function(){
       var cv = drawRun(o, {hero:rs[0], foods:foods});
       toFile(cv,function(blob,file){
         if(!blob){ msg.textContent = Game.t('sh.imgFail'); buttons(function(){ return null; }); return; }
-        var url = URL.createObjectURL(blob), imE = el('img'); imE.src = url; imE.alt = Game.t('sh.run.alt'); root.insertBefore(imE, msg); msg.textContent = Game.t('sh.saveHint'); buttons(function(){ return {blob:blob, file:file}; });
+        var url = URL.createObjectURL(blob), imE = el('img'); imE.src = url; imE.alt = Game.t('sh.run.alt'); root.insertBefore(imE, msg); msg.textContent = ''; msg.hidden = true; buttons(function(){ return {blob:blob, file:file}; });
       });
     }).catch(function(){ msg.textContent = Game.t('sh.imgFail'); buttons(function(){ return null; }); });
     return d;

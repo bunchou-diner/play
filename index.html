@@ -3644,14 +3644,28 @@ body.jwStage #hostPanel>.scn-jawa{display:block}
 @keyframes dnPenRing{50%{box-shadow:0 0 0 6px rgba(255,196,60,.15)}}
 .dnHintBox{white-space:pre-line}
 @media (prefers-reduced-motion:reduce){.dnHelpGlow,.dnPenRing{animation:none}}
-/* 起動アニメ（d462）。部品は src/js/92_opening.js。やめるときは このファイルごと けせる */
+/* 起動アニメ「開店」（本人の決め 2026-12-21）。部品は src/js/92_opening.js。やめるときは このファイルごと けせる */
 .opLayer{position:fixed;inset:0;z-index:var(--z-fx);overflow:hidden;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-.opStage{position:absolute;left:0;top:0;width:390px;height:700px;transform-origin:0 0}
-.opSp{position:absolute;display:block;max-width:none;pointer-events:none;opacity:0}
-.opRing{width:120px;height:120px;box-sizing:border-box;border-radius:50%;border:8px solid var(--op-light)}
-.opDot{width:14px;height:14px;border-radius:50%;background:var(--op-spark);box-shadow:0 0 0 3px var(--op-light)}
-#intro.opPlay #introCard{overflow:hidden}
-#intro.opWait #introCard{visibility:hidden}
+/* 日よけが降りる */
+#intro.opPlay::before{animation:opAwning .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes opAwning{from{transform:translateY(-110%)}to{transform:none}}
+/* 窓・ひとこと・ボタンは、出番まで隠す（92_opening.js の動きが上書きする） */
+#intro.opPlay .introCounter,#intro.opPlay #introCard .sub,#intro.opPlay .introSave,#intro.opPlay #introMemory,#intro.opPlay #introFoot > *{opacity:0}
+/* 店長の「ぴっ」 */
+.opPip{position:absolute;padding:5px 14px;border-radius:999px;background:var(--home-btn-hi);border:2px solid var(--home-red);color:var(--home-btn-ink);font-weight:var(--w-black,900);font-size:15px;line-height:1.2;opacity:0;pointer-events:none}
+.opPip::after{content:"";position:absolute;left:16px;bottom:-7px;width:10px;height:10px;background:var(--home-btn-hi);border-right:2px solid var(--home-red);border-bottom:2px solid var(--home-red);transform:rotate(45deg)}
+/* じゅんびちゅう（絵の準備が遅いときだけ。店長が跳ねる） */
+.opLoad{position:absolute;left:0;right:0;top:38%;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.opLoadBird{width:120px;height:120px;object-fit:contain;transform-origin:50% 100%;animation:opHop .46s ease-in-out infinite}
+.opLoadSh{order:2;width:70px;height:13px;margin-top:-8px;border-radius:50%;background:rgba(120,80,40,.25);animation:opHopSh .46s ease-in-out infinite}
+.opLoadTx{order:3;margin-top:18px;color:var(--home-btn-ink);font-weight:var(--w-black,900);font-size:16px;letter-spacing:.18em}
+.opLoadTx .opDotTx{animation:opDotTx 1.2s infinite}
+.opLoadTx .opDotTx:nth-child(2){animation-delay:.2s}
+.opLoadTx .opDotTx:nth-child(3){animation-delay:.4s}
+@keyframes opHop{0%,100%{transform:translateY(0) scale(1.06,.92)}45%{transform:translateY(-34px) scale(.97,1.04)}70%{transform:translateY(-6px) scale(1,1)}}
+@keyframes opHopSh{0%,100%{transform:scaleX(1);opacity:.9}45%{transform:scaleX(.62);opacity:.45}}
+@keyframes opDotTx{0%,60%,100%{opacity:.15}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#intro.opPlay::before,.opLoadBird,.opLoadSh,.opLoadTx .opDotTx{animation:none}}
 /* ホームの トロフィー（d566・㉓）。部品は src/js/94_home_case.js。絵は 66_home_case.css（--hm-case）。
    位置は 窓の 絵（851×743）に 対する 割合。d592（本人の決め）: 左の 鳥さんの 後ろの 段（腰板の 上）。絵の 幅は 窓の 12%、押せる 幅は 44px 以上 */
 .hmCase{position:absolute;left:calc(20% - max(6cqw,22px));bottom:30.6%;width:max(12cqw,44px);aspect-ratio:var(--hm-case-ar);padding:0;margin:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -3967,7 +3981,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-21-d668',
+    version: '2026-12-21-d669',
     att: null
   };
 })();
@@ -4437,6 +4451,8 @@ Game.i18n.add('ja', {
   'hw.ev.a':'ねらわれた 料理を',
   'hw.ev.b':'合体で かわせた！',
   'op.setting':'起動の アニメ',
+  'op.preparing':'じゅんびちゅう',
+  'op.pip':'ぴっ',
   'ev.dodge':'かわした！',
   'ch.suffix':' れんさ！',   /* 連鎖の 札（d583） */
   'ch.mult':'×{n}',   /* 連鎖の 倍率の 札（5連鎖〜・実際の 売上倍率と 同じ） */
@@ -21694,100 +21710,115 @@ Game.shoot = (function(){
 
 /*@file src/js/92_opening.js*/
 /* =====================================================================
-   起動アニメ（d462・本人の決め 2026-11-30）: アプリを 開いた とき、鳥さんが 集まって トップ画面に なる。
-   ・その日の 最初の 起動＝「大集合」(約2.9秒)。2回め以降＝「ひと跳び」(約1.8秒・動き 1つ1つの 速さは 同じで、場面が 少ない)。
-   ・タップ・キーで いつでも とばせる。設定「起動の アニメ」で 切れる。「動きを減らす」の 端末では 出さない。ホームに もどる ときは 出さない。音は ない。
-   ・最後は 本物の ホームの 部品が その場に おさまる（画像の はりつけでは ない）。鳥さんの 絵は 91_opening_art.js。
-   ・窓口: Game.opening.play('full'|'short') ／ skip() ／ playing() ／ seek(ミリ秒)（撮影・試験用）。保存: openingOn（設定）・openingDay（最後に 大集合を 見た 日）。
-   ・やめる とき: このファイル・91_opening_art.js・tools/make_opening_art.py・css/93_opening.css・辞書 op.*・shell.html の #openingOn・90_app の 呼び出し。
+   起動アニメ「開店」（本人の決め 2026-12-21。旧・鳥が集まる d462 から差し替え）:
+   日よけが降りる → 看板が揺れて収まる →（絵の準備が遅いときだけ店長が跳ねる「じゅんびちゅう」）
+   → 窓と文鳥が上がる → ひとこと → 店長「ぴっ」→ ボタンが順にぽん。
+   ・その日の最初の起動＝full（約2.4秒）。2回め以降＝short（約半分）。タップ・キーでいつでもとばせる。
+   ・設定「起動の アニメ」で切れる。「動きを減らす」の端末では出さない。ホームにもどるときは出さない。音はない。
+   ・最後は本物のホーム画面そのまま（transform/opacity のみ。終わればクラスも外れる）。
+   ・「じゅんびちゅう」は絵の準備に約0.4秒以上かかる場合のみ出す（速ければ出さない）。
+   ・窓口: Game.opening.play('full'|'short') ／ skip() ／ playing() ／ seek(ミリ秒)（撮影・試験用）。
+     保存: openingOn（設定）・openingDay（最後に full を見た日）。
+   ・やめるとき: このファイル・91_opening_art.js・tools/make_opening_art.py・css/93_opening.css・辞書 op.*・shell.html の #openingOn・90_app の呼び出し。
    ===================================================================== */
 Game.opening = (function(){
-  var W0 = 390, H0 = 700, IN = 'cubic-bezier(.5,0,.9,.5)', OUT = 'cubic-bezier(.1,.6,.3,1)', POP = 'cubic-bezier(.2,1.7,.4,1)';
-  var SPOTS = [[70,250],[195,215],[320,250],[52,420],[338,420],[100,570],[290,570]];
+  var POP = 'cubic-bezier(.2,1.6,.4,1)', OUT = 'cubic-bezier(.1,.6,.3,1)', SWING = 'cubic-bezier(.3,1.2,.4,1)';
   var cur = null;
   function q(s){ return document.querySelector(s); }
   function mk(tag,cls,tx){ var e = document.createElement(tag); if(cls) e.className = cls; if(tx != null) e.textContent = tx; return e; }
   function playing(){ return !!cur; }
   function end(){
     if(!cur) return; var c = cur; cur = null;
-    clearTimeout(c.tm); window.removeEventListener('keydown', c.key, true);
+    clearTimeout(c.tm); clearTimeout(c.tm2); window.removeEventListener('keydown', c.key, true);
     c.runs.forEach(function(a){ try{ a.cancel(); }catch(e){} });
     if(c.el.parentNode) c.el.parentNode.removeChild(c.el);
     var it = q('#intro'); if(it) it.classList.remove('opPlay','opWait');
     if(!navigator.webdriver) setTimeout(function(){ try{ Game.app.loginCheck(); }catch(e){} }, 350);   /* ログインの スタンプは アニメの あと */
   }
-  /* 場面を 組み立てて 動かす。座標は 390×700 の 舞台。画面が それより 広い ときは、舞台の 外（画面の 端の むこう）から 入る */
-  function build(c, kind){
-    var vw = window.innerWidth, vh = window.innerHeight, k = Math.min(vw/W0, vh/H0), ox = (vw - W0*k)/2, oy = (vh - H0*k)/2, ex = Math.max(0, ox/k), ey = Math.max(0, oy/k);
-    var stage = mk('div','opStage'); stage.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + k + ')'; c.el.appendChild(stage);
-    var total = kind === 'full' ? 2900 : 1760;
-    function sprite(src,cx,cy,w){ var e = mk('img','opSp'); e.src = src; e.alt = ''; e.draggable = false; e.style.left = (cx - w/2) + 'px'; e.style.top = (cy - w/2) + 'px'; e.style.width = e.style.height = w + 'px'; stage.appendChild(e); return e; }
-    function box(cls,cx,cy,w){ var e = mk('div','opSp ' + cls); e.style.left = (cx - w/2) + 'px'; e.style.top = (cy - w/2) + 'px'; stage.appendChild(e); return e; }
-    function tl(e,pts,u){   /* [[時刻, 状態, つぎへの イージング]]。u＝動きの 長さの 倍率（本物の 部品は 画面の px） */
-      if(!e) return; u = u || 1;
-      var base = function(s){ return {opacity:s.o == null ? 1 : s.o, translate:((s.x || 0)*u) + 'px ' + ((s.y || 0)*u) + 'px', scale:(s.sx != null ? s.sx : (s.s == null ? 1 : s.s)) + ' ' + (s.sy != null ? s.sy : (s.s == null ? 1 : s.s)), rotate:(s.r || 0) + 'deg'}; };
-      var kf = pts.map(function(p){ var o = base(p[1]); o.offset = Math.min(1, p[0]/total); if(p[2]) o.easing = p[2]; return o; });
-      if(kf[0].offset > 0){ var f = base(pts[0][1]); f.offset = 0; kf.unshift(f); }
-      if(kf[kf.length - 1].offset < 1){ var l = base(pts[pts.length - 1][1]); l.offset = 1; kf.push(l); }
-      c.runs.push(e.animate(kf, {duration:total, fill:'both'}));
+  /* 1つの部品の動き。pts=[[時刻ms, {o,x,y,s,sx,sy,r}, 次へのイージング]]。total 全体の中で再生 */
+  function tl(c,e,pts,total){
+    if(!e) return;
+    var base = function(s){ return {opacity:s.o == null ? 1 : s.o, translate:(s.x || 0) + 'px ' + (s.y || 0) + 'px', scale:(s.sx != null ? s.sx : (s.s == null ? 1 : s.s)) + ' ' + (s.sy != null ? s.sy : (s.s == null ? 1 : s.s)), rotate:(s.r || 0) + 'deg'}; };
+    var kf = pts.map(function(p){ var o = base(p[1]); o.offset = Math.max(0, Math.min(1, p[0]/total)); if(p[2]) o.easing = p[2]; return o; });
+    if(kf[0].offset > 0){ var f = base(pts[0][1]); f.offset = 0; kf.unshift(f); }
+    if(kf[kf.length - 1].offset < 1){ var l = base(pts[pts.length - 1][1]); l.offset = 1; kf.push(l); }
+    c.runs.push(e.animate(kf, {duration:total, fill:'both'}));
+  }
+  /* 看板の揺れ（日よけは css/93_opening.css の #intro.opPlay::before） */
+  function sign(c,total,full){
+    var h1 = q('#intro #introCard h1'); if(!h1) return;
+    h1.style.transformOrigin = '50% -34px';
+    if(full) tl(c,h1,[[0,{o:0,r:-7,y:-26}],[350,{o:0,r:-7,y:-26},SWING],[800,{o:1,r:4}],[1120,{r:-2}],[1450,{r:0,y:0}]],total);
+    else tl(c,h1,[[0,{o:0,r:-5,y:-18}],[180,{o:0,r:-5,y:-18},SWING],[460,{o:1,r:2.5}],[700,{r:0,y:0}]],total);
+  }
+  /* 窓・ひとこと・ぴっ・ボタン（at=開始時刻。読み込み待ちの分だけ後ろへずれる） */
+  function rest(c,at,total,full){
+    var u = full ? 1 : .55;   /* short は動きを約半分に */
+    tl(c,q('#intro .introCounter'),[[0,{o:0,y:46,s:.96}],[at,{o:0,y:46,s:.96},'cubic-bezier(.2,1.25,.4,1)'],[at + 700*u,{o:1,y:0,s:1}]],total);
+    tl(c,q('#intro #introCard .sub'),[[0,{o:0,y:10}],[at + 260*u,{o:0,y:10},OUT],[at + 760*u,{o:1,y:0}]],total);
+    var save = q('#intro .introSave');
+    if(save && !save.hidden) tl(c,save,[[0,{o:0}],[at + 700*u,{o:0},OUT],[at + 1100*u,{o:1}]],total);
+    /* 店長の「ぴっ」 */
+    var logo = q('#intro .introLogo'), pip = mk('div','opPip',Game.t('op.pip'));
+    if(logo){
+      var r = logo.getBoundingClientRect();
+      pip.style.left = Math.min(window.innerWidth - 76, r.right - 14) + 'px';
+      pip.style.top = Math.max(8, r.top - 40) + 'px';
     }
-    /* ホームの 本物の 部品 */
-    function home(e,pts){ tl(e,pts,k); }
-    function popIn(e,at,dur){ home(e,[[0,{o:0,s:.3}],[at,{o:0,s:.3},POP],[at + (dur || 300),{o:1,s:1}]]); }
-    function dropIn(e,at){ home(e,[[0,{o:0,y:-46}],[at,{o:0,y:-46},POP],[at + 380,{o:1,y:0}]]); }
-    function ui(at){
-      home(q('#intro .introLogo'),[[0,{o:0}],[at.logo - 1,{o:0}],[at.logo,{o:1}]]);
-      var off = -(vw/k + 40); home(q('#intro .introCounter'),[[0,{o:0,x:off}],[at.bar,{o:1,x:off},OUT],[at.bar + 350,{x:0}]]);
-      [].forEach.call(document.querySelectorAll('#introTiles > *'), function(e,i){ popIn(e, at.tiles + i*70); });
-      dropIn(q('#intro .introName'), at.name); popIn(q('#intro .sub'), at.name + 200);
-      [].filter.call(document.querySelectorAll('#introMemory, #introFoot > *'), function(e){ return !e.hidden; }).forEach(function(e,i){ home(e,[[0,{o:0,y:70}],[at.btn + i*90,{o:0,y:70},POP],[at.btn + i*90 + 360,{o:1,y:0}]]); });
-    }
-    function burst(at,cx,cy){
-      tl(box('opRing',cx,cy,120), [[0,{o:0,s:.2}],[at,{o:0,s:.2}],[at + 10,{o:1,s:.3},OUT],[at + 420,{o:0,s:2.4}]]);
-      for(var i = 0; i < 10; i++){ var a = i/10*Math.PI*2, r = 90 + (i % 3)*28; tl(box('opDot',cx,cy,14), [[0,{o:0}],[at,{o:0}],[at + 10,{o:1},OUT],[at + 480,{o:0,x:Math.cos(a)*r,y:Math.sin(a)*r,s:.4}]]); }
-    }
-    /* 大きい 文鳥は タイトルの 鳥さんの 場所へ とんで 入れかわる */
-    var lr = q('#intro .introLogo').getBoundingClientRect(), LOGO = {x:(lr.left + lr.width/2 - ox)/k, y:(lr.top + lr.height/2 - oy)/k, s:(Math.min(lr.width,lr.height)/k)/220};
-    function flyPts(from,t0,t1){ var dx = LOGO.x - from.x, dy = LOGO.y - from.y; return [[t0,{},'ease-in'],[t0 + (t1 - t0)*.5,{x:dx*.4,y:dy*.75 - 40,s:(1 + LOGO.s)*.55,r:-10},'ease-out'],[t1,{x:dx,y:dy,s:LOGO.s,r:0}],[t1 + 1,{o:0,x:dx,y:dy,s:LOGO.s}]]; }
-    var A = Game.openingArt;
-    SPOTS.forEach(function(p,i){
-      var b = sprite(A.birds[i % A.birds.length], p[0], p[1], 126), side = p[0] < 195 ? -1 : 1, out = {x:(p[0] - 195)*2.6 + side*ex*(p[0] === 195 ? 0 : 1), y:(p[1] - 380)*2.2 - (p[0] === 195 ? 200 + ey : 0)};
-      if(kind === 'full'){
-        var from = i >= 5 ? {x:0,y:260 + ey} : (p[0] < 195 ? {x:-240 - ex,y:20} : p[0] > 195 ? {x:240 + ex,y:20} : {x:0,y:-330 - ey}), t = 80 + i*95;
-        tl(b, [[0,{o:0,x:from.x,y:from.y}],[t,{x:from.x,y:from.y},'ease-out'],[t + 170,{x:from.x*.45,y:from.y*.45 - 55,r:side*-10},'ease-in'],[t + 340,{sy:.85,sx:1.12},OUT],[t + 460,{}],[1280,{sy:.86,sx:1.1,y:10},'ease-out'],[1480,{y:-56,sy:1.08,sx:.94},'ease-in'],[1660,{sy:.9,sx:1.06},OUT],[1780,{},IN],[2250,{o:0,x:out.x,y:out.y,s:.8,r:side*30}]]);
-      } else {
-        tl(b, [[0,{o:0,s:.2}],[i*20,{o:0,s:.2},POP],[i*20 + 240,{}],[380,{}],[480,{sy:.86,sx:1.1,y:10},'ease-out'],[680,{y:-56,sy:1.08,sx:.94},'ease-in'],[860,{sy:.9,sx:1.06},OUT],[980,{},IN],[1450,{o:0,x:out.x,y:out.y,s:.8,r:side*30}]]);
-      }
+    c.el.appendChild(pip);
+    tl(c,pip,[[0,{o:0,s:.4,r:-8}],[at + 560*u,{o:0,s:.4,r:-8},'cubic-bezier(.2,1.8,.4,1)'],[at + 1060*u,{o:1,s:1,r:0}],[at + 1960*u,{o:1}],[at + 2360*u,{o:0,y:-8,s:.9}]],total);
+    var btns = [].filter.call(document.querySelectorAll('#introMemory, #introFoot > *'), function(e){ return !e.hidden; });
+    btns.forEach(function(e,i){
+      var t = at + (820 + i*130)*u;
+      tl(c,e,[[0,{o:0,s:.82,y:16}],[t,{o:0,s:.82,y:16},POP],[t + 450*u,{o:1,s:1,y:0}]],total);
     });
-    var bird = sprite(A.big, 195, 390, 220);
-    if(kind === 'full'){
-      tl(bird, [[0,{o:0,y:-520 - ey}],[760,{y:-520 - ey},IN],[1060,{sy:.82,sx:1.16,y:20},OUT],[1180,{}],[1280,{sy:.86,sx:1.1,y:14},'ease-out'],[1500,{y:-70,sy:1.08,sx:.94},'ease-in'],[1690,{sy:.9,sx:1.08,y:10},OUT]].concat(flyPts({x:195,y:390}, 1820, 2280)));
-      burst(1060, 195, 480);
-      ui({logo:2281, bar:1950, tiles:2100, name:2050, btn:2150});
-    } else {
-      tl(bird, [[0,{o:0,s:.2}],[60,{o:0,s:.2},POP],[340,{}],[380,{}],[480,{sy:.86,sx:1.1,y:14},'ease-out'],[700,{y:-70,sy:1.08,sx:.94},'ease-in'],[890,{sy:.9,sx:1.08,y:10},OUT]].concat(flyPts({x:195,y:390}, 1020, 1480)));
-      ui({logo:1481, bar:1130, tiles:1230, name:1220, btn:1100});
-    }
-    return total;
+  }
+  /* 跳ねる店長「じゅんびちゅう・・・」（絵の準備が遅いときだけ） */
+  function loading(c){
+    var box = mk('div','opLoad');
+    var sh = mk('div','opLoadSh'); box.appendChild(sh);
+    var img = mk('img','opLoadBird'); img.src = Game.openingArt.big; img.alt = ''; img.draggable = false; box.appendChild(img);
+    var tx = mk('div','opLoadTx',Game.t('op.preparing'));
+    for(var i = 0; i < 3; i++) tx.appendChild(mk('span','opDotTx','・'));
+    box.appendChild(tx);
+    c.el.appendChild(box);
+    return box;
   }
   function play(kind){
     var it = q('#intro'); if(!it || it.hidden || !Game.openingArt || !Element.prototype.animate) return false;
     end();
+    var full = kind !== 'short';
     var el = mk('div','opLayer'); el.setAttribute('aria-hidden','true');
-    var c = cur = {el:el, runs:[], tm:0, kind:kind, key:null};
+    var c = cur = {el:el, runs:[], tm:0, tm2:0, kind:kind, key:null, t0:Date.now(), loadEl:null, built:false};
     c.key = function(e){ e.preventDefault(); e.stopPropagation(); end(); };
     el.addEventListener('click', function(e){ e.stopPropagation(); end(); });   /* とばす（下の ボタンは 押されない） */
     window.addEventListener('keydown', c.key, true);
-    it.classList.add('opPlay','opWait'); document.body.appendChild(el);
-    var go = function(){
-      if(cur !== c || c.runs.length) return;
-      try{ var total = build(c, kind === 'short' ? 'short' : 'full'); it.classList.remove('opWait'); c.tm = setTimeout(end, total + 120); }catch(e){ end(); }
+    it.classList.add('opPlay'); document.body.appendChild(el);
+    var tail = full ? 2400 : 1350;   /* 窓が出てから終わるまで */
+    try{ sign(c, full ? 1450 : 700, full); }catch(e){ end(); return true; }
+    var finish = function(){
+      if(cur !== c || c.built) return; c.built = true;
+      var waited = Date.now() - c.t0;
+      var at = Math.max(full ? 750 : 380, Math.min(waited, 4000));   /* 看板が収まるころに窓。待ちが長ければその分あと */
+      if(c.loadEl){
+        var le = c.loadEl;
+        c.runs.push(le.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -14px'}],{duration:350,fill:'both'}));
+        setTimeout(function(){ if(le.parentNode) le.parentNode.removeChild(le); }, 380);
+      }
+      try{ rest(c, at, at + tail, full); }catch(e){ end(); return; }
+      clearTimeout(c.tm2);
+      c.tm2 = setTimeout(end, at + tail + 120);
     };
-    try{ Promise.all([Game.openingArt.big].concat(Game.openingArt.birds).map(function(s){ var im = new Image(); im.src = s; return im.decode ? im.decode().catch(function(){}) : null; })).then(go); }catch(e){}
-    c.tm = setTimeout(go, 400);   /* 絵の 準備が おそくても 待ちすぎない */
+    /* 絵の準備。0.4秒たっても終わらなければ「じゅんびちゅう」を出す */
+    c.tm = setTimeout(function(){ if(cur === c && !c.built) c.loadEl = loading(c); }, 400);
+    try{
+      Promise.all([Game.openingArt.big].concat(Game.openingArt.birds).map(function(s){ var im = new Image(); im.src = s; return im.decode ? im.decode().catch(function(){}) : null; }))
+        .then(function(){ clearTimeout(c.tm); finish(); });
+    }catch(e){ clearTimeout(c.tm); finish(); }
+    c.tm2 = setTimeout(function(){ clearTimeout(c.tm); finish(); }, 4500);   /* 待ちすぎない */
     return true;
   }
-  function seek(t){ if(!cur) return false; clearTimeout(cur.tm); cur.runs.forEach(function(a){ a.pause(); a.currentTime = t; }); return cur.runs.length; }
+  function seek(t){ if(!cur) return false; clearTimeout(cur.tm); clearTimeout(cur.tm2); cur.runs.forEach(function(a){ a.pause(); a.currentTime = t; }); return cur.runs.length; }
   function enabled(){ return store.get('openingOn', true) !== false; }
   function auto(){   /* アプリを 開いた とき（90_app の あと） */
     try{

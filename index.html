@@ -3981,7 +3981,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-21-d669',
+    version: '2026-12-21-d670',
     att: null
   };
 })();
@@ -21713,7 +21713,7 @@ Game.shoot = (function(){
    起動アニメ「開店」（本人の決め 2026-12-21。旧・鳥が集まる d462 から差し替え）:
    日よけが降りる → 看板が揺れて収まる →（絵の準備が遅いときだけ店長が跳ねる「じゅんびちゅう」）
    → 窓と文鳥が上がる → ひとこと → 店長「ぴっ」→ ボタンが順にぽん。
-   ・その日の最初の起動＝full（約2.4秒）。2回め以降＝short（約半分）。タップ・キーでいつでもとばせる。
+   ・その日の最初の起動と版が変わった初回＝full。2回め以降＝short（開店の順序は見える長さ）。開始0.3秒以内のタップは無視。タップ・キーでいつでもとばせる。
    ・設定「起動の アニメ」で切れる。「動きを減らす」の端末では出さない。ホームにもどるときは出さない。音はない。
    ・最後は本物のホーム画面そのまま（transform/opacity のみ。終わればクラスも外れる）。
    ・「じゅんびちゅう」は絵の準備に約0.4秒以上かかる場合のみ出す（速ければ出さない）。
@@ -21749,21 +21749,22 @@ Game.opening = (function(){
     var h1 = q('#intro #introCard h1'); if(!h1) return;
     h1.style.transformOrigin = '50% -34px';
     if(full) tl(c,h1,[[0,{o:0,r:-7,y:-26}],[350,{o:0,r:-7,y:-26},SWING],[800,{o:1,r:4}],[1120,{r:-2}],[1450,{r:0,y:0}]],total);
-    else tl(c,h1,[[0,{o:0,r:-5,y:-18}],[180,{o:0,r:-5,y:-18},SWING],[460,{o:1,r:2.5}],[700,{r:0,y:0}]],total);
+    else tl(c,h1,[[0,{o:0,r:-5,y:-18}],[260,{o:0,r:-5,y:-18},SWING],[640,{o:1,r:2.5}],[950,{r:0,y:0}]],total);
   }
   /* 窓・ひとこと・ぴっ・ボタン（at=開始時刻。読み込み待ちの分だけ後ろへずれる） */
   function rest(c,at,total,full){
-    var u = full ? 1 : .55;   /* short は動きを約半分に */
+    var u = full ? 1 : .75;   /* short でも開店の順序が分かる長さに */
+    var logoR = null, logo0 = q('#intro .introLogo');
+    if(logo0) logoR = logo0.getBoundingClientRect();   /* 窓が動き出す前に測る（収まった位置） */
     tl(c,q('#intro .introCounter'),[[0,{o:0,y:46,s:.96}],[at,{o:0,y:46,s:.96},'cubic-bezier(.2,1.25,.4,1)'],[at + 700*u,{o:1,y:0,s:1}]],total);
     tl(c,q('#intro #introCard .sub'),[[0,{o:0,y:10}],[at + 260*u,{o:0,y:10},OUT],[at + 760*u,{o:1,y:0}]],total);
     var save = q('#intro .introSave');
     if(save && !save.hidden) tl(c,save,[[0,{o:0}],[at + 700*u,{o:0},OUT],[at + 1100*u,{o:1}]],total);
     /* 店長の「ぴっ」 */
-    var logo = q('#intro .introLogo'), pip = mk('div','opPip',Game.t('op.pip'));
-    if(logo){
-      var r = logo.getBoundingClientRect();
-      pip.style.left = Math.min(window.innerWidth - 76, r.right - 14) + 'px';
-      pip.style.top = Math.max(8, r.top - 40) + 'px';
+    var pip = mk('div','opPip',Game.t('op.pip'));
+    if(logoR){   /* 中央の文鳥の頭上・少し右。しっぽ（左16px）が頭を指す */
+      pip.style.left = Math.max(8, Math.min(window.innerWidth - 84, logoR.left + logoR.width * .68 - 21)) + 'px';
+      pip.style.top = Math.max(8, logoR.top - 42) + 'px';
     }
     c.el.appendChild(pip);
     tl(c,pip,[[0,{o:0,s:.4,r:-8}],[at + 560*u,{o:0,s:.4,r:-8},'cubic-bezier(.2,1.8,.4,1)'],[at + 1060*u,{o:1,s:1,r:0}],[at + 1960*u,{o:1}],[at + 2360*u,{o:0,y:-8,s:.9}]],total);
@@ -21790,16 +21791,16 @@ Game.opening = (function(){
     var full = kind !== 'short';
     var el = mk('div','opLayer'); el.setAttribute('aria-hidden','true');
     var c = cur = {el:el, runs:[], tm:0, tm2:0, kind:kind, key:null, t0:Date.now(), loadEl:null, built:false};
-    c.key = function(e){ e.preventDefault(); e.stopPropagation(); end(); };
-    el.addEventListener('click', function(e){ e.stopPropagation(); end(); });   /* とばす（下の ボタンは 押されない） */
+    c.key = function(e){ e.preventDefault(); e.stopPropagation(); if(Date.now() - c.t0 < 300) return; end(); };
+    el.addEventListener('click', function(e){ e.stopPropagation(); if(Date.now() - c.t0 < 300) return; end(); });   /* とばす（下の ボタンは 押されない） */
     window.addEventListener('keydown', c.key, true);
     it.classList.add('opPlay'); document.body.appendChild(el);
-    var tail = full ? 2400 : 1350;   /* 窓が出てから終わるまで */
-    try{ sign(c, full ? 1450 : 700, full); }catch(e){ end(); return true; }
+    var tail = full ? 2400 : 1950;   /* 窓が出てから終わるまで */
+    try{ sign(c, full ? 1450 : 950, full); }catch(e){ end(); return true; }
     var finish = function(){
       if(cur !== c || c.built) return; c.built = true;
       var waited = Date.now() - c.t0;
-      var at = Math.max(full ? 750 : 380, Math.min(waited, 4000));   /* 看板が収まるころに窓。待ちが長ければその分あと */
+      var at = Math.max(full ? 750 : 520, Math.min(waited, 4000));   /* 看板が収まるころに窓。待ちが長ければその分あと */
       if(c.loadEl){
         var le = c.loadEl;
         c.runs.push(le.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -14px'}],{duration:350,fill:'both'}));
@@ -21820,11 +21821,18 @@ Game.opening = (function(){
   }
   function seek(t){ if(!cur) return false; clearTimeout(cur.tm); clearTimeout(cur.tm2); cur.runs.forEach(function(a){ a.pause(); a.currentTime = t; }); return cur.runs.length; }
   function enabled(){ return store.get('openingOn', true) !== false; }
+  var autoTried = false;
   function auto(){   /* アプリを 開いた とき（90_app の あと） */
     try{
-      if(navigator.webdriver || !enabled() || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || document.hidden) return;
-      var today = Game.diner.todayNum(), kind = store.get('openingDay', 0) === today ? 'short' : 'full';
-      if(play(kind)) store.set('openingDay', today);
+      if(autoTried || navigator.webdriver || !enabled() || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+      if(document.hidden){   /* 起動直後に隠れていることがある。表示されたら一度だけ */
+        document.addEventListener('visibilitychange', function h(){ if(!document.hidden){ document.removeEventListener('visibilitychange', h); auto(); } });
+        return;
+      }
+      autoTried = true;
+      var key = Game.diner.todayNum() + '/' + Game.version;   /* 版が変わった初回は、その日2回めでも full */
+      var kind = store.get('openingDay', '') === key ? 'short' : 'full';
+      if(play(kind)) store.set('openingDay', key);
     }catch(e){ end(); }
   }
   (function(){   /* 設定の 1行 */

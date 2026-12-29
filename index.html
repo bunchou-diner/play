@@ -4156,7 +4156,7 @@ var Game = (function(){
     emit: function(evt, payload){ (listeners[evt] || []).slice().forEach(function(fn){ try{ fn(payload); }catch(e){ logErr('on:' + evt, e); } }); },
     safe: function(label, fn, fallback){ try{ return fn(); }catch(e){ logErr(label, e); return fallback; } },
     errors: function(){ return errs.slice(); },
-    version: '2026-12-29-d730',
+    version: '2026-12-29-d731',
     att: null
   };
 })();
@@ -15910,11 +15910,12 @@ Game.zukanShapes = {
   /* 状態: 'on'（使える）／'locked'（条件つきで 見せる）／'hide'（見せない） */
   function flagState(s, cnt, total){
     if(s.star){ try{ return store.get('freeClearStar' + s.star[0] + '_' + s.star[1],0) ? 'on' : 'locked'; }catch(e){ return 'locked'; } }
-    if(s.from){ if(ownList().indexOf(s.id) >= 0 || inSeason(s)) return 'on'; var dd = daysTo(s); return dd > 0 && dd <= 45 ? 'locked' : 'hide'; }
+    if(s.from){ if(inSeason(s)) stampSeason(); if(ownList().indexOf(s.id) >= 0 || inSeason(s)) return 'on'; var dd = daysTo(s); return dd > 0 && dd <= 45 ? 'locked' : 'hide'; }
     var ok = s.need < 0 ? (total > 0 && cnt >= total) : cnt >= s.need; return ok ? 'on' : 'locked'; }
   function flagPick(cnt, total){ var id = null; try{ id = store.get('pileFlag', null); }catch(e){} var full = total > 0 && cnt >= total;
     if(!id) return full ? 'gold' : 'color'; var s = flagById(id); return flagState(s, cnt, total) === 'on' ? s.id : (full ? 'gold' : 'color'); }
   stampSeason();
+  if(Game.platform && Game.platform.onResume) Game.platform.onResume(stampSeason);   /* d731: 開きっぱなしで 期間に 入っても、もどった ときに 記録する */
   /* d680（本人の決め）: 旗は えらんだ ものが 上から 順に 段で かかる。節目で もらった 旗は 自動で 新しい 段に 追加。
      保存: pileFlags（かけている 順の 配列）・pileFlagSeen（自動追加ずみの 旗。はずしても 勝手に 戻らないため）。
      移行: pileFlags が 無い 人は、いま えらんでいる 旗（pileFlag）を 一番上に、もらっている 旗を もらった 順に 下へ ならべて 初期値にする。pileFlag は 一番上の 旗として 同期し続ける（古い 版に 戻っても 壊れない） */
